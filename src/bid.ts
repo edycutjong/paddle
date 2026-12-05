@@ -50,7 +50,7 @@ export function isFiller(text: string): boolean {
  *  want to go" mean stay: any negation or carry-on word wins over a yes-word. */
 export function isYes(t: string): boolean {
   const s = norm(t.replace(/['’]/g, ''));
-  if (/\b(no|nope|nah|not|dont|stay|keep|carry|continue|wait|hold|go on|going on)\b/.test(s)) return false;
+  if (/\b(no|nope|nah|not|dont|stay|keep|carry|continue|wait|hold|go on|going on|clock|bid|bidding)\b/.test(s)) return false;
   return /\b(yes|yeah|yep|yup|sure|i do|go|bye|goodbye|leave|leaving|hang up)\b/.test(s);
 }
 

@@ -166,7 +166,11 @@ export class Session {
   // ---------------------------------------------------------------- plumbing
   private now() { return this.tm.now(); }
   private later(fn: () => void, ms: number): unknown {
-    const h = this.tm.set(() => { this.timers.delete(h); fn(); }, Math.max(0, ms));
+    const h = this.tm.set(() => {
+      this.timers.delete(h);
+      // A throw inside a timer would be an uncaught exception: the process, and every live call, would go with it.
+      try { fn(); } catch (e) { this.d.log.add('session-error', { where: 'timer', error: String((e as Error)?.stack || e).slice(0, 400) }); }
+    }, Math.max(0, ms));
     this.timers.add(h);
     return h;
   }
@@ -259,7 +263,7 @@ export class Session {
       case 'leave-ask':
         this.quietHold = false;
         if (this.state !== 'frozen') return;
-        this.ceilingTimer = this.later(() => this.noBid('ceiling'), this.t.frozenCeilingMs);
+        this.armCeiling();
         return this.armQuiet();
     }
   }
@@ -370,7 +374,20 @@ export class Session {
   }
 
   /** The clock stops: resolve the heard price from what the server sent and what CR says was spoken. */
-  private freeze(src: { text: string; durMs: number | null } | { onset: number; why: string }) {
+  /** The FROZEN ceiling. A bid-shaped partial still in its confirmation window is never cut off by it: the ceiling waits
+   *  for the candidate to sell or turn out to be a question (else a "mine" at 5.6 s lost the lot to the room). */
+  private armCeiling(ms = this.t.frozenCeilingMs) {
+    this.cancel(this.ceilingTimer);
+    this.ceilingTimer = this.later(() => {
+      this.ceilingTimer = null;
+      if (this.candidateTimer) { this.d.log.add('ceiling-waits-for-bid'); return this.armCeiling(CONFIRM_MS + 50); }
+      this.d.log.add('frozen-ceiling'); this.noBid('ceiling');
+    }, ms);
+  }
+
+  /** `cap`: a price the caller is already owed (the ceiling's base at the floor); the no-interrupt rule may lower it,
+   *  never raise it. */
+  private freeze(src: { text: string; durMs: number | null } | { onset: number; why: string }, cap?: number) {
     const r = this.r;
     if (!r) return;
     const wasIntro = this.state === 'intro';
@@ -395,7 +412,9 @@ export class Session {
       }
     } else {
       const ni = noInterruptPrice(r.sent.filter(x => !x.dropped), src.onset);
-      heard = { price: ni.price, rule: 'no-interrupt', ambiguous: true, matchedSeq: ni.seq, alignedFrom: null, alignedWords: 0, partialLast: false };
+      const capped = cap !== undefined && (ni.price === null || ni.price > cap);
+      heard = { price: capped ? cap! : ni.price, rule: 'no-interrupt', ambiguous: true, matchedSeq: ni.seq, alignedFrom: null, alignedWords: 0, partialLast: false };
+      if (capped) this.d.log.add('no-interrupt-capped', { ni: ni.price, cap });
       r.interrupt = { t: this.now(), text: '', durMs: null };
       if (!wasAnswer || r.frozenPrice === null) r.clockText = '';
       this.d.log.add('no-interrupt', { why: src.why, by: ni.by, price: ni.price });
@@ -412,7 +431,7 @@ export class Session {
     this.state = 'frozen';
     this.ev('interrupt', { round: r.k, utterance: r.interrupt.text, durMs: r.interrupt.durMs, heardPrice: heard.price, rule: heard.rule,
       ambiguous: heard.ambiguous, sentPrice: r.sentPrice, from: wasIntro ? 'intro' : wasAnswer ? 'answer' : 'clock' });
-    this.ceilingTimer = this.later(() => { this.d.log.add('frozen-ceiling'); this.noBid('ceiling'); }, this.t.frozenCeilingMs);
+    this.armCeiling();
     this.armQuiet();
     const b = this.buffered; this.buffered = null;
     if (b?.kind === 'dtmf') this.sell('dtmf', String(b.m.digit ?? ''), b.t);
@@ -455,7 +474,9 @@ export class Session {
         this.cancel(this.candidateTimer); this.candidateTimer = null;
         if (chk === 'bid') {
           if (last) return this.sell('voice', text, t);
-          // Confirm it stays short: no longer partial within CONFIRM_MS (the price is already fixed).
+          // Confirm it stays short: no longer partial within CONFIRM_MS (the price is already fixed). The no-bid timer
+          // must not fire on a bid it is waiting to confirm.
+          this.cancel(this.quietTimer); this.quietTimer = null;
           this.candidateTimer = this.later(() => { this.candidateTimer = null; this.sell('voice', text, t); }, CONFIRM_MS);
           return;
         }
@@ -517,7 +538,8 @@ export class Session {
       // A bid during it still arrives as a prompt and is priced by the no-interrupt rule.
       return this.resumeAt(next, x => LINES.noBidStep(x, first), false);
     }
-    this.resumeAt(r.frozenPrice, x => LINES.noBid(x, first));
+    // Never back UP: an uncuttable step phrase can finish playing after a no-interrupt freeze, and the caller heard it.
+    this.resumeAt(Math.min(r.frozenPrice, this.lowestPlayed() ?? r.frozenPrice), x => LINES.noBid(x, first));
   }
 
   private sell(channel: 'voice' | 'dtmf', bidText: string, tBid: number) {
@@ -554,7 +576,7 @@ export class Session {
       // caller's keypad press in the grace gap). The caller's input is settled first; the room only buys if it was no bid.
       const b = this.buffered;
       this.d.log.add('grace-bid-first', { kind: b.kind });
-      return this.freeze({ onset: b.t, why: b.kind });
+      return this.freeze({ onset: b.t, why: b.kind }, at);
     }
     const last = [...r.sent].reverse().find(s => s.price !== null && !s.dropped);
     const price = at ?? last?.price ?? r.plan.ladder[0];

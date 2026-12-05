@@ -123,9 +123,12 @@ function decide(sent: SentPhrase[], pws: PW[], start: number, flat: { w: string;
  *  tokensPlayed confirmed it, or when its expected price-word end (send + first-audio latency + price-word end offset,
  *  both measured in P1a) is before the bid's onset. */
 export interface PlayTiming { firstAudioMs: number; priceEndMs: number }
-/** P1a (build/evidence/p1a/probe1/p1a-summary.json): send → agentSpeaking:on p50 216 ms; price's last word ends
- *  p50 800 ms after audio onset (Whisper, n=33). */
-export const P1A_TIMING: PlayTiming = { firstAudioMs: 216, priceEndMs: 800 };
+/** Caller-favourable bounds from P1a (evidence/p1a/probe1/p1a-summary.json): the EARLIEST send → agentSpeaking:on
+ *  (196 ms, n=39; p50 216) and the 10th percentile of audio onset → price's last word (600 ms, Whisper, n=33; p50 800,
+ *  range 560–1110). A price counts as heard as soon as it plausibly could have finished, so on a falling clock the
+ *  timing rule errs toward the lower price: ties go to the bidder. (The medians billed the previous, higher rung to a
+ *  bid made after a fast price had ended.) */
+export const P1A_TIMING: PlayTiming = { firstAudioMs: 196, priceEndMs: 600 };
 
 export function noInterruptPrice(sent: (SentPhrase & { t: number; played?: boolean })[], onset: number,
   timing: PlayTiming = P1A_TIMING): { price: number | null; seq: number | null; by: 'tokensPlayed' | 'timing' | 'none' } {

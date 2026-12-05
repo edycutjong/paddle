@@ -98,3 +98,11 @@ test('real call A (P1b): "Still at two " after two forty was heard is a clean A2
   const h = resolve(sent, 'Still at two ');
   assert.deepEqual([h.price, h.rule, h.ambiguous], [240, 'A2', false]);
 });
+
+test('no-interrupt timing is caller-favourable: a price counts as heard from send + 196 + 600 ms, not the medians', async () => {
+  const { noInterruptPrice } = await import('../src/heard.ts');
+  const sent = [{ seq: 0, price: 300, text: 'Now at three hundred, who will take it? ', t: 0, played: true },
+    { seq: 1, price: 260, text: 'Now at two sixty, who will take it? ', t: 2000 }];
+  assert.equal(noInterruptPrice(sent, 2000 + 800).price, 260, 'a fast price had ended: the old medians (1016 ms) billed 300');
+  assert.equal(noInterruptPrice(sent, 2000 + 700).price, 300, 'before any measured price could have ended');
+});

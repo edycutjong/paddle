@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Session, LINES, TIMING, type RoundOutcome } from '../src/session.ts';
+import { CONFIRM_MS } from '../src/bid.ts';
 import { SessionLog } from '../src/sessionlog.ts';
 import { roundPlan, type Lot, type PoolObject } from '../src/catalogue.ts';
 import { clockPhrase } from '../src/words.ts';
@@ -535,4 +536,43 @@ test('a dispute cites what the CLOCK had said, never an answer line cut later', 
   h.msg({ type: 'prompt', voicePrompt: 'I said two sixty!', last: true, turnState: 'end' });
   await flush();
   assert.ok(h.texts().includes('The house log shows the clock had said: Now at two twenty, who will take it. '), h.texts().slice(-3).join(' | '));
+});
+
+test('a "mine" still in its confirmation window is never cut off by the ceiling, even at the floor', async () => {
+  const h = harness({ rooms: [300] }); // the room's reserve is the opening price: the ceiling at 300 would sell to the room
+  await h.toClock(); // 300 sent
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at three hundred, who will', durationUntilInterruptMs: 1300 }); // frozen at 300
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' });
+  h.timers.advance(TIMING.frozenCeilingMs - 300);
+  h.msg({ type: 'prompt', voicePrompt: 'Mine', last: false, turnState: 'start' }); // a candidate, 300 ms before the ceiling
+  h.timers.advance(400); // the ceiling is due now
+  assert.equal(h.outcomes.length, 0, 'the room did not take it while the bid was being confirmed');
+  h.timers.advance(CONFIRM_MS);
+  assert.deepEqual([h.outcomes[0]?.outcome, h.outcomes[0]?.hammerPrice], ['sold_caller', 300]);
+});
+
+test('a "mine" partial is not cut by the no-bid timer while it is being confirmed', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 }); // quiet timer armed
+  h.timers.advance(TIMING.noBidMs - 200);
+  h.msg({ type: 'prompt', voicePrompt: 'Mine', last: false, turnState: 'start' });
+  h.timers.advance(CONFIRM_MS + 10);
+  assert.ok(!h.texts().some(x => x.startsWith('No bid heard')));
+  assert.deepEqual([h.outcomes[0]?.outcome, h.outcomes[0]?.hammerPrice], ['sold_caller', 260]);
+});
+
+test('after a no-interrupt freeze the clock never goes back up to a price above one the caller has since heard', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1); // 300 played, 260 sent
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: '', durationUntilInterruptMs: 0 }); // frozen at 300
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' });
+  h.timers.advance(TIMING.frozenCeilingMs + 1); // "No bid heard ... Now at two sixty" (uncuttable)
+  h.msg({ type: 'prompt', voicePrompt: 'Uh', last: false, turnState: 'start' }); // no interrupt: frozen at 300 by the rule
+  h.timers.advance(TIMING.waitInterruptMs + 10);
+  h.played(); // the step phrase finishes: the caller heard 260
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'off' });
+  h.msg({ type: 'prompt', voicePrompt: 'Uh.', last: true, turnState: 'end' });
+  await flush();
+  assert.match(h.lastText(), /Still at two sixty, who will take it\? $/);
 });
