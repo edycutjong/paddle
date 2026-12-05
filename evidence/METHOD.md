@@ -5,12 +5,12 @@ server. The agent evals (`evidence/p1b/evals-*.json`) are separate runs against 
 
 1. `scripts/measure/p1b_report.py` reads each call's session log, its dual-channel recording (fetched from Twilio,
    kept out of git) and Whisper's word timestamps. It writes `evidence/p1b/report.json` and three CSVs. Re-running it
-   needs the recordings from Twilio. All 31 recording SIDs in `recordings.json` were still retrievable on 2026-12-05.
+   needs the recordings from Twilio. All 32 recording SIDs were still retrievable on 2026-12-05 (`scripts/measure/check_recordings.py` → `p1b/recordings-check.json`).
 2. `python3 scripts/bench.py` recomputes the aggregates from the committed CSVs and writes `evidence/summary.json`
    (all calls) or, with `--min-release 9`, `evidence/summary-final-matcher.json` (only the build with the final bid
    matcher). It fails if a README number tagged `<!--bench:KEY-->` differs from its recomputation. The README carries
    no tagged numbers yet.
-3. `python3 scripts/verify_offline.py` replays 16 fixtures derived from real-call session logs
+3. `python3 scripts/verify_offline.py` replays 17 fixtures derived from real-call session logs
    (`test/fixtures/sessions/`) through the session state machine, with the language model stubbed and timers faked.
    It needs Node but no network, and checks each hammer price, outcome and resolver rule.
 
@@ -19,7 +19,7 @@ server. The agent evals (`evidence/p1b/evals-*.json`) are separate runs against 
 - **Caller:** the Twilio Voice JS SDK in headless Chrome (`scripts/bench/client.html`, driven by Puppeteer),
   registered as `client:paddle-bench`. It dials a TwiML App whose voice URL is the same `/voice` webhook the phone
   number uses. Each call is a real ConversationRelay call (CR's speech recognition: Deepgram nova-3; CR's
-  text-to-speech: ElevenLabs; our WebSocket server on Fly `iad`). **There is no PSTN hop**, and every latency is
+  text-to-speech, the CR default: ElevenLabs; our WebSocket server on Fly `iad`). **There is no PSTN hop**, and every latency is
   measured on Twilio's dual-channel recording, so neither the phone network nor the browser's WebRTC leg is included.
 - **Voices:** synthetic clips made with macOS `say` (Samantha, Daniel, Karen) by `scripts/bench/make_clips.py`, plus a
   synthesised cough (band-passed noise bursts). **No human voice is in any P1b measurement.**
@@ -81,13 +81,13 @@ D-background-cap on older builds. The audio itself stays out of git: Twilio stor
 - **LLM TTFT.** Request sent → first streamed content token, logged by the server for each answer on a call.
 - **Release.** The Fly release that served a call, from release creation times (`p1b/fly-releases.json`; matched by
   time, since the release list carries no commit). From commit a1f5dd7 on, the plan row also logs the commit
-  (`version`). That applies to D2-background, T01–T04, D3-long-background, X01 and X02.
+  (`version`). That applies to D2-background, T01–T04, D3-long-background, X01, X02 and D4-talk-from-start.
 
 Percentiles interpolate linearly between closest ranks. Intervals are Wilson 95 %.
 
 ## Which numbers to quote
 
-`summary.json` covers all 31 calls on seven releases, including the old bid matcher's 3 false SOLDs (all on release 8).
+`summary.json` covers all 32 calls on eight releases, including the old bid matcher's 3 false SOLDs (all on release 8).
 `summary-final-matcher.json` covers only releases ≥ 9, the builds that ship the final bid matcher. A claim about the
 current build should quote the second, and name its n.
 
@@ -95,6 +95,6 @@ current build should quote the second, and name its n.
 
 - Synthetic voices over the browser path: no PSTN, no human voice, no accents, no room noise beyond the scripted clips.
 - Truth is Whisper's transcript of the agent channel, not a human listener's.
-- Demo lots only; one Fly region (`iad`) and one Fly machine; one bench laptop (macOS, headless Chrome). All calls
+- Demo lots only; one Fly region (`iad`) and one Fly machine (`p1b/fly-machines.json`); one bench laptop (macOS, headless Chrome). All calls
   were made on 2026-12-05 (UTC).
-- Seven releases served these calls while defects found on them were fixed. The per-release columns show which.
+- Eight releases served these calls while defects found on them were fixed. The per-release columns show which.
