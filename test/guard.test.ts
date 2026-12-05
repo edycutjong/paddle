@@ -30,3 +30,11 @@ test('when every model fails, code still guesses the intent from the words', asy
   assert.equal(codeIntent('I have to go.'), 'leave');
   assert.equal(codeIntent('Lovely weather'), 'chatter');
 });
+
+test('ordinals are numbers: the model cannot date an object the catalogue did not', () => {
+  for (const s of ['It was carved in the eighteenth century.', 'A nineteenth-century beauty.', 'Made for the twentieth anniversary.',
+    'Older than the first millennium.', 'A second century relic.'])
+    assert.equal(checkNumerals(s).ok, false, s);
+  for (const s of ['The first lot of the day.', 'Give it a second look.', 'It dates from {date}.', 'A gem of a forgotten era.'])
+    assert.equal(checkNumerals(s).ok, true, s);
+});
