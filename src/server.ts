@@ -174,7 +174,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     }
     if (field || cur.length) { cur.push(field); recs.push(cur); }
     const [hdr, ...body] = recs;
-    const keep = ['call', 'name', 'release', 'outcome', 'rule', 'ambiguous', 'exact', 'correct', 'tie_ok', 'error_steps', 'hammer', 'truth', 'sent_price', 'heard_text'];
+    const keep = ['call', 'name', 'release', 'outcome', 'rule', 'ambiguous', 'exact', 'correct', 'tie_flag_on_exact', 'tie_ok', 'error_steps', 'hammer', 'truth', 'sent_price', 'heard_text'];
     return (rowsCache = body.filter(r => r.length === hdr!.length).map(r => Object.fromEntries(keep.map(k => [k, r[hdr!.indexOf(k)] ?? '']))));
   }
   async function serveImage(res: http.ServerResponse, id: number) {

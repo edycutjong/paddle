@@ -159,8 +159,13 @@ test('/api/today, /api/hammers, /api/evidence/*, /api/config answer with the com
   assert.equal((await fetch(local + '/api/hammers?day=nope')).status, 400);
   const sum = await (await fetch(local + '/api/evidence/summary')).json() as { all: { heard_correct_n: number }; finalMatcher: { false_sold_n: number } };
   assert.equal(sum.all.heard_correct_n, 69); assert.equal(sum.finalMatcher.false_sold_n, 33);
-  const rows = await (await fetch(local + '/api/evidence/rows')).json() as { outcome: string }[];
+  const rows = await (await fetch(local + '/api/evidence/rows')).json() as { outcome: string; rule: string; tie_flag_on_exact: string; tie_ok: string }[];
   assert.equal(rows.filter(r => r.outcome === 'sold_caller').length, 69);
+  // /evidence counts the A2+tie labels that an earlier resolver put on exact sales; the field must reach the page
+  const sold = rows.filter(r => r.outcome === 'sold_caller');
+  assert.equal(sold.filter(r => r.rule === 'A2+tie').length, 3);
+  assert.equal(sold.filter(r => r.rule === 'A2+tie' && r.tie_flag_on_exact === 'True').length, 2);
+  assert.equal(sold.filter(r => r.tie_ok === 'True').length, 1);
   const c = await (await fetch(local + '/api/config')).json() as { phone: string; browserCall: boolean; open: boolean };
   assert.deepEqual(c, { phone: '+14055550100', open: true, judging: false, browserCall: true });
 });
