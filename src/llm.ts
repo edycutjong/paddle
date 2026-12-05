@@ -51,7 +51,8 @@ export interface AskResult {
 }
 
 export interface Auctioneer {
-  ask(input: AskInput, onIntent: (i: Intent | 'intro') => boolean, onSentence: (s: string) => void): Promise<AskResult>;
+  /** `signal`: the session aborts it when the ask is superseded (a new interrupt, a sale, a dropped line). */
+  ask(input: AskInput, onIntent: (i: Intent | 'intro') => boolean, onSentence: (s: string) => void, signal?: AbortSignal): Promise<AskResult>;
 }
 
 const SLOT_MEANING: Record<string, string> = { maker: 'who made it', date: 'when it was made', place: 'where it was made',
@@ -77,8 +78,12 @@ Line 2: ONE sentence, at most 18 words, that answers what they actually said, in
 };
 
 /** One OpenAI-compatible streaming call. Resolves with the raw content, or throws on HTTP error / TTFT timeout. */
-async function stream(p: Provider, input: AskInput, onDelta: (d: string) => boolean, totalMs: number): Promise<{ ttft: number }> {
+async function stream(p: Provider, input: AskInput, onDelta: (d: string) => boolean, totalMs: number, signal?: AbortSignal): Promise<{ ttft: number }> {
   const ac = new AbortController();
+  // A superseded ask stops its network stream at once: nobody will hear it, and the cost breaker counts real work.
+  const onOuter = () => ac.abort(new Error('superseded'));
+  if (signal?.aborted) throw new Error('superseded');
+  signal?.addEventListener('abort', onOuter, { once: true });
   const t0 = performance.now();
   let ttft: number | null = null;
   const ttftTimer = setTimeout(() => { if (ttft === null) ac.abort(new Error('ttft-timeout')); }, p.ttftMs);
@@ -112,7 +117,7 @@ async function stream(p: Provider, input: AskInput, onDelta: (d: string) => bool
   } catch (e) {
     if (ttft !== null && (ac.signal.reason as Error)?.message === 'enough') return { ttft };
     throw e;
-  } finally { clearTimeout(ttftTimer); clearTimeout(totalTimer); }
+  } finally { clearTimeout(ttftTimer); clearTimeout(totalTimer); signal?.removeEventListener('abort', onOuter); }
 }
 
 /** Code templates, used when both models fail or a line is rejected. Questions get code-only facts by keyword. */
@@ -145,7 +150,7 @@ export class LlmAuctioneer implements Auctioneer {
   private budget: number;
   constructor(providers: Provider[], totalMs = 4000, maxAsks = 20) { this.providers = providers; this.totalMs = totalMs; this.budget = maxAsks; }
 
-  async ask(input: AskInput, onIntent: (i: Intent | 'intro') => boolean, onSentence: (s: string) => void): Promise<AskResult> {
+  async ask(input: AskInput, onIntent: (i: Intent | 'intro') => boolean, onSentence: (s: string) => void, signal?: AbortSignal): Promise<AskResult> {
     const limits: Limits = input.mode === 'intro' ? INTRO_LIMITS : FROZEN_LIMITS;
     const events: GuardEvent[] = [];
     const t0 = performance.now();
@@ -158,7 +163,12 @@ export class LlmAuctioneer implements Auctioneer {
 
     const providers = this.budget-- > 0 ? this.providers : [];
     if (!providers.length && this.providers.length) events.push({ kind: 'llm-budget', detail: { mode: input.mode } });
+    // One deadline for the whole ask, not a fresh budget per provider: a failover must not double the caller's wait.
+    const deadline = t0 + this.totalMs;
     for (const p of providers) {
+      if (signal?.aborted) { events.push({ kind: 'llm-error', detail: { provider: p.name, error: 'superseded' } }); return res; }
+      const left = deadline - performance.now();
+      if (left < 300) { events.push({ kind: 'llm-error', detail: { provider: p.name, error: 'deadline' } }); break; }
       let raw = ''; let body = ''; let intent: Intent | 'intro' | null = null;
       let speak = true; let words = 0; let rejected = false;
       /** Returns false to stop the stream. */
@@ -201,7 +211,7 @@ export class LlmAuctioneer implements Auctioneer {
       };
       let streamOk = false;
       try {
-        const r = await stream(p, input, d => { if (intent === null) raw += d; else body += d; return take(false); }, this.totalMs);
+        const r = await stream(p, input, d => { if (intent === null) raw += d; else body += d; return take(false); }, left, signal);
         res.ttftMs = Math.round(r.ttft); streamOk = true;
         if (!rejected && speak && res.sentences.length < limits.sentences) take(true);
       } catch (e) {
@@ -212,6 +222,7 @@ export class LlmAuctioneer implements Auctioneer {
       if (streamOk && !rejected && intent !== null && (!speak || intent === 'unclear' || intent === 'leave')) { res.provider = p.name; return res; }
       if (rejected && intent !== null) break; // a guard rejected a real line: the template, not a re-roll
     }
+    if (signal?.aborted) return res; // superseded: nobody is waiting for a template either
     // Both failed (or a line was rejected): the intent's template.
     if (input.mode === 'frozen' && res.intent === 'unclear' && !res.provider) res.intent = codeIntent(input.callerText || '');
     events.push({ kind: 'llm-fallback', detail: { intent: res.intent } });

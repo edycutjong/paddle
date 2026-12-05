@@ -54,12 +54,50 @@ test('model budget: past the per-call cap the templates answer and no provider i
   const realFetch = globalThis.fetch;
   globalThis.fetch = (async () => { fetches++; throw new Error('offline'); }) as typeof fetch;
   try {
-    const llm = new LlmAuctioneer([{ name: 'p', url: 'http://x', key: 'k', body: {}, ttftMs: 100 }], 200, 2);
+    const llm = new LlmAuctioneer([{ name: 'p', url: 'http://x', key: 'k', body: {}, ttftMs: 100 }], 1000, 2);
     const input = { mode: 'frozen' as const, title: 'Pocket watch', category: 'watch', slots: { date: '1820 to 21' }, callerText: 'Let me have it for fifty.' };
     for (let i = 0; i < 3; i++) await llm.ask(input, () => true, () => {});
     assert.equal(fetches, 2, 'the third ask never reaches a provider');
     const r = await llm.ask(input, () => true, () => {});
     assert.ok(r.events.some(e => e.kind === 'llm-budget'));
     assert.equal(r.intent, 'haggle'); assert.equal(r.sentences.length, 1, 'the haggle template still answers');
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('a superseded ask aborts its network stream and speaks no template', async () => {
+  const { LlmAuctioneer } = await import('../src/llm.ts');
+  const realFetch = globalThis.fetch;
+  let aborted = false;
+  globalThis.fetch = ((_u: unknown, init: RequestInit) => new Promise((_res, rej) => {
+    init.signal!.addEventListener('abort', () => { aborted = true; rej(init.signal!.reason); });
+  })) as typeof fetch;
+  try {
+    const llm = new LlmAuctioneer([{ name: 'p', url: 'http://x', key: 'k', body: {}, ttftMs: 5000 }], 4000);
+    const ac = new AbortController();
+    const said: string[] = [];
+    const p = llm.ask({ mode: 'frozen', title: 'Pocket watch', category: 'watch', slots: {}, callerText: 'Lovely weather' }, () => true, s => said.push(s), ac.signal);
+    setTimeout(() => ac.abort(), 20);
+    const r = await p;
+    assert.equal(aborted, true, 'the provider request was cancelled');
+    assert.deepEqual(said, [], 'nobody is waiting: no template either');
+    assert.equal(r.sentences.length, 0);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test('one deadline for the whole ask: a slow first provider leaves the failover only what remains', async () => {
+  const { LlmAuctioneer } = await import('../src/llm.ts');
+  const realFetch = globalThis.fetch;
+  const started: number[] = [];
+  const t0 = performance.now();
+  globalThis.fetch = ((_u: unknown, init: RequestInit) => { started.push(performance.now() - t0); return new Promise((_res, rej) => {
+    init.signal!.addEventListener('abort', () => rej(init.signal!.reason)); }); }) as typeof fetch;
+  try {
+    const llm = new LlmAuctioneer([{ name: 'a', url: 'http://a', key: 'k', body: {}, ttftMs: 5000 }, { name: 'b', url: 'http://b', key: 'k', body: {}, ttftMs: 5000 }], 600);
+    const t = performance.now();
+    const r = await llm.ask({ mode: 'frozen', title: 'Pocket watch', category: 'watch', slots: {}, callerText: 'Lovely weather' }, () => true, () => {});
+    assert.ok(performance.now() - t < 1100, `took ${Math.round(performance.now() - t)} ms; per-provider budgets would take 1200`);
+    assert.equal(started.length, 1, 'no time left for the second provider');
+    assert.ok(r.events.some(e => e.kind === 'llm-error' && e.detail.error === 'deadline'));
+    assert.equal(r.sentences.length, 1, 'the template still answers');
   } finally { globalThis.fetch = realFetch; }
 });

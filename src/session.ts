@@ -139,6 +139,7 @@ export class Session {
   private waitTimer: unknown = null;
   private buffered: { kind: 'dtmf' | 'prompt'; m: Record<string, unknown>; t: number } | null = null;
   private askId = 0;
+  private askCtl: AbortController | null = null;
   /** When the audio already queued at ConversationRelay should have finished (estimate; reset on interrupt). */
   private audioFreeAt = 0;
   private noBidSaid = false;
@@ -175,6 +176,13 @@ export class Session {
     return h;
   }
   private cancel(h: unknown) { if (h) { this.tm.clear(h); this.timers.delete(h); } }
+  /** A new model ask supersedes (and aborts) any still in flight. */
+  private newAsk(): { id: number; signal: AbortSignal } {
+    this.askCtl?.abort(); this.askCtl = new AbortController();
+    return { id: ++this.askId, signal: this.askCtl.signal };
+  }
+  /** Nobody will hear the ask in flight any more: drop its delivery and stop its network stream. */
+  private dropAsk() { this.askId++; this.askCtl?.abort(); this.askCtl = null; }
   private ev(kind: string, detail: Record<string, unknown>) { this.d.log.add('ev-' + kind, detail); this.d.onEvent?.(kind, detail); }
 
   /** Send one text token. `gate` = wait for its tokensPlayed before `onPlayed(kind)` runs. */
@@ -227,7 +235,7 @@ export class Session {
     this.d.log.add('round-start', { round: k, lotNo: plan.lot.lotNo, objectId: plan.lot.obj.id, ladder: plan.ladder,
       roomPrice: plan.roomPrice, teaching: plan.teaching });
     this.say(LINES.card(k, plan) + (plan.teaching ? LINES.teaching : ''), { kind: 'card' });
-    const id = ++this.askId;
+    const { id, signal } = this.newAsk();
     let open = true;
     const finish = () => {
       if (!open) return;
@@ -237,7 +245,7 @@ export class Session {
     this.later(finish, this.t.introColourMs);
     void this.d.llm.ask(this.askInput('intro', plan), () => true, s => {
       if (open && this.state === 'intro' && this.r?.k === k && this.askId === id) this.say(s + ' ', { kind: 'colour' });
-    }).then(res => { this.llmEvents(res.events, 'intro'); finish(); }, () => finish());
+    }, signal).then(res => { this.llmEvents(res.events, 'intro'); finish(); }, () => finish());
   }
 
   private askInput(mode: 'intro' | 'frozen', plan: RoundPlan, callerText?: string): AskInput {
@@ -395,7 +403,7 @@ export class Session {
     this.pending = null;
     this.cancel(this.waitTimer); this.waitTimer = null;
     this.cancel(r.graceTimer); r.graceTimer = null;
-    this.askId++; // drop any answer still streaming
+    this.dropAsk(); // drop any answer still streaming
     const lastSent = [...r.sent].reverse().find(s => s.price !== null);
     let heard: HeardAt;
     if ('text' in src) {
@@ -552,7 +560,7 @@ export class Session {
       return this.startClock();
     }
     this.clearWait();
-    this.askId++;
+    this.dropAsk();
     r.done = true;
     this.state = 'hammer';
     // A2: the last price heard in full at the moment of the bid. An uncuttable step phrase can finish playing after a
@@ -621,12 +629,13 @@ export class Session {
       return this.resumeAt(r.frozenPrice, LINES.still);
     }
     this.state = 'answer';
-    const id = ++this.askId;
+    const { id, signal } = this.newAsk();
     const live = () => this.state === 'answer' && this.askId === id;
     let spoke = false;
     void this.d.llm.ask({ ...this.askInput('frozen', r.plan, text), saleContext: this.wonThisCall > 0 },
       intent => intent !== 'leave' && intent !== 'unclear',
       s => { if (live()) { spoke = true; this.say(s + ' ', { kind: 'answer' }); } },
+      signal,
     ).then(res => {
       this.llmEvents(res.events, 'answer');
       this.d.log.add('answer', { intent: res.intent, provider: res.provider, ttftMs: res.ttftMs, firstSentenceMs: res.firstSentenceMs, sentences: res.sentences.length });
@@ -702,7 +711,7 @@ export class Session {
     if (this.r) this.r.graceTimer = null;
     this.pending = null;
     this.buffered = null;
-    this.askId++; // a model sentence still streaming would land in a dead socket
+    this.dropAsk(); // a model sentence still streaming would land in a dead socket
   }
 
   /** The same call reconnected. The caller is re-anchored on a price they heard before the drop, never a lower phrase
@@ -739,6 +748,7 @@ export class Session {
   /** The socket closed for good: an open round is abandoned, timers stop. */
   dispose(reason = 'socket-closed') {
     if (this.state !== 'ended' && this.state !== 'closing') this.abandon(reason);
+    this.dropAsk();
     for (const h of this.timers) this.tm.clear(h);
     this.timers.clear();
     if (this.state !== 'ended') { this.state = 'ended'; this.d.onEnd?.(reason, { lots: this.outcomes.filter(o => o.outcome !== 'abandoned').length, won: this.wonThisCall }); }

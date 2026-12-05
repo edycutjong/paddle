@@ -42,3 +42,8 @@ test('the leave question: "go on" and "no, keep going" stay; only a real yes lea
   for (const t of ['Yes.', 'Yeah, bye.', 'Goodbye', 'Yes, I have to go.', 'Sure.']) assert.equal(isYes(t), true, t);
   for (const t of ['Go on.', 'No, keep going.', "I don't want to go.", 'Stay.', 'No.', 'Wait.', 'Carry on']) assert.equal(isYes(t), false, t);
 });
+
+test('"I\'ll go with the clock" stays', async () => {
+  const { isYes } = await import('../src/bid.ts');
+  assert.equal(isYes("I'll go with the clock."), false);
+});
