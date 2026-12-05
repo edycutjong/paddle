@@ -108,8 +108,8 @@ test('pages: the five routes and their assets are served with a strict CSP; noth
   assert.ok(!/<script(?![^>]*src=)/.test(html) && !/ style=/.test(html), 'no inline script or style (CSP)');
 });
 
-test('pages: /about allows its inline blocks by sha256 only, load nothing third-party, and carry no style attributes', async () => {
-  for (const p of ['/about']) {
+test('pages: /about and /pitch allow their inline blocks by sha256 only, load nothing third-party, and carry no style attributes', async () => {
+  for (const p of ['/about', '/pitch']) {
     const r = await fetch(local + p);
     assert.equal(r.status, 200, p);
     const csp = r.headers.get('content-security-policy') ?? '';
