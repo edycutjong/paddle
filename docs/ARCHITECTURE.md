@@ -35,7 +35,7 @@ flowchart LR
       HEARD[heard.ts resolver]
       GUARD[guard/: numeral, sale, schema]
       ABUSE[abuse.ts limits and kill switch]
-      DB[(SQLite: callers, rounds, hammers)]
+      DB[(SQLite: callers, calls, rounds, events)]
       PAGES["/ board, /evidence, /relay-log, /about, /pitch"]
     end
     LLM[Groq gpt-oss-20b<br/>Qwen fallback]
@@ -63,15 +63,15 @@ flowchart LR
 | Model lane | one deadline per ask, a per-call budget, Groq then Qwen | `src/llm.ts` |
 | Guards | reject digits, number words and sale phrases in model output; factual answers must cite a card slot | `src/guard/`, `src/llm.ts` (grounding) |
 | Abuse controls | per-caller, concurrency and minute limits, balance floor, kill switch, capped `/token` | `src/abuse.ts` |
-| Store | calls, callers (hashed), rounds, hammers | `src/store.ts` |
+| Store | calls, callers (hashed), rounds (a hammer is a `rounds` row with outcome `sold_*`), events | `src/store.ts` |
 | Recording | starts the dual-channel recording as soon as the socket is up | `src/recording.ts` |
 
 ## One lot, step by step
 
 1. Twilio posts to `/voice`; the signature is checked; the response is `<ConversationRelay>` TwiML with the speech
    attributes in `relayAttributes` (`src/twiml.ts`).
-2. Twilio opens `/relay`; ConversationRelay speaks the TwiML welcome greeting. On `setup` the server starts the recording and sends the lot card.
-3. For each price the server sends one `text` token marked `interruptible`. It sends the next price only after
+2. Twilio opens `/relay`; ConversationRelay speaks the TwiML welcome greeting. On `setup` the server starts the recording. When the greeting has finished (an `agentSpeaking: off` event, or a 14 s fallback timer) it sends the lot card (`greetingDone` in `src/session.ts`).
+3. For each price the server sends one `text` token marked `interruptible` (except the opening or step phrase after a 6 s no-bid ceiling; see the README). It sends the next price only after
    `tokensPlayed` says the previous one played (a logged timer covers a missing report).
 4. The caller says "mine" or presses a key. ConversationRelay sends `interrupt` with `utteranceUntilInterrupt` and
    `durationUntilInterruptMs`. The resolver computes the last price fully heard. If the caller cut in inside the next

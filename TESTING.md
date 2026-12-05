@@ -4,16 +4,16 @@ No login, no install, no cost to you. Two ways in; the product is the same.
 
 ## 1. Browser (works from anywhere)
 
-1. Open **https://paddle-saleroom.fly.dev/judge** in Chrome (tested; other browsers the Twilio Voice JS SDK supports should work).
+1. Open **https://paddle-saleroom.fly.dev/judge** in Chrome (tested in headless Chrome with a scripted microphone; other browsers the Twilio Voice JS SDK supports should work).
 2. Click **Call the saleroom** and allow the microphone.
-3. Listen to the greeting. Your first lot is a practice lot (the room only bids at the very last price).
-4. Wait for the price to start falling ("Now at five hundred, who will take it?"), then say **"Mine!"**, or press any key.
+3. Listen to the greeting. On your first call, lot 1 is a practice lot (the room only bids at the very last price).
+4. Wait for the price to start falling ("Now at <price>, who will take it?"; the practice lot opens at a price that depends on the day's lot, for example five hundred), then say **"Mine!"**, or press any key.
 5. You hear "Sold, at <price>, to paddle <n>"; on a tie, "You came in on <price>. Ties go to the bidder." Say nothing on a later lot and the room buys it instead.
 
 ## 2. Phone
 
 Dial **+1 (405) 864-4630** (a US number) and do the same. Please note: the browser path is the one this project has
-exercised end to end. a REST call from the account's number to itself was rejected with error 21216, so the handset path has not been
+exercised end to end. A REST call from the account's number to itself was rejected with error 21216, so the handset path has not been
 verified by the author; if a call from your phone fails, use the browser page and tell us.
 
 ## Things worth trying
