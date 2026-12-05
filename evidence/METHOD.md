@@ -88,7 +88,7 @@ Percentiles interpolate linearly between closest ranks. Intervals are Wilson 95 
 ## Which numbers to quote
 
 `summary.json` covers all 31 calls on seven releases, including the old bid matcher's 3 false SOLDs (all on release 8).
-`summary-final-matcher.json` covers only releases ≥ 9, the build that ships the final matcher. A claim about the
+`summary-final-matcher.json` covers only releases ≥ 9, the builds that ship the final bid matcher. A claim about the
 current build should quote the second, and name its n.
 
 ## Limits, stated plainly
