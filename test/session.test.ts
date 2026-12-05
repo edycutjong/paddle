@@ -407,3 +407,65 @@ test('"Now at" of the next phrase: that phrase is dropped, a later empty interru
   h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
   assert.equal(h.outcomes[0].hammerPrice, 220);
 });
+
+test('the line drops mid-clock: nothing advances while it is down, and the room never buys an absent caller', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1); // 300 played, 260 in flight (not confirmed)
+  const sent = h.texts().length;
+  h.s.suspend();
+  h.timers.advance(14000); // longer than every pacing fallback and the room grace
+  assert.equal(h.texts().length, sent, 'nothing sent into the dead socket');
+  assert.equal(h.outcomes.length, 0, 'no room sale while the caller is off the line');
+  h.s.resume();
+  // 260 was sent just before the drop, never confirmed played and not long enough ago to have been heard → 300.
+  assert.equal(h.lastText(), LINES.lineBack(300));
+  h.played(); assert.equal(h.lastText(), clockPhrase(260), 'the clock carries on from the re-anchored price');
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will', durationUntilInterruptMs: 1400 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  assert.deepEqual([h.outcomes[0].outcome, h.outcomes[0].hammerPrice], ['sold_caller', 260]);
+});
+
+test('the line drops after a price played in full: the caller is re-anchored on it, never on a lower phrase they missed', async () => {
+  const h = harness();
+  await h.toClock(); h.step(2); // 300, 260 played; 220 in flight
+  h.timers.advance(5000); // 220's price words were long since due (send + first audio + price end), CR never confirmed
+  h.s.suspend(); h.s.resume();
+  assert.equal(h.lastText(), LINES.lineBack(220), 'timed as heard before the drop: the lower price stands');
+  const h2 = harness();
+  await h2.toClock(); h2.step(2);
+  h2.s.suspend(); h2.timers.advance(5000); h2.s.resume(); // the time spent off the line does not count as hearing
+  assert.equal(h2.lastText(), LINES.lineBack(260));
+});
+
+test('the line never comes back: the open round is abandoned, not sold to the room', async () => {
+  const h = harness();
+  await h.toClock(); h.step(4);
+  h.s.suspend(); h.timers.advance(15000); h.s.dispose('socket-closed');
+  assert.deepEqual(h.outcomes.map(o => o.outcome), ['abandoned']);
+  assert.equal(h.ended, 'socket-closed');
+});
+
+test('the line drops during a hammer line: the sale stands and the next lot starts on reconnect', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  h.s.suspend(); h.timers.advance(3000);
+  const before = h.texts().length;
+  h.s.resume();
+  assert.equal(h.outcomes.length, 1);
+  assert.match(h.texts()[before] ?? '', /^Lot two\./);
+});
+
+test('the caller cuts "Leaving the saleroom?" short: the reply window opens at once, not after a 9 s fallback', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.llm.script['I have to go.'] = ['leave', ''];
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'I have to go.', last: true, turnState: 'end' });
+  await flush();
+  assert.equal(h.lastText(), LINES.leaveAsk);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Leaving the', durationUntilInterruptMs: 500 }); // a cough, no prompt
+  h.timers.advance(TIMING.noBidMs + 1);
+  assert.equal(h.lastText(), LINES.noBid(260, true), 'silence after the cut question resumes the clock within the no-bid window');
+});

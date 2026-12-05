@@ -108,6 +108,7 @@ export const LINES = {
   leaveAsk: 'Leaving the saleroom? Say yes to go, or stay for the clock. ',
   stay: (x: number) => `Then we carry on. Still at ${pw(x)}, who will take it? `,
   failover: "The line's a little crackly: press any key to bid. ",
+  lineBack: (x: number) => `Sorry, the line dropped. Still at ${pw(x)}, who will take it? `,
   close: (paddle: number, won: number, time: boolean) =>
     `${time ? "We're out of time. " : ''}That's the saleroom for today, paddle ${paddleWords(paddle)}. ` +
     `${won ? `You bought ${won === 1 ? 'one lot' : `${pw(won)} lots`} today. ` : ''}Tomorrow's lots open at nine, Eastern. Goodbye. `,
@@ -141,6 +142,11 @@ export class Session {
   private lastSale: { price: number; heardText: string } | null = null;
   private providerProfile: string | null = null;
   private failoverSaid = false;
+  private capTimer: unknown = null;
+  /** Set while the WebSocket is down (applicationReconnect): nothing can reach the caller, so nothing may advance. */
+  private suspended: { at: number; state: State } | null = null;
+  /** Estimated end of the last UNCUTTABLE line: an interrupt cannot shorten it, so pacing must not forget it. */
+  private uncutFreeAt = 0;
   readonly outcomes: RoundOutcome[] = [];
 
   constructor(deps: SessionDeps) {
@@ -167,6 +173,7 @@ export class Session {
     const s: SentRow = { seq: this.seq++, price: o.price ?? null, text, t: this.now(), kind: o.kind, cuttable: interruptible };
     void row;
     this.audioFreeAt = Math.max(this.now(), this.audioFreeAt) + estSpeechMs(text);
+    if (!interruptible) this.uncutFreeAt = this.audioFreeAt;
     this.r?.sent.push(s);
     if (o.gate) {
       const p = { seq: s.seq, text, kind: o.kind, t: s.t, round: this.r?.k ?? -1 };
@@ -185,7 +192,7 @@ export class Session {
   // ---------------------------------------------------------------- lifecycle
   begin() {
     this.later(() => this.greetingDone('fallback-timer'), this.t.greetingFallbackMs);
-    this.later(() => this.timeUp(), this.t.capMs);
+    this.capTimer = this.later(() => this.timeUp(), this.t.capMs);
   }
 
   private greetingDone(src: string) {
@@ -334,10 +341,18 @@ export class Session {
   }
 
   private onInterrupt(m: Record<string, unknown>) {
-    this.audioFreeAt = this.now(); // CR stops playback and drops queued tokens on an interrupt
+    // CR stops playback and drops queued tokens on an interrupt, except an uncuttable line, which plays on.
+    this.audioFreeAt = Math.max(this.now(), this.uncutFreeAt);
     const text = String(m.utteranceUntilInterrupt ?? '');
     const durMs = typeof m.durationUntilInterruptMs === 'number' ? m.durationUntilInterruptMs : null;
     if (this.state === 'clock' || this.state === 'answer' || this.state === 'intro') return this.freeze({ text, durMs });
+    // The caller cut "Leaving the saleroom?" short: its tokensPlayed will never come, so open the reply window now
+    // instead of waiting out the 9 s line fallback in silence.
+    if (this.state === 'frozen' && this.pending?.kind === 'leave-ask') {
+      const p = this.pending; this.pending = null;
+      this.d.log.add('leave-ask-cut', { seq: p.seq });
+      return this.played(p.kind, p.round);
+    }
     this.d.log.add('interrupt-ignored', { state: this.state });
   }
 
@@ -621,6 +636,51 @@ export class Session {
       this.state = 'ended';
       this.d.onEnd?.(this.endReason, summary);
     }, 400);
+  }
+
+  // ---------------------------------------------------------------- the line drops (applicationReconnect)
+  /** The WebSocket dropped and ConversationRelay may reconnect. Nothing sent now reaches the caller, so the clock, the
+   *  room's grace, the ceiling and every pacing timer stop: the room never buys a lot while the caller is off the line.
+   *  Only the call cap keeps running (the call is still billed). */
+  suspend() {
+    if (this.suspended || this.state === 'ended') return;
+    this.suspended = { at: this.now(), state: this.state };
+    this.d.log.add('suspend', { state: this.state });
+    for (const h of [...this.timers]) if (h !== this.capTimer) this.cancel(h);
+    this.quietTimer = this.ceilingTimer = this.candidateTimer = this.waitTimer = null;
+    if (this.r) this.r.graceTimer = null;
+    this.pending = null;
+    this.buffered = null;
+    this.askId++; // a model sentence still streaming would land in a dead socket
+  }
+
+  /** The same call reconnected. The caller is re-anchored on a price they heard before the drop, never a lower phrase
+   *  sent into the dead socket and never a higher one than they heard. */
+  resume() {
+    const s = this.suspended;
+    if (!s) return;
+    this.suspended = null;
+    this.d.log.add('resume', { state: this.state, downMs: Math.round(this.now() - s.at) });
+    this.audioFreeAt = this.uncutFreeAt = this.now();
+    this.clientSpeaking = this.partialOpen = false;
+    this.leaveAsked = false;
+    const r = this.r;
+    switch (this.state) {
+      case 'ended': return;
+      case 'greeting': return this.greetingDone('reconnect');
+      case 'closing': return this.end();
+      case 'hammer': return this.startLot((r?.k ?? 0) + 1);
+      case 'intro': return this.startLot(r?.k ?? 0);
+    }
+    if (!r || r.done) return this.startLot((r?.k ?? -1) + 1);
+    // clock / frozen / answer: the last price confirmed played, or timed as heard, before the drop.
+    const live = r.sent.filter(x => !x.dropped);
+    const heard = noInterruptPrice(live, s.at);
+    const price = this.state === 'clock' ? heard.price : (r.frozenPrice ?? heard.price);
+    for (const x of r.sent) if (x.price !== null && !x.played && x.seq > (heard.seq ?? -1) && x.price !== price) x.dropped = true;
+    this.clearWait();
+    if (price === null) return this.startClock();
+    this.resumeAt(price, LINES.lineBack);
   }
 
   /** The socket closed for good: an open round is abandoned, timers stop. */

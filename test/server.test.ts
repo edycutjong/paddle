@@ -103,3 +103,28 @@ test('the house log keeps at most 500 rows in memory however many unsigned reque
   assert.equal(h.rows.length, 500);
   assert.ok(h.dropped >= 20);
 });
+
+test('a socket replaced by a reconnect closes late: the resumed call is not suspended or disposed', async () => {
+  const sid = 'CA' + '9'.repeat(32);
+  const open = async () => {
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/relay`, { headers: { 'x-twilio-signature': sign('tok', 'wss://paddle.example/relay', {}) } });
+    await new Promise((res, rej) => { ws.on('open', res); ws.on('error', rej); });
+    return ws;
+  };
+  const a = await open();
+  a.send(JSON.stringify({ type: 'setup', callSid: sid, customParameters: { mode: 'public' } }));
+  await new Promise(res => setTimeout(res, 50));
+  const b = await open();
+  b.send(JSON.stringify({ type: 'setup', callSid: sid, connectionType: 'reconnect', customParameters: { mode: 'public' } }));
+  await new Promise(res => setTimeout(res, 50));
+  a.close(); // the old socket's close arrives after the reconnect
+  await new Promise(res => setTimeout(res, 100));
+  const l = live.get(sid)!;
+  assert.equal(l.disposeTimer, null, 'no dispose armed for the live call');
+  assert.ok(l.out.ws, 'the call still has its socket');
+  assert.ok(l.log.rows.some(r => r.k === 'ws-close' && r.current === false));
+  b.close();
+  await new Promise(res => setTimeout(res, 100));
+  assert.ok(live.get(sid)?.disposeTimer, 'closing the current socket arms the dispose');
+  clearTimeout(live.get(sid)!.disposeTimer!); live.get(sid)?.session?.dispose(); live.delete(sid);
+});

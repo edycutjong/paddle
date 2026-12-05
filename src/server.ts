@@ -201,7 +201,10 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
             return;
           } else l.session = publicSession(callSid, params, out, l.log);
           l.session.begin();
-        } else if (reconnect) l.log.add('reconnect-resumed', { state: l.session.state });
+        } else if (reconnect) {
+          l.log.add('reconnect-resumed', { state: l.session.state });
+          if (l.session instanceof Session) l.session.resume();
+        }
         if (!reconnect && !l.recordingSid) void record(callSid, l);
         return;
       }
@@ -210,9 +213,13 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     ws.on('close', (code, reason) => {
       if (!l) return;
       const cur = l;
-      cur.log.add('ws-close', { code, reason: reason.toString().slice(0, 200) });
-      if (cur.out.ws === ws) cur.out.ws = null;
-      // applicationReconnect: keep the session briefly in case Twilio reconnects the same call.
+      cur.log.add('ws-close', { code, reason: reason.toString().slice(0, 200), current: cur.out.ws === ws });
+      // A socket that a reconnect already replaced closes late: the call lives on the new socket, so leave it alone
+      // (disposing here would end the resumed call 15 s later).
+      if (cur.out.ws !== ws) return;
+      cur.out.ws = null;
+      // applicationReconnect: hold the session (clock stopped) briefly in case Twilio reconnects the same call.
+      if (cur.session instanceof Session) cur.session.suspend();
       cur.disposeTimer = setTimeout(() => { cur.session?.dispose(); live.delete(cur.log.callSid); }, 15000);
     });
   }
