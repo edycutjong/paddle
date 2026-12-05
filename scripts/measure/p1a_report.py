@@ -93,6 +93,10 @@ if os.path.exists(wp):
             if abs(c[0] - (t + guess)) < .4: res.append(c[0] - t)
         guess = st.median(res)
     resid = [abs(r_ - guess) * 1000 for r_ in res]
+    fit_pairs = []
+    for t in ons:
+        c = min(merged, key=lambda s_: abs(s_[0] - (t + guess)))
+        fit_pairs.append(dict(agent_speaking_on_server_s=round(t, 4), audio_onset_rec_s=c[0], residual_ms=round((c[0] - t - guess) * 1000, 1)))
     # Whisper word timestamps on the agent channel (independent of ConversationRelay's own text)
     cache = os.path.join(d, 'whisper-agent.json')
     if not os.path.exists(cache):
@@ -117,7 +121,8 @@ if os.path.exists(wp):
         per.append(dict(round=p['round'], price=p['price'], audio_ms=round((seg[1] - seg[0]) * 1000), price_word_end_ms=round(price_end * 1000) if price_end else None,
                         whisper=' '.join(wd[0] for wd in ws)))
     pe = [q['price_word_end_ms'] for q in per if q['price_word_end_ms']]
-    rec = dict(agent_channel=1, offset_fit_residual_ms=stats(resid), phrases=per, audio_ms=stats([q['audio_ms'] for q in per]),
+    rec = dict(agent_channel_index=1, vad=dict(threshold_rms=250, hop_s=.01, merge_gap_s=.35, segments=merged),
+               offset_fit=dict(offset_s=round(guess, 4), pairs=fit_pairs), offset_fit_residual_ms=stats(resid), phrases=per, audio_ms=stats([q['audio_ms'] for q in per]),
                price_word_end_from_audio_onset_ms=stats(pe), price_word_end_from_send_ms=stats([e + l for e, l in zip(pe, [st.median(lat)] * len(pe))]) if pe else None,
                phrases_over_1500ms=sum(q['audio_ms'] > 1500 for q in per))
 

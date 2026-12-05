@@ -217,7 +217,540 @@
   }
  ],
  "item5_recording": {
-  "agent_channel": 1,
+  "agent_channel_index": 1,
+  "vad": {
+   "threshold_rms": 250,
+   "hop_s": 0.01,
+   "merge_gap_s": 0.35,
+   "segments": [
+    [
+     0.89,
+     9.03
+    ],
+    [
+     13.02,
+     13.46
+    ],
+    [
+     14.09,
+     15.41
+    ],
+    [
+     15.97,
+     17.32
+    ],
+    [
+     17.81,
+     19.36
+    ],
+    [
+     19.92,
+     20.73
+    ],
+    [
+     21.09,
+     21.67
+    ],
+    [
+     22.25,
+     23.79
+    ],
+    [
+     24.36,
+     25.99
+    ],
+    [
+     26.5,
+     27.72
+    ],
+    [
+     28.2,
+     29.0
+    ],
+    [
+     31.03,
+     31.5
+    ],
+    [
+     32.06,
+     33.38
+    ],
+    [
+     33.92,
+     34.73
+    ],
+    [
+     35.09,
+     35.67
+    ],
+    [
+     36.2,
+     37.83
+    ],
+    [
+     38.39,
+     39.86
+    ],
+    [
+     40.43,
+     41.74
+    ],
+    [
+     42.45,
+     43.79
+    ],
+    [
+     49.02,
+     49.51
+    ],
+    [
+     50.06,
+     51.71
+    ],
+    [
+     52.25,
+     53.73
+    ],
+    [
+     54.27,
+     56.01
+    ],
+    [
+     56.51,
+     57.62
+    ],
+    [
+     57.97,
+     59.31
+    ],
+    [
+     67.05,
+     67.51
+    ],
+    [
+     68.09,
+     69.44
+    ],
+    [
+     70.0,
+     71.28
+    ],
+    [
+     71.84,
+     73.11
+    ],
+    [
+     73.62,
+     74.89
+    ],
+    [
+     75.44,
+     76.69
+    ],
+    [
+     77.14,
+     78.65
+    ],
+    [
+     79.2,
+     80.39
+    ],
+    [
+     80.98,
+     81.78
+    ],
+    [
+     85.05,
+     85.54
+    ],
+    [
+     86.07,
+     87.41
+    ],
+    [
+     87.96,
+     89.59
+    ],
+    [
+     90.12,
+     91.34
+    ],
+    [
+     91.87,
+     92.9
+    ],
+    [
+     93.53,
+     94.87
+    ],
+    [
+     103.02,
+     103.44
+    ],
+    [
+     104.07,
+     105.48
+    ],
+    [
+     106.07,
+     107.54
+    ],
+    [
+     108.09,
+     109.4
+    ],
+    [
+     109.95,
+     111.46
+    ],
+    [
+     111.98,
+     113.23
+    ],
+    [
+     113.69,
+     115.89
+    ],
+    [
+     121.01,
+     121.49
+    ],
+    [
+     122.03,
+     123.38
+    ],
+    [
+     123.91,
+     125.44
+    ],
+    [
+     125.96,
+     126.28
+    ],
+    [
+     126.93,
+     128.27
+    ],
+    [
+     139.08,
+     139.49
+    ],
+    [
+     140.02,
+     141.5
+    ],
+    [
+     141.99,
+     143.73
+    ],
+    [
+     144.31,
+     146.21
+    ],
+    [
+     157.09,
+     157.81
+    ],
+    [
+     158.17,
+     159.45
+    ],
+    [
+     159.93,
+     160.31
+    ]
+   ]
+  },
+  "offset_fit": {
+   "offset_s": -34.1914,
+   "pairs": [
+    {
+     "agent_speaking_on_server_s": 35.0626,
+     "audio_onset_rec_s": 0.89,
+     "residual_ms": 18.8
+    },
+    {
+     "agent_speaking_on_server_s": 47.2223,
+     "audio_onset_rec_s": 13.02,
+     "residual_ms": -11.0
+    },
+    {
+     "agent_speaking_on_server_s": 48.2776,
+     "audio_onset_rec_s": 14.09,
+     "residual_ms": 3.7
+    },
+    {
+     "agent_speaking_on_server_s": 50.1665,
+     "audio_onset_rec_s": 15.97,
+     "residual_ms": -5.1
+    },
+    {
+     "agent_speaking_on_server_s": 52.0396,
+     "audio_onset_rec_s": 17.81,
+     "residual_ms": -38.2
+    },
+    {
+     "agent_speaking_on_server_s": 54.0915,
+     "audio_onset_rec_s": 19.92,
+     "residual_ms": 19.9
+    },
+    {
+     "agent_speaking_on_server_s": 56.4144,
+     "audio_onset_rec_s": 22.25,
+     "residual_ms": 27.0
+    },
+    {
+     "agent_speaking_on_server_s": 58.5683,
+     "audio_onset_rec_s": 24.36,
+     "residual_ms": -16.9
+    },
+    {
+     "agent_speaking_on_server_s": 60.7078,
+     "audio_onset_rec_s": 26.5,
+     "residual_ms": -16.4
+    },
+    {
+     "agent_speaking_on_server_s": 62.4336,
+     "audio_onset_rec_s": 28.2,
+     "residual_ms": -42.2
+    },
+    {
+     "agent_speaking_on_server_s": 65.2161,
+     "audio_onset_rec_s": 31.03,
+     "residual_ms": 5.3
+    },
+    {
+     "agent_speaking_on_server_s": 66.2701,
+     "audio_onset_rec_s": 32.06,
+     "residual_ms": -18.7
+    },
+    {
+     "agent_speaking_on_server_s": 68.1076,
+     "audio_onset_rec_s": 33.92,
+     "residual_ms": 3.8
+    },
+    {
+     "agent_speaking_on_server_s": 70.3987,
+     "audio_onset_rec_s": 36.2,
+     "residual_ms": -7.3
+    },
+    {
+     "agent_speaking_on_server_s": 72.57,
+     "audio_onset_rec_s": 38.39,
+     "residual_ms": 11.4
+    },
+    {
+     "agent_speaking_on_server_s": 74.6102,
+     "audio_onset_rec_s": 40.43,
+     "residual_ms": 11.2
+    },
+    {
+     "agent_speaking_on_server_s": 76.5592,
+     "audio_onset_rec_s": 42.45,
+     "residual_ms": 82.2
+    },
+    {
+     "agent_speaking_on_server_s": 83.2177,
+     "audio_onset_rec_s": 49.02,
+     "residual_ms": -6.3
+    },
+    {
+     "agent_speaking_on_server_s": 84.2454,
+     "audio_onset_rec_s": 50.06,
+     "residual_ms": 6.0
+    },
+    {
+     "agent_speaking_on_server_s": 86.4244,
+     "audio_onset_rec_s": 52.25,
+     "residual_ms": 17.0
+    },
+    {
+     "agent_speaking_on_server_s": 88.4615,
+     "audio_onset_rec_s": 54.27,
+     "residual_ms": -0.1
+    },
+    {
+     "agent_speaking_on_server_s": 90.7233,
+     "audio_onset_rec_s": 56.51,
+     "residual_ms": -21.9
+    },
+    {
+     "agent_speaking_on_server_s": 92.0716,
+     "audio_onset_rec_s": 57.97,
+     "residual_ms": 89.8
+    },
+    {
+     "agent_speaking_on_server_s": 101.2287,
+     "audio_onset_rec_s": 67.05,
+     "residual_ms": 12.7
+    },
+    {
+     "agent_speaking_on_server_s": 102.2702,
+     "audio_onset_rec_s": 68.09,
+     "residual_ms": 11.2
+    },
+    {
+     "agent_speaking_on_server_s": 104.1692,
+     "audio_onset_rec_s": 70.0,
+     "residual_ms": 22.2
+    },
+    {
+     "agent_speaking_on_server_s": 106.0314,
+     "audio_onset_rec_s": 71.84,
+     "residual_ms": 0.0
+    },
+    {
+     "agent_speaking_on_server_s": 107.8244,
+     "audio_onset_rec_s": 73.62,
+     "residual_ms": -13.0
+    },
+    {
+     "agent_speaking_on_server_s": 109.6159,
+     "audio_onset_rec_s": 75.44,
+     "residual_ms": 15.5
+    },
+    {
+     "agent_speaking_on_server_s": 111.3597,
+     "audio_onset_rec_s": 77.14,
+     "residual_ms": -28.3
+    },
+    {
+     "agent_speaking_on_server_s": 113.3799,
+     "audio_onset_rec_s": 79.2,
+     "residual_ms": 11.5
+    },
+    {
+     "agent_speaking_on_server_s": 115.2154,
+     "audio_onset_rec_s": 80.98,
+     "residual_ms": -44.0
+    },
+    {
+     "agent_speaking_on_server_s": 119.2422,
+     "audio_onset_rec_s": 85.05,
+     "residual_ms": -0.9
+    },
+    {
+     "agent_speaking_on_server_s": 120.2886,
+     "audio_onset_rec_s": 86.07,
+     "residual_ms": -27.2
+    },
+    {
+     "agent_speaking_on_server_s": 122.1542,
+     "audio_onset_rec_s": 87.96,
+     "residual_ms": -2.8
+    },
+    {
+     "agent_speaking_on_server_s": 124.3201,
+     "audio_onset_rec_s": 90.12,
+     "residual_ms": -8.8
+    },
+    {
+     "agent_speaking_on_server_s": 126.0546,
+     "audio_onset_rec_s": 91.87,
+     "residual_ms": 6.8
+    },
+    {
+     "agent_speaking_on_server_s": 127.6408,
+     "audio_onset_rec_s": 93.53,
+     "residual_ms": 80.6
+    },
+    {
+     "agent_speaking_on_server_s": 137.2243,
+     "audio_onset_rec_s": 103.02,
+     "residual_ms": -13.0
+    },
+    {
+     "agent_speaking_on_server_s": 138.2731,
+     "audio_onset_rec_s": 104.07,
+     "residual_ms": -11.7
+    },
+    {
+     "agent_speaking_on_server_s": 140.2639,
+     "audio_onset_rec_s": 106.07,
+     "residual_ms": -2.5
+    },
+    {
+     "agent_speaking_on_server_s": 142.2851,
+     "audio_onset_rec_s": 108.09,
+     "residual_ms": -3.7
+    },
+    {
+     "agent_speaking_on_server_s": 144.1285,
+     "audio_onset_rec_s": 109.95,
+     "residual_ms": 12.9
+    },
+    {
+     "agent_speaking_on_server_s": 146.1628,
+     "audio_onset_rec_s": 111.98,
+     "residual_ms": 8.6
+    },
+    {
+     "agent_speaking_on_server_s": 147.8992,
+     "audio_onset_rec_s": 113.69,
+     "residual_ms": -17.8
+    },
+    {
+     "agent_speaking_on_server_s": 148.6554,
+     "audio_onset_rec_s": 113.69,
+     "residual_ms": -774.0
+    },
+    {
+     "agent_speaking_on_server_s": 155.2082,
+     "audio_onset_rec_s": 121.01,
+     "residual_ms": -6.8
+    },
+    {
+     "agent_speaking_on_server_s": 156.2474,
+     "audio_onset_rec_s": 122.03,
+     "residual_ms": -26.0
+    },
+    {
+     "agent_speaking_on_server_s": 158.0872,
+     "audio_onset_rec_s": 123.91,
+     "residual_ms": 14.2
+    },
+    {
+     "agent_speaking_on_server_s": 160.1511,
+     "audio_onset_rec_s": 125.96,
+     "residual_ms": 0.3
+    },
+    {
+     "agent_speaking_on_server_s": 161.0322,
+     "audio_onset_rec_s": 126.93,
+     "residual_ms": 89.2
+    },
+    {
+     "agent_speaking_on_server_s": 173.2351,
+     "audio_onset_rec_s": 139.08,
+     "residual_ms": 36.3
+    },
+    {
+     "agent_speaking_on_server_s": 174.2657,
+     "audio_onset_rec_s": 140.02,
+     "residual_ms": -54.4
+    },
+    {
+     "agent_speaking_on_server_s": 176.1841,
+     "audio_onset_rec_s": 141.99,
+     "residual_ms": -2.7
+    },
+    {
+     "agent_speaking_on_server_s": 178.4885,
+     "audio_onset_rec_s": 144.31,
+     "residual_ms": 12.9
+    },
+    {
+     "agent_speaking_on_server_s": 178.985,
+     "audio_onset_rec_s": 144.31,
+     "residual_ms": -483.7
+    },
+    {
+     "agent_speaking_on_server_s": 191.2268,
+     "audio_onset_rec_s": 157.09,
+     "residual_ms": 54.6
+    }
+   ]
+  },
   "offset_fit_residual_ms": {
    "n": 55,
    "p50": 12.9,

@@ -1,0 +1,45 @@
+{
+ "taken_at_utc": "2026-12-05T00:22:01+00:00",
+ "balance": {
+  "balance": "22.13",
+  "currency": "USD"
+ },
+ "usage_records_today": [
+  {
+   "category": "calls",
+   "description": "Voice Minutes",
+   "usage": "5",
+   "usage_unit": "minutes",
+   "count": "3",
+   "count_unit": "calls",
+   "price": "0.35",
+   "price_unit": "usd",
+   "start_date": "2026-12-05",
+   "end_date": "2026-12-05"
+  },
+  {
+   "category": "conversation-relay",
+   "description": "Conversation Relay",
+   "usage": "5",
+   "usage_unit": "minute",
+   "count": "3",
+   "count_unit": "minute",
+   "price": "0.35",
+   "price_unit": "usd",
+   "start_date": "2026-12-05",
+   "end_date": "2026-12-05"
+  },
+  {
+   "category": "totalprice",
+   "description": "Total Price",
+   "usage": "0.35",
+   "usage_unit": "usd",
+   "count": null,
+   "count_unit": "",
+   "price": "0.35",
+   "price_unit": "usd",
+   "start_date": "2026-12-05",
+   "end_date": "2026-12-05"
+  }
+ ]
+}

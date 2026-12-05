@@ -1216,14 +1216,6 @@
    }
   },
   {
-   "t": 90509.892,
-   "wall": 1796429365101.13,
-   "k": "phrase-played",
-   "round": 2,
-   "idx": 3,
-   "sinceSendMs": 2279
-  },
-  {
    "t": 90509.991,
    "wall": 1796429365101.229,
    "k": "in-info",
@@ -1232,6 +1224,14 @@
     "name": "agentSpeaking",
     "value": "off"
    }
+  },
+  {
+   "t": 90509.892,
+   "wall": 1796429365101.13,
+   "k": "phrase-played",
+   "round": 2,
+   "idx": 3,
+   "sinceSendMs": 2279
   },
   {
    "t": 90511.572,
@@ -1674,14 +1674,6 @@
    }
   },
   {
-   "t": 111149.607,
-   "wall": 1796429385740.845,
-   "k": "phrase-played",
-   "round": 3,
-   "idx": 5,
-   "sinceSendMs": 1758.1
-  },
-  {
    "t": 111149.697,
    "wall": 1796429385740.935,
    "k": "in-info",
@@ -1690,6 +1682,14 @@
     "name": "agentSpeaking",
     "value": "off"
    }
+  },
+  {
+   "t": 111149.607,
+   "wall": 1796429385740.845,
+   "k": "phrase-played",
+   "round": 3,
+   "idx": 5,
+   "sinceSendMs": 1758.1
   },
   {
    "t": 111151.462,
@@ -2767,14 +2767,6 @@
    }
   },
   {
-   "t": 159929.329,
-   "wall": 1796429434520.567,
-   "k": "phrase-played",
-   "round": 6,
-   "idx": 2,
-   "sinceSendMs": 2058.6
-  },
-  {
    "t": 159929.452,
    "wall": 1796429434520.691,
    "k": "in-info",
@@ -2783,6 +2775,14 @@
     "name": "agentSpeaking",
     "value": "off"
    }
+  },
+  {
+   "t": 159929.329,
+   "wall": 1796429434520.567,
+   "k": "phrase-played",
+   "round": 6,
+   "idx": 2,
+   "sinceSendMs": 2058.6
   },
   {
    "t": 159929.813,
@@ -3057,16 +3057,6 @@
    "sinceSendMs": 2298.7
   },
   {
-   "t": 178269.533,
-   "wall": 1796429452860.771,
-   "k": "in-info",
-   "msg": {
-    "type": "info",
-    "name": "agentSpeaking",
-    "value": "off"
-   }
-  },
-  {
    "t": 178269.796,
    "wall": 1796429452861.034,
    "k": "out-text",
@@ -3076,6 +3066,16 @@
    "text": "Now at two sixty, who will take it? ",
    "kind": "clock",
    "interruptible": true
+  },
+  {
+   "t": 178269.533,
+   "wall": 1796429452860.771,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
   },
   {
    "t": 178488.502,

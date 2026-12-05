@@ -1,0 +1,10 @@
+# fly volumes list --app paddle-saleroom (2026-12-05T00:22:01Z)
+ ID                   │ STATE   │ NAME        │ SIZE │ REGION │ ZONE │ ENCRYPTED │ ATTACHED VM    │ CREATED AT     
+ vol_vjyjm8qool083k9v │ created │ paddle_data │ 1GB  │ iad    │ 31d1 │ true      │ 895ed1a659d578 │ 20 minutes ago 
+
+
+# fly ips list --app paddle-saleroom
+ VERSION │ IP                      │ TYPE                       │ REGION │ NETWORK │ CREATED AT       
+ v6      │ 2a09:8280:1::23c:df11:0 │ public ingress (dedicated) │ global │         │ 19m36s ago       
+ v4      │ 66.241.124.141          │ public ingress (shared)    │        │         │ Jan 1 0001 00:00 
+
