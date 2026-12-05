@@ -28,3 +28,11 @@ test('real-call transcripts (P1b): every true bid sold, every question did not',
   for (const t of ['Same mine?', 'Do I shop mine?', 'Mine? What', 'Mine. What', 'Mine. What does', 'Say mine?', 'Mine?', 'Same mine'])
     assert.equal(isBidText(t), false, t);
 });
+
+test('an excited repeated "mine" is one bid, and "please" does not cancel it', () => {
+  for (const t of ['Mine! Mine! Mine! Mine!', 'Mine, mine, mine, mine, mine.', 'Oh, mine mine mine!', 'Mine, please.', 'Mine please'])
+    assert.equal(isBidText(t), true, t);
+  // Repetition never lets a question or an instruction through.
+  for (const t of ['Mine? Mine? Mine?', 'Say mine mine mine', 'Mine mine. What does that mean', 'Please say mine'])
+    assert.equal(isBidText(t), false, t);
+});
