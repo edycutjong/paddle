@@ -59,7 +59,7 @@ export function createDial(root) {
     const idx = line ? bulbIndex(p, ladder) : -1;
     const lotNo = line?.lot?.lotNo;
     const roomSale = line && line.sold && line.sold.outcome === 'sold_room';
-    const who = line && (roomSale ? 'THE ROOM' : line.paddle ? `PADDLE ${line.paddle}` : line.idle ? 'THE ROOM' : '');
+    const who = line && (roomSale ? 'THE ROOM' : line.paddle ? `PADDLE ${line.paddle}` : '');
     lot.textContent = line ? (lotNo ? `LOT ${lotNo} · ${who}` : `${who} · ON THE LINE`) : 'THE TELEPHONE SALEROOM';
     price.textContent = p == null ? '—' : String(p);
     const [word, cls] = STATE_WORD[st] || STATE_WORD.connected;

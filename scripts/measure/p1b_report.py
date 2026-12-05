@@ -132,7 +132,7 @@ def one(d):
                     row['truth_full'] = truth_full
                     row.pop('exact'); row.pop('error_steps', None)  # Whisper's completed word is not the truth here
                 elif o['hammerPrice'] == truth:
-                    row['tie_flag_on_exact'] = True  # pre-c8b5562: right price, wrong label ("Still at two" read as a tie)
+                    row['tie_flag_on_exact'] = True  # earlier resolver build: right price, wrong label ("Still at two" read as a tie)
             row['correct'] = row.get('exact', False) or row.get('tie_ok', False)
         sales.append(row)
     steps = []

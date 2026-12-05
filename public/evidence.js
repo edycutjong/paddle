@@ -32,7 +32,7 @@ function accuracy() {
     dist.append(h('div', { class: 'bar' }, h('i', { style: false }), h('span', { text: `${label}: ${v}` })));
   [...dist.querySelectorAll('i')].forEach((el, i) => { el.style.width = Math.max(2, Math.round(([zero, tie, other][i] / max) * 260)) + 'px'; });
   const byRule = r => sold.filter(x => x.ambiguous === 'True' && x.rule === r).length;
-  dist.append(h('p', { class: 'hint', text: `${ties} of ${sold.length} caller sales were flagged ambiguous: ${byRule('A2+tie')} sales labelled A2+tie by the resolver (${sold.filter(x => x.rule === 'A2+tie' && x.tie_flag_on_exact === 'True').length} carry the false tie label from before commit c8b5562: right price, wrong flag), ${byRule('unaligned')} cut-in texts that did not match the clock, ${byRule('no-interrupt')} keypad bids with no interrupt. ${sold.filter(x => x.tie_ok === 'True').length} was a genuine tie by the audio.` }));
+  dist.append(h('p', { class: 'hint', text: `${ties} of ${sold.length} caller sales were flagged ambiguous: ${byRule('A2+tie')} sales labelled A2+tie by the resolver (${sold.filter(x => x.rule === 'A2+tie' && x.tie_flag_on_exact === 'True').length} carry the false tie label from an earlier resolver build: right price, wrong flag), ${byRule('unaligned')} cut-in texts that did not match the clock, ${byRule('no-interrupt')} keypad bids with no interrupt. ${sold.filter(x => x.tie_ok === 'True').length} was a genuine tie by the audio.` }));
 }
 accuracy();
 for (const [id, v] of [['r-prod', 'prod'], ['r-strict', 'strict']]) document.getElementById(id).addEventListener('click', () => {

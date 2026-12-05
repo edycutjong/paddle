@@ -1,5 +1,5 @@
 // The browser call button: Twilio Voice JS SDK, a capped /token, the caller's OWN dial and tape (SSE filtered to their
-// session), a keypad (any key = bid) and plain-language errors. Loaded by /judge and /call.
+// session), a keypad (any key is a bid once the clock is running) and plain-language errors. Loaded by /judge and /call.
 import { h, createDial, renderCard, openEvents } from '/static/lib.js';
 
 const BUCKET = document.body.dataset.bucket === 'judge' ? 'judge' : 'public';
@@ -64,7 +64,6 @@ const ERR = {
   mic: 'The microphone could not be opened. Close other apps that use it, then press Call again.',
   net: 'Network trouble: could not reach the saleroom. Check your connection and press Call again.',
   cap: 'Too many browser calls from this connection right now. Try again later, or dial the number.',
-  capday: 'The saleroom\'s browser-call allowance for today is used up. Try again later, or dial the number.',
   server: 'The saleroom is not taking browser calls right now. Dial the number instead.',
   closed: 'The saleroom is closed right now. The board and the evidence stay open.',
   dropped: 'The connection dropped. Check your network and press Call again.',

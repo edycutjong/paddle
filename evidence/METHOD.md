@@ -62,7 +62,7 @@ D-background-cap on older builds. The audio itself stays out of git: Twilio stor
   - the cut phrase began that next price.
 
   Such a sale is **correct** (`tie_ok`) when the hammer is that half-heard next price, and it is left out of the
-  exact count. `A2+tie` on a sale at the plain truth is the false-tie label from before commit c8b5562 (right price,
+  exact count. `A2+tie` on a sale at the plain truth is the false-tie label from an earlier resolver build, since fixed (right price,
   wrong flag), and it counts as exact. **Correct** = exact or `tie_ok`.
 - **Clock alignment.** Server time maps onto the recording by one constant offset per call. The offset is fitted
   between every `agentSpeaking:on` event and the nearest agent-channel audio onset (energy VAD), over 4 iterations

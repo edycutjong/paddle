@@ -2,6 +2,7 @@ import { h, createDial, renderCard, openEvents, fmtEt, fmtPhone } from '/static/
 
 const dial = createDial(document.getElementById('dialwrap'));
 const card = document.getElementById('card');
+const soldAt = new Map();          // line id -> when this viewer first saw the hammer (the call ends a little later)
 const lines = new Map();           // id -> LineState (live)
 let today = null, frozen = null;   // frozen = the last sold line, kept on screen after the call ends
 const dayParam = new URLSearchParams(location.search).get('day');
@@ -86,8 +87,8 @@ async function strip() {
 }
 
 openEvents('/events', {
-  line: l => { lines.set(l.id, l); render(); },
-  gone: g => { const l = lines.get(g.id); if (l && l.sold && l.sold.price != null && !l.bench) frozen = { ...l, idle: true, state: 'sold', at: new Date().toISOString(), keptAt: Date.now(), paddle: l.sold.outcome === 'sold_caller' ? l.paddle : null }; lines.delete(g.id); render(); },
+  line: l => { if (l.sold && !soldAt.has(l.id)) soldAt.set(l.id, Date.now()); lines.set(l.id, l); render(); },
+  gone: g => { const l = lines.get(g.id); if (l && l.sold && l.sold.price != null && !l.bench) frozen = { ...l, idle: true, state: 'sold', at: new Date(soldAt.get(g.id) ?? Date.now()).toISOString(), keptAt: soldAt.get(g.id) ?? Date.now(), paddle: l.sold.outcome === 'sold_caller' ? l.paddle : null }; lines.delete(g.id); soldAt.delete(g.id); render(); },
   sold: s => { if (!s.bench) loadToday(); },
 });
 loadToday();

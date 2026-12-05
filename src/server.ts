@@ -219,7 +219,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
           houseLog.add('guard', { reason: 'token-' + lim.why });
           res.setHeader('retry-after', String(lim.retryAfterS));
           return json(res, 429, { error: 'token-cap', retryAfterS: lim.retryAfterS,
-            message: lim.why === 'day' ? "The saleroom's browser-call allowance for today is used up. Try again later, or dial the number."
+            message: lim.why === 'day' ? "The saleroom's browser-call allowance for the last 24 hours is used up. Try again later, or dial the number."
               : 'Too many browser calls from this connection right now. Try again later, or dial the number.' });
         }
         const bucket: Bucket = u.searchParams.get('bucket') === 'judge' ? 'judge' : 'public';
