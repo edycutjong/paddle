@@ -258,7 +258,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       }
       if (req.method === 'GET' && u.pathname === '/api/evidence/rows') return json(res, 200, evidenceRows());
       if (req.method === 'GET' && /^\/img\/\d+\.jpg$/.test(u.pathname)) return serveImage(res, Number(u.pathname.slice(5, -4)));
-      if (req.method === 'GET' && servePublic(res, u.pathname)) return;
+      if (req.method === 'GET' && servePublic(res, u.pathname, cfg.publicPhone)) return;
       if (req.method === 'POST' && u.pathname === '/voice') {
         const p = await twilioForm(req, res, pq); if (!p) return;
         const from = p.From || '';

@@ -1,4 +1,4 @@
-// Static pages and assets for the public site (board, /judge, /call, /evidence, /relay-log). No templating and no
+// Static pages and assets for the public site (board, /judge, /call, /evidence, /relay-log). One server-side substitution (the phone number on /judge) and no
 // build step: the pages are plain files in public/ and read live data from the JSON/SSE endpoints. A strict CSP means no
 // script, style, font or image can load from a third party (fonts, the Voice SDK and the Met images are served from here);
 // the one third-party connection allowed is Twilio's own, for the Voice SDK.
@@ -27,7 +27,7 @@ const TYPES: Record<string, string> = {
 const cache = new Map<string, Buffer>();
 
 /** Serve a page or a static asset; returns false when the path is not one of ours. */
-export function servePublic(res: http.ServerResponse, pathname: string): boolean {
+export function servePublic(res: http.ServerResponse, pathname: string, phone = ''): boolean {
   let rel: string | null = PAGES[pathname] ?? null;
   if (!rel) {
     const m = /^\/(static|fonts|vendor)\/([A-Za-z0-9._-]+)$/.exec(pathname);
@@ -43,6 +43,14 @@ export function servePublic(res: http.ServerResponse, pathname: string): boolean
   if (!body || process.env.NODE_ENV !== 'production') { body = fs.readFileSync(file); cache.set(file, body); }
   const long = ext === '.woff2';
   res.writeHead(200, { 'content-type': type, 'cache-control': long ? 'public, max-age=31536000, immutable' : 'public, max-age=60', ...SECURITY_HEADERS });
-  res.end(body);
+  res.end(rel === 'judge.html' ? withPhone(body, phone) : body);
   return true;
+}
+
+/** The one server-side substitution: /judge carries the number in its HTML, so a reader with scripts off still sees digits. */
+export function withPhone(body: Buffer, phone: string): Buffer | string {
+  const m = /^\+1(\d{3})(\d{3})(\d{4})$/.exec(phone);
+  if (!m) return body;
+  return body.toString('utf8').replace('<a class="tap" id="phone" href="#callui">Dial the saleroom</a>',
+    `<a class="tap" id="phone" href="tel:${phone}">+1 (${m[1]}) ${m[2]}-${m[3]}</a>`);
 }
