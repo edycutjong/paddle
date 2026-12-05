@@ -14,7 +14,7 @@ test('item 16 + 13: questions containing "mine", and "mind", never bid', () => {
   assert.equal(checkBid('Mine? What does that mean?'), 'question-mark');
   assert.equal(checkBid('Mine. What does that'), 'candidate-too-long');
   assert.equal(checkBid('Same mine'), 'other-word');
-  assert.equal(checkBid('Say mine?'), 'opener');
+  assert.equal(checkBid('Say mine?'), 'question-mark'); assert.equal(checkBid('Say mine'), 'opener');
   assert.equal(checkBid('mind'), 'no-word');
 });
 
