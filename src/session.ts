@@ -499,7 +499,7 @@ export class Session {
     const id = ++this.askId;
     const live = () => this.state === 'answer' && this.askId === id;
     let spoke = false;
-    void this.d.llm.ask(this.askInput('frozen', r.plan, text),
+    void this.d.llm.ask({ ...this.askInput('frozen', r.plan, text), saleContext: this.wonThisCall > 0 },
       intent => intent !== 'leave' && intent !== 'unclear',
       s => { if (live()) { spoke = true; this.say(s + ' ', { kind: 'answer' }); } },
     ).then(res => {

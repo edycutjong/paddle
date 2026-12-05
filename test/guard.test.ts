@@ -21,3 +21,12 @@ test('sentence splitter streams complete sentences and keeps the remainder', () 
   assert.deepEqual(takeSentences('It is gold. And it ticks', true), [['It is gold.', 'And it ticks'], '']);
   assert.deepEqual(takeSentences('Really?! Yes. '), [['Really?!', 'Yes.'], '']);
 });
+
+test('when every model fails, code still guesses the intent from the words', async () => {
+  const { codeIntent } = await import('../src/llm.ts');
+  assert.equal(codeIntent('Who made it and when?'), 'question');
+  assert.equal(codeIntent('Let me have it for fifty.'), 'haggle');
+  assert.equal(codeIntent('I said one-sixty!'), 'dispute');
+  assert.equal(codeIntent('I have to go.'), 'leave');
+  assert.equal(codeIntent('Lovely weather'), 'chatter');
+});
