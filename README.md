@@ -39,6 +39,8 @@ Cut in inside a price and the tie goes to you, at that lower price.
 | [`/judge`](https://paddle-saleroom.fly.dev/judge) | The number, plus a browser call button with a live clock and a keypad |
 | [`/relay-log`](https://paddle-saleroom.fly.dev/relay-log) | The ConversationRelay messages of a live call, as they cross the WebSocket |
 | [`/evidence`](https://paddle-saleroom.fly.dev/evidence) | The measured tables below, rendered from `evidence/` |
+| [`/about`](https://paddle-saleroom.fly.dev/about) | The project page: one recorded sale (lot 1 of call …e69d1e) replayed with its audio, dial and wire log in sync |
+| [`/pitch`](https://paddle-saleroom.fly.dev/pitch) | The 10-slide pitch deck (arrow keys or swipe; `N` for speaker notes) |
 
 Live screenshots of a two-caller run on the deployed build are in [`evidence/p1d/`](evidence/p1d/) (`judge-A-clock.png`, `judge-A-sold.png`, `live-board-two-lines.png`).
 
