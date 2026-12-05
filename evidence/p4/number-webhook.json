@@ -1,0 +1,13 @@
+{
+ "checked_utc": "2026-12-05T07:02:34Z",
+ "source": "Twilio REST IncomingPhoneNumbers (read-only)",
+ "numbers": [
+  {
+   "phone_number": "+14058644630",
+   "voice_url": "https://paddle-saleroom.fly.dev/voice",
+   "voice_method": "POST",
+   "status_callback": "https://paddle-saleroom.fly.dev/call-status",
+   "voice_fallback_url": null
+  }
+ ]
+}

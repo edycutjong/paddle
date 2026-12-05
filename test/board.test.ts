@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 // The live board: bus state from real session-log rows, SSE filters, privacy, the public pages, /token and the guard
 // wired into /voice, and the socket flood breaker. Signature validation is off here (it is covered in server.test.ts).
 import { test, after } from 'node:test';
@@ -105,6 +106,29 @@ test('pages: the five routes and their assets are served with a strict CSP; noth
   const html = await (await fetch(local + '/')).text();
   assert.ok(!/https?:\/\/(?!paddle)/.test(html.replace(/http:\/\/www\.w3\.org\/2000\/svg/g, '')), 'no third-party URL on the board page');
   assert.ok(!/<script(?![^>]*src=)/.test(html) && !/ style=/.test(html), 'no inline script or style (CSP)');
+});
+
+test('pages: /about allows its inline blocks by sha256 only, load nothing third-party, and carry no style attributes', async () => {
+  for (const p of ['/about']) {
+    const r = await fetch(local + p);
+    assert.equal(r.status, 200, p);
+    const csp = r.headers.get('content-security-policy') ?? '';
+    const html = await r.text();
+    assert.ok(!csp.includes('unsafe-inline') && !csp.includes('unsafe-eval'), p + ' policy stays strict');
+    const blocks = [...html.matchAll(/<(script|style)(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/\1>/g)];
+    assert.ok(blocks.length >= 2, p + ' has its inline style and script');
+    for (const [, kind, body] of blocks) {
+      const h = `'sha256-${crypto.createHash('sha256').update(body!, 'utf8').digest('base64')}'`;
+      assert.match(csp, new RegExp(`${kind}-src 'self'[^;]*${h.replace(/[+/=]/g, '\\$&')}`), `${p} ${kind} block hash in the policy`);
+    }
+    assert.ok(!/\sstyle="/.test(html), p + ': no style attributes (the policy blocks them)');
+    for (const m of html.matchAll(/<(?:img|script|link|audio|source|iframe)\b[^>]*\b(?:src|href)="([^"]+)"/g)) {
+      assert.ok(!/^(https?:)?\/\/(?!paddle-saleroom\.fly\.dev\/)/.test(m[1]!), `${p} loads ${m[1]} from another origin`);
+    }
+  }
+  const board = await fetch(local + '/');
+  assert.doesNotMatch(board.headers.get('content-security-policy') ?? '', /sha256-/, 'pages without inline blocks keep the plain policy');
+  await board.arrayBuffer();
 });
 
 test('/api/today, /api/hammers, /api/evidence/*, /api/config answer with the committed shapes', async () => {

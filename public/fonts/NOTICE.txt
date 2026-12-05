@@ -1,1 +1,2 @@
 Libre Bodoni, Libre Franklin and Azeret Mono: SIL Open Font License 1.1 (https://openfontlicense.org). Latin subsets self-hosted from Google Fonts.
+LibreBodoni-700i.woff (bold italic, for the /about and /pitch headlines): Fontsource @fontsource/libre-bodoni, SIL Open Font License 1.1, Latin subset.

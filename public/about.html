@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paddle · the auctioneer that wants you to interrupt</title>
+<meta name="description" content="A phone auction on Twilio ConversationRelay: shout “mine!” and the server sells you the lot at the last price you fully heard.">
+<link rel="canonical" href="https://paddle-saleroom.fly.dev/about">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paddle">
+<meta property="og:title" content="Paddle · the auctioneer that wants you to interrupt">
+<meta property="og:description" content="Shout “mine!” and the server sells you the lot at the last price you fully heard. 0 overcharges in 69 test-call sales.">
+<meta property="og:url" content="https://paddle-saleroom.fly.dev/about">
+<meta property="og:image" content="https://paddle-saleroom.fly.dev/static/og-image.png?v=p2a3">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12291F">
+<link rel="preload" href="/fonts/LibreBodoni-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/LibreFranklin-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Libre Bodoni";src:url(/fonts/LibreBodoni-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Libre Bodoni";src:url(/fonts/LibreBodoni-700i.woff) format("woff");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Bodoni";src:url(/fonts/LibreBodoni-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/fonts/LibreFranklin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/fonts/LibreFranklin-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Azeret Mono";src:url(/fonts/AzeretMono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root {
+  --bg:      #12291F;  /* saleroom baize green */
+  --card:    #F3ECDD;  /* catalogue paper */
+  --ink:     #F3ECDD;  /* text on baize */
+  --ink-card:#1B1A16;  /* text on catalogue paper */
+  --muted:   #9FB0A4;  /* sage: credit lines, secondary labels */
+  --dim:     #2C4639;  /* an unlit bulb; the prices the caller never heard */
+  --before:  #F4A93C;  /* clock running: the lit bulb */
+  --after:   #E2412C;  /* hammer down: the red sold dot, ONLY on SOLD */
+  --rule:    #3A5A4A;  /* hairlines */
+  --face:    #0B1D15;  /* the dial face (from _tokens.css) */
+  --font-display: "Libre Bodoni", "Bodoni 72", "Didot", Georgia, serif;
+  --font-body:    "Libre Franklin", "Franklin Gothic Book", Arial, sans-serif;
+  --font-data:    "Azeret Mono", "Menlo", monospace;
+  --soft: #DCD5C6; --paper-rule: #CDBFA5; --paper-soft: #5E574C;
+  --pad: clamp(20px, 5vw, 64px);
+}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scrollbar-color:var(--rule) var(--face)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--before);color:var(--ink-card)}
+a{color:inherit}
+main p a{text-underline-offset:3px;text-decoration-color:var(--rule);transition:color .2s,text-decoration-color .2s}
+main p a:hover{color:var(--before);text-decoration-color:var(--before)}
+:focus-visible{outline:2px solid var(--before);outline-offset:3px;border-radius:2px}
+code,.mono{font-family:var(--font-data);font-variant-ligatures:none}
+.skip{position:absolute;left:-999px;top:8px;background:var(--before);color:var(--ink-card);padding:8px 14px;z-index:9}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:600 12px/1.3 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--before);margin:0 0 14px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;letter-spacing:-.012em;font-variant-numeric:lining-nums}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02}
+h2 em,h1 em{font-style:italic;color:var(--before)}
+.lede{max-width:62ch;color:var(--soft);font-size:18px;margin:18px 0 0}
+.n{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+
+/* ── header ── */
+.top{position:relative;z-index:3;display:flex;align-items:center;gap:22px;padding:20px var(--pad);max-width:1440px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:34px;height:34px}
+.brand b{font:700 23px/1 var(--font-display)}
+.brand i{font:italic 400 17px var(--font-display);color:var(--muted)}
+.top nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+.top nav a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px;transition:border-color .2s,color .2s}
+.top nav a:hover{border-color:var(--before);color:var(--before)}
+.top .call{font:600 14px var(--font-body);background:var(--before);color:var(--ink-card);padding:9px 14px;text-decoration:none;transition:filter .2s,transform .2s}
+.top .call:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+/* ── hero ── */
+.hero{position:relative;isolation:isolate;padding:28px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% 0;z-index:-1;background:
+  radial-gradient(760px 560px at 74% 40%,rgba(244,169,60,.13),transparent 62%),
+  radial-gradient(900px 520px at 8% 100%,rgba(5,14,10,.55),transparent 65%),
+  radial-gradient(1400px 900px at 50% -30%,rgba(243,236,221,.05),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;pointer-events:none;background:
+  repeating-linear-gradient(115deg,rgba(243,236,221,.016) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(25deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,5.5vw,82px);line-height:.98;margin:8px 0 24px}
+.hero h1 em{text-shadow:0 0 36px rgba(244,169,60,.32)}
+.sub{max-width:36em;color:var(--soft);font-size:18.5px;margin:0}
+.sub b{color:var(--ink);font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);padding:13px 19px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;background:rgba(11,29,21,.5);transition:border-color .2s,transform .2s,background .2s}
+.btn:hover{border-color:var(--before);transform:translateY(-1px)}
+.btn svg{width:17px;height:17px}
+.btn.go{background:var(--before);border-color:var(--before);color:var(--ink-card);box-shadow:0 10px 34px -12px rgba(244,169,60,.6)}
+.btn.go:hover{background:#F7B656}
+.dialline{margin:16px 0 0;font-size:15px;color:var(--muted)}
+.dialline a{color:var(--ink);font-weight:600;text-decoration-color:var(--rule);text-underline-offset:3px}
+.dialline a:hover{text-decoration-color:var(--before)}
+.strip{margin:14px 0 0;font:12.5px/1.7 var(--font-data);color:var(--muted);letter-spacing:.01em}
+.strip span+span::before{content:" · ";color:var(--rule)}
+
+/* the stage: dial + lanes + player */
+.stage{margin:0;position:relative}
+.lotcap{display:flex;justify-content:space-between;gap:12px;font:600 11.5px/1.3 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 auto 10px;max-width:560px}
+.lotcap .rec{color:var(--before)}
+.dialbox{position:relative;max-width:560px;margin:0 auto}
+svg.dial{display:block;width:100%;height:auto;overflow:visible}
+.dial .b{fill:var(--dim);transition:fill .18s,opacity .25s}
+.dial .b.lit{fill:var(--before)}
+.dial .b.head{fill:var(--before);filter:url(#glow)}
+.dial .b.on{fill:var(--before);opacity:.35}
+.dial .b.stop{fill:var(--after);stroke:var(--before);stroke-width:3;filter:url(#glowR)}
+.dial .b.ghost{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 3}
+.dial .lotno{font:600 15px var(--font-body);letter-spacing:.2em;fill:var(--muted)}
+.dial .price{font:700 170px var(--font-display);fill:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.dial .state{font:italic 700 66px var(--font-display);fill:var(--after)}
+.dial .state.small{font:600 17px var(--font-body);font-style:normal;letter-spacing:.2em;fill:var(--before)}
+.dial .heardnote{font:15px var(--font-data);fill:var(--muted)}
+.lanes{position:relative;max-width:560px;margin:18px auto 0;padding-left:84px;cursor:pointer}
+.lane{position:relative;height:46px;margin:6px 0}
+.lane svg{display:block;width:100%;height:100%}
+.lname{position:absolute;left:-84px;top:50%;transform:translateY(-50%);font:11px var(--font-data);color:var(--muted);letter-spacing:.02em}
+.wa{fill:#6E8A7A}.wc{fill:var(--before);opacity:.85}
+.lanes.playing .wa,.lanes.playing .wc{opacity:.35}
+.lanes:hover .wa{fill:#8DAA99}.lanes:hover .wc{opacity:1}.lanes:hover .lname{color:var(--ink)}
+.brand:hover b{color:var(--before)}.brand b{transition:color .2s}
+.lanes .wl{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.lanes .wl.g{stroke:var(--muted);stroke-dasharray:3 3}
+.ll{position:absolute;top:-17px;font:11px var(--font-data);color:var(--muted);white-space:nowrap;transform:translateX(3px)}
+.ll.g{color:var(--muted);font-style:italic}
+.shout{position:absolute;top:50%;font:italic 700 26px/1 var(--font-display);color:var(--before);text-shadow:0 0 18px rgba(244,169,60,.45);transform:translate(-112%,-50%);white-space:nowrap}
+.soldmark{position:absolute;bottom:-15px;font:600 10.5px var(--font-body);letter-spacing:.16em;color:#F59A8C;white-space:nowrap;transform:translateX(3px)}
+.playhead{position:absolute;top:-4px;bottom:-4px;left:84px;width:2px;background:var(--ink);box-shadow:0 0 12px rgba(243,236,221,.6);opacity:0;transform-origin:left;pointer-events:none}
+.lanes.playing .playhead,.lanes.paused .playhead{opacity:1}
+.prog{position:absolute;inset:0 auto 0 84px;width:0;pointer-events:none;overflow:hidden}
+.player{display:flex;align-items:center;gap:14px;max-width:560px;margin:22px auto 0}
+.play{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;font:600 15px var(--font-body);color:var(--ink-card);background:var(--ink);border:0;padding:12px 18px 12px 14px;cursor:pointer;transition:transform .2s,background .2s}
+.play:hover{background:#FFF8EA;transform:translateY(-1px)}
+.play .ic{width:26px;height:26px;border-radius:50%;background:var(--ink-card);display:grid;place-items:center}
+.play .ic svg{width:11px;height:11px;fill:var(--ink)}
+.play[aria-pressed="true"] .tri{display:none}
+.play:not([aria-pressed="true"]) .bars{display:none}
+.pstate{font:12.5px/1.5 var(--font-data);color:var(--muted)}
+.fine{max-width:560px;margin:14px auto 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+/* ── the wire ── */
+.wire{padding:96px 0 90px;border-top:1px solid var(--rule);position:relative}
+.wire h2 .n{font-family:var(--font-display);font-style:italic;color:var(--before)}
+.wiregrid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:44px}
+.term{background:#0A1A13;border:1px solid var(--rule);box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
+.term header{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--rule);font:12px var(--font-data);color:var(--muted)}
+.term header i{width:9px;height:9px;border-radius:50%;background:var(--dim);display:inline-block}
+.term header i:first-child{background:var(--after)}
+.term header i:nth-child(2){background:var(--before)}
+.term header span{margin-left:8px}
+.term ol{list-style:none;margin:0;padding:14px 0 16px;font:12.5px/1.55 var(--font-data)}
+.term li{display:grid;grid-template-columns:62px 18px minmax(0,1fr);gap:0 10px;padding:4px 18px;color:var(--soft);transition:background .25s,color .25s,opacity .25s}
+.term li .short{display:none}
+.term li .ts{background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;text-align:left}
+.term li .ts:hover{color:var(--before);text-decoration:underline}
+.term li .dir{color:var(--muted)}
+.term li code{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.term li.w-in .dir{color:var(--before)}
+.term li.w-srv{color:var(--before)}
+.term li.w-srv code{color:var(--before);font-style:normal}
+.term li.k-interrupt{background:rgba(226,65,44,.09)}
+.term li.k-interrupt .dir,.term li.k-interrupt code{color:#F59A8C}
+.term.armed li{opacity:.28}
+.term.armed li.done{opacity:1}
+.term li.now{background:rgba(244,169,60,.12)}
+.term footer{padding:10px 16px 12px;border-top:1px solid var(--rule);font:11.5px/1.5 var(--font-data);color:var(--muted)}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.shot{margin:0}.shot figcaption{margin-top:10px}
+.frame{background:var(--face);border:1px solid var(--rule);padding:0;overflow:hidden;box-shadow:0 30px 70px -40px rgba(0,0,0,.85)}
+.frame .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule);font:11px var(--font-data);color:var(--muted)}
+.frame .bar i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.frame img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ── receipts ── */
+.receipts{padding:0 0 96px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.r{padding:30px 26px 26px;border-left:1px solid var(--rule)}
+.r:first-child{border-left:0;padding-left:0}
+.r .big{font:700 clamp(46px,5vw,74px)/1 var(--font-display);font-variant-numeric:lining-nums tabular-nums;display:block;letter-spacing:-.02em}
+.r .big small{font-size:.42em;color:var(--muted);letter-spacing:0;margin-left:4px}
+.r .big .of{color:var(--muted)}
+.r p{margin:12px 0 10px;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.r .src{font:10.5px/1.4 var(--font-data);color:var(--muted);overflow-wrap:anywhere}
+.rstrip{margin:16px 0 0;font:12.5px/1.7 var(--font-data);color:var(--muted)}
+
+/* ── catalogue band (paper) ── */
+.cat{background:var(--card);color:var(--ink-card);padding:96px 0;position:relative;isolation:isolate;overflow-x:clip}
+.cat::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.6;background:
+  radial-gradient(circle at 15% 0%,rgba(255,255,255,.55),transparent 45%),
+  repeating-radial-gradient(circle at 40% 60%,rgba(27,26,22,.022) 0 1px,transparent 1px 3px)}
+.cat .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
+.plate{position:relative;background:#E7DDC8;padding:34px;box-shadow:inset 0 0 0 1px var(--paper-rule)}
+.plate img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;mix-blend-mode:multiply}
+.sticker{position:absolute;right:-22px;top:-26px;width:132px;height:132px;border-radius:50%;background:var(--after);color:var(--card);display:grid;place-content:center;text-align:center;transform:rotate(-9deg);box-shadow:0 3px 0 rgba(27,26,22,.18),0 14px 30px -12px rgba(226,65,44,.6)}
+.sticker small{font:600 11px/1.2 var(--font-body);letter-spacing:.2em}
+.sticker strong{font:700 44px/1 var(--font-display);font-variant-numeric:lining-nums}
+.platecap{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
+.platecap .lot{font:600 12px var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--paper-soft);grid-row:span 2}
+.platecap h3{font:italic 700 34px/1.05 var(--font-display)}
+.platecap p{margin:0;font-size:14.5px;color:var(--paper-soft)}
+.platecap .est{grid-column:2;font:15px var(--font-data);color:var(--ink-card)}
+.cat .eyebrow{color:#9A5B14}
+.cat h2{color:var(--ink-card)}
+.cat h2 em{color:var(--after)}
+.steps{list-style:none;counter-reset:s;margin:26px 0 0;padding:0;border-top:1px solid var(--paper-rule)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--paper-rule);font-size:16.5px;line-height:1.5}
+.steps li::before{content:counter(s);font:700 26px/1 var(--font-display);color:var(--paper-soft)}
+.steps b{font-weight:600}
+.tape{margin:22px 0 0;font:14px/1.75 var(--font-data);color:var(--paper-soft)}
+.tape .heard{color:var(--ink-card)}
+.tape s{text-decoration-color:var(--after);text-decoration-thickness:2px;color:var(--paper-soft)}
+.tape .mine{font:italic 700 20px var(--font-display);color:var(--after)}
+.tape .never{font:600 11px var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--paper-soft)}
+
+/* ── mechanism bento ── */
+.mech{padding:110px 0 100px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:46px}
+.card{background:linear-gradient(180deg,rgba(243,236,221,.035),rgba(243,236,221,.012));border:1px solid var(--rule);padding:26px 26px 24px;position:relative;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#557A66;transform:translateY(-2px)}
+.c1{grid-column:span 4;grid-row:span 2}.c2{grid-column:span 2}.c3{grid-column:span 2}.c4{grid-column:span 3}.c5{grid-column:span 3}
+.card .glyph{width:46px;height:46px;stroke:var(--before);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:18px}
+.card h3{font-size:clamp(24px,2.3vw,31px);line-height:1.1;margin-bottom:10px}
+.card p{margin:0;color:var(--soft);font-size:15.5px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.chip{font:11.5px/1 var(--font-data);color:var(--muted);border:1px solid var(--rule);padding:6px 8px;font-variant-ligatures:none}
+.said{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid var(--rule)}
+.said li{padding:7px 0 7px 16px;font-size:15px;line-height:1.45}
+.said .who{display:block;font:600 10.5px var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.said q{quotes:"“" "”";color:var(--ink);font-family:var(--font-display);font-size:17px}
+.said .by-model{border-left:2px solid var(--before);margin-left:-2px;background:linear-gradient(90deg,rgba(244,169,60,.08),transparent 70%)}
+.said .by-model .who{color:var(--before)}
+.c1 .guard{margin-top:22px;border-top:1px solid var(--rule);padding-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.guard div{font-size:13.5px;line-height:1.45;color:var(--soft)}
+.guard b{display:block;font:600 11px var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--before);margin-bottom:6px}
+.guard .no{font-family:var(--font-data);color:var(--muted)}
+.guard .no s{color:#F59A8C;text-decoration-color:var(--after)}
+
+/* ── conditions of sale ── */
+.cond{padding:100px 0;background:var(--face);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cond .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:start}
+.clauses{list-style:none;counter-reset:c;margin:0;padding:0;columns:2;column-gap:34px;column-rule:1px solid var(--rule)}
+.clauses li{break-inside:avoid;counter-increment:c;margin:0 0 26px;font-size:16px;line-height:1.55;color:var(--soft)}
+.clauses li::before{content:"Clause " counter(c);display:block;font:600 11px var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--before);margin-bottom:6px}
+.clauses li b{color:var(--ink);font-weight:600}
+.clauses cite{display:block;margin-top:6px;font:normal 11.5px var(--font-data);color:var(--muted)}
+
+/* ── FAQ ── */
+.faq{padding:100px 0}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
+.qa{border-top:1px solid var(--rule)}
+.qa details{border-bottom:1px solid var(--rule)}
+.qa summary{display:block;position:relative;cursor:pointer;list-style:none;padding:20px 44px 20px 0;font:700 21px/1.3 var(--font-display);transition:color .2s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--before);border-bottom:2px solid var(--before);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.qa details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.qa summary:hover{color:var(--before)}
+.qa details p{margin:0 0 22px;color:var(--soft);max-width:64ch;font-size:16px}
+
+/* ── final ── */
+.final{padding:120px 0 110px;text-align:center;position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--rule)}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 380px at 50% 100%,rgba(244,169,60,.16),transparent 70%)}
+.final h2{font-size:clamp(46px,7vw,104px)}
+.final p{color:var(--soft);margin:18px auto 0;max-width:46ch}
+.final .ctas{justify-content:center}
+.final .num{display:block;margin-top:26px;font:700 clamp(28px,4vw,46px)/1 var(--font-display);text-decoration:none;font-variant-numeric:lining-nums}
+.final .num:hover{color:var(--before)}
+.final small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+footer.foot{border-top:1px solid var(--rule);padding:30px var(--pad) 40px;max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13px;color:var(--muted)}
+footer.foot a{color:var(--soft);text-underline-offset:3px;text-decoration-color:var(--rule)}
+footer.foot a:hover{color:var(--before)}
+footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
+
+/* ── motion: reveal from a visible default; JS adds .armed only when it can play ── */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bulbin{from{opacity:0}to{opacity:1}}
+@keyframes land{0%{opacity:0;transform:translateY(-40px) scale(1.35) rotate(-24deg)}70%{opacity:1;transform:scale(.94) rotate(-7deg)}100%{transform:scale(1) rotate(-9deg)}}
+@keyframes thump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes shout{0%{opacity:0;transform:translate(-112%,-50%) scale(.6)}60%{opacity:1;transform:translate(-112%,-50%) scale(1.14)}100%{transform:translate(-112%,-50%) scale(1)}}
+.armed .hero .eyebrow,.armed .hero h1,.armed .hero .sub,.armed .hero .ctas,.armed .hero .dialline,.armed .hero .strip{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.armed .hero h1{animation-delay:.08s}.armed .hero .sub{animation-delay:.2s}.armed .hero .ctas{animation-delay:.3s}
+.armed .hero .dialline{animation-delay:.36s}.armed .hero .strip{animation-delay:.42s}
+.armed .dial .b{animation:bulbin .3s ease-out both}
+.armed .dial .b.stop{transform-box:fill-box;transform-origin:center;animation:bulbin .2s both,thump .5s .95s ease-out both}
+.armed .sticker:not(.done){animation:land .6s cubic-bezier(.3,1.4,.5,1) both;animation-play-state:paused}
+.armed .sticker.go:not(.done){animation-play-state:running}
+.shout.pop:not(.done){animation:shout .45s ease-out both}
+.settled .hero .copy>*,.settled .dial .b{animation:none!important}
+
+/* ── responsive ── */
+@media (max-width:1060px){
+  .top nav a.opt{display:none}
+  .hero .wrap,.wiregrid,.cat .wrap,.cond .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{max-width:620px;width:100%;margin:12px auto 0}
+  .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r:nth-child(3){border-left:0;padding-left:0}
+  .r:nth-child(n+3){border-top:1px solid var(--rule)}
+  .c1,.c2,.c3,.c4,.c5{grid-column:span 6;grid-row:auto}
+  .clauses{columns:1}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top{gap:12px}.top nav{display:none}.brand i{display:none}.top .call{margin-left:auto}
+  .hero{padding-top:10px}
+  .sub{font-size:17px}
+  .btn{padding:12px 15px}
+  .lanes{padding-left:0;margin-top:30px}
+  .lname{position:static;transform:none;display:block;margin-bottom:2px}
+  .lane{height:40px;margin:2px 0 14px}
+  .playhead,.prog{left:0}
+  .ll{display:none}
+  .lotcap{flex-direction:column;gap:4px}
+  .term li{grid-template-columns:46px 12px minmax(0,1fr);gap:0 6px;font-size:11.5px;padding:5px 12px}
+  .term li .full{display:none}.term li .short{display:block;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+  .term li .short::before{content:attr(data-short)}
+  .screens{grid-template-columns:minmax(0,1fr)}
+  .rgrid{grid-template-columns:minmax(0,1fr)}
+  .r,.r:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .r:first-child{border-top:0}
+  .sticker{width:104px;height:104px;right:-8px;top:-18px}.sticker strong{font-size:34px}
+  .plate{padding:20px}
+  .c1 .guard{grid-template-columns:minmax(0,1fr)}
+  .qa summary{font-size:19px}
+  footer.foot .ver{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .top nav,.top .call,.player,.skip,.playhead{display:none}
+  .hero::before,.hero::after,.final::before{display:none}
+  *{animation:none!important;transition:none!important;opacity:1!important}
+}
+.ll0{left:2.70%}
+.ll1{left:21.98%}
+.ll2{left:42.16%}
+.ll3{left:60.72%}
+.ll4{left:76.53%}
+.shout{left:70.72%}
+.soldmark{left:80.63%}
+</style>
+</head>
+<body>
+<a class="skip" href="#sale">Skip to the sale</a>
+<header class="top">
+  <a class="brand" href="/about" aria-label="Paddle, the telephone saleroom"><img src="/static/icon.svg" alt="" width="34" height="34"><b>Paddle</b><i>the telephone saleroom</i></a>
+  <nav aria-label="Sections">
+    <a class="opt" href="#wire">The wire</a><a class="opt" href="#receipts">Receipts</a><a class="opt" href="#rules">House rules</a>
+    <a class="opt" href="#conditions">Conditions</a><a class="opt" href="#questions">Questions</a><a href="/pitch">Pitch deck</a>
+  </nav>
+  <a class="call" href="/judge">Call the saleroom</a>
+</header>
+
+<main id="main">
+<section class="hero" id="sale">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Twilio Voice AI Hackathon · Track 2 · the voice-first NPC</p>
+      <h1>The auctioneer that wants you to <em>interrupt.</em></h1>
+      <p class="sub">An AI auctioneer chants a falling price on a live Twilio call. Say <i>mine</i>, or press any key once the clock is running, and the server, not the model, sells you the lot at the last price you fully heard. On <b>32 recorded test calls</b>, checked against a transcript of the recording, the hammer price was right in <b>69 of 69 sales</b> (68 exact, 1 tie that went to the caller), with <b>0 overcharges</b>.</p>
+      <div class="ctas">
+        <a class="btn" href="https://github.com/edycutjong/paddle"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+        <a class="btn" href="/pitch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>Pitch deck</a>
+        <a class="btn go" href="/judge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Call from your browser</a>
+      </div>
+      <p class="dialline">or dial <a href="tel:+14058644630">+1 (405) 864-4630</a>, wired to the same webhook but not yet tested from a handset</p>
+      <p class="strip"><span>prices from code, never the model</span><span>165 tests</span><span>17 recorded calls replay offline</span><span>MIT</span></p>
+    </div>
+
+    <figure class="stage" aria-labelledby="stagecap">
+      <figcaption class="lotcap" id="stagecap"><span class="rec">Lot 1 · a recorded test call</span><span>call placed 2026-12-05 00:59 UTC</span></figcaption>
+      <div class="dialbox">
+        <svg class="dial" id="dial" viewBox="0 0 640 640" role="img" aria-label="The saleroom clock for lot 1, stopped at 180 and sold to paddle 835. The amber arc is the prices that played; the dark arc is the 40 bulbs below it, the prices the caller never heard; the dashed bulb is 140, sent but never played.">
+          <defs>
+            <radialGradient id="faceg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#15342A"/><stop offset="1" stop-color="#0B1D15"/></radialGradient>
+            <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="glowR" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle cx="320" cy="320" r="318" fill="url(#faceg)"/>
+          <circle cx="320" cy="320" r="317" fill="none" stroke="#3A5A4A" stroke-width="2"/>
+          <circle cx="320" cy="320" r="262" fill="none" stroke="#1E3A2E" stroke-width="1"/>
+          <g id="bulbs"><circle class="b on" cx="320.0" cy="28.0" r="7"/><circle class="b on" cx="338.3" cy="28.6" r="7"/><circle class="b on" cx="356.6" cy="30.3" r="7"/><circle class="b on" cx="374.7" cy="33.2" r="7"/><circle class="b on" cx="392.6" cy="37.2" r="7"/><circle class="b on" cx="410.2" cy="42.3" r="7"/><circle class="b on" cx="427.5" cy="48.5" r="7"/><circle class="b on" cx="444.3" cy="55.8" r="7"/><circle class="b on" cx="460.7" cy="64.1" r="7"/><circle class="b on" cx="476.5" cy="73.5" r="7"/><circle class="b on" cx="491.6" cy="83.8" r="7"/><circle class="b on" cx="506.1" cy="95.0" r="7"/><circle class="b on" cx="519.9" cy="107.1" r="7"/><circle class="b on" cx="532.9" cy="120.1" r="7"/><circle class="b on" cx="545.0" cy="133.9" r="7"/><circle class="b on" cx="556.2" cy="148.4" r="7"/><circle class="b on" cx="566.5" cy="163.5" r="7"/><circle class="b on" cx="575.9" cy="179.3" r="7"/><circle class="b on" cx="584.2" cy="195.7" r="7"/><circle class="b on" cx="591.5" cy="212.5" r="7"/><circle class="b on" cx="597.7" cy="229.8" r="7"/><circle class="b on" cx="602.8" cy="247.4" r="7"/><circle class="b on" cx="606.8" cy="265.3" r="7"/><circle class="b on" cx="609.7" cy="283.4" r="7"/><circle class="b on" cx="611.4" cy="301.7" r="7"/><circle class="b on" cx="612.0" cy="320.0" r="7"/><circle class="b on" cx="611.4" cy="338.3" r="7"/><circle class="b on" cx="609.7" cy="356.6" r="7"/><circle class="b on" cx="606.8" cy="374.7" r="7"/><circle class="b on" cx="602.8" cy="392.6" r="7"/><circle class="b on" cx="597.7" cy="410.2" r="7"/><circle class="b on" cx="591.5" cy="427.5" r="7"/><circle class="b on" cx="584.2" cy="444.3" r="7"/><circle class="b on" cx="575.9" cy="460.7" r="7"/><circle class="b on" cx="566.5" cy="476.5" r="7"/><circle class="b on" cx="556.2" cy="491.6" r="7"/><circle class="b on" cx="545.0" cy="506.1" r="7"/><circle class="b on" cx="532.9" cy="519.9" r="7"/><circle class="b on" cx="519.9" cy="532.9" r="7"/><circle class="b on" cx="506.1" cy="545.0" r="7"/><circle class="b on" cx="491.6" cy="556.2" r="7"/><circle class="b on" cx="476.5" cy="566.5" r="7"/><circle class="b on" cx="460.7" cy="575.9" r="7"/><circle class="b on" cx="444.3" cy="584.2" r="7"/><circle class="b on" cx="427.5" cy="591.5" r="7"/><circle class="b on" cx="410.2" cy="597.7" r="7"/><circle class="b on" cx="392.6" cy="602.8" r="7"/><circle class="b on" cx="374.7" cy="606.8" r="7"/><circle class="b on" cx="356.6" cy="609.7" r="7"/><circle class="b on" cx="338.3" cy="611.4" r="7"/><circle class="b on" cx="320.0" cy="612.0" r="7"/><circle class="b on" cx="301.7" cy="611.4" r="7"/><circle class="b on" cx="283.4" cy="609.7" r="7"/><circle class="b on" cx="265.3" cy="606.8" r="7"/><circle class="b on" cx="247.4" cy="602.8" r="7"/><circle class="b on" cx="229.8" cy="597.7" r="7"/><circle class="b on" cx="212.5" cy="591.5" r="7"/><circle class="b on" cx="195.7" cy="584.2" r="7"/><circle class="b on" cx="179.3" cy="575.9" r="7"/><circle class="b stop" cx="163.5" cy="566.5" r="11"/><circle class="b" cx="148.4" cy="556.2" r="7"/><circle class="b" cx="133.9" cy="545.0" r="7"/><circle class="b" cx="120.1" cy="532.9" r="7"/><circle class="b" cx="107.1" cy="519.9" r="7"/><circle class="b" cx="95.0" cy="506.1" r="7"/><circle class="b" cx="83.8" cy="491.6" r="7"/><circle class="b" cx="73.5" cy="476.5" r="7"/><circle class="b" cx="64.1" cy="460.7" r="7"/><circle class="b" cx="55.8" cy="444.3" r="7"/><circle class="b" cx="48.5" cy="427.5" r="7"/><circle class="b" cx="42.3" cy="410.2" r="7"/><circle class="b" cx="37.2" cy="392.6" r="7"/><circle class="b" cx="33.2" cy="374.7" r="7"/><circle class="b" cx="30.3" cy="356.6" r="7"/><circle class="b" cx="28.6" cy="338.3" r="7"/><circle class="b" cx="28.0" cy="320.0" r="7"/><circle class="b" cx="28.6" cy="301.7" r="7"/><circle class="b" cx="30.3" cy="283.4" r="7"/><circle class="b" cx="33.2" cy="265.3" r="7"/><circle class="b ghost" cx="37.2" cy="247.4" r="7"/><circle class="b" cx="42.3" cy="229.8" r="7"/><circle class="b" cx="48.5" cy="212.5" r="7"/><circle class="b" cx="55.8" cy="195.7" r="7"/><circle class="b" cx="64.1" cy="179.3" r="7"/><circle class="b" cx="73.5" cy="163.5" r="7"/><circle class="b" cx="83.8" cy="148.4" r="7"/><circle class="b" cx="95.0" cy="133.9" r="7"/><circle class="b" cx="107.1" cy="120.1" r="7"/><circle class="b" cx="120.1" cy="107.1" r="7"/><circle class="b" cx="133.9" cy="95.0" r="7"/><circle class="b" cx="148.4" cy="83.8" r="7"/><circle class="b" cx="163.5" cy="73.5" r="7"/><circle class="b" cx="179.3" cy="64.1" r="7"/><circle class="b" cx="195.7" cy="55.8" r="7"/><circle class="b" cx="212.5" cy="48.5" r="7"/><circle class="b" cx="229.8" cy="42.3" r="7"/><circle class="b" cx="247.4" cy="37.2" r="7"/><circle class="b" cx="265.3" cy="33.2" r="7"/><circle class="b" cx="283.4" cy="30.3" r="7"/><circle class="b" cx="301.7" cy="28.6" r="7"/></g>
+          <text class="lotno" x="320" y="196" text-anchor="middle">LOT 1 · PADDLE 835</text>
+          <text class="price" id="dprice" x="320" y="384" text-anchor="middle">180</text>
+          <text class="state" id="dstate" x="320" y="466" text-anchor="middle">Sold</text>
+          <text class="heardnote" id="dnote" x="320" y="512" text-anchor="middle">the last price heard</text>
+        </svg>
+      </div>
+      <div class="lanes" id="lanes" role="group" aria-label="The call's two recorded channels; click to jump">
+        <div class="lane"><span class="lname">auctioneer</span>
+          <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><rect class="wa" x="0.00" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="4.50" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="9.01" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="13.51" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="18.02" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="22.52" y="24.76" width="2.79" height="10.47"/><rect class="wa" x="27.03" y="12.75" width="2.79" height="34.50"/><rect class="wa" x="31.53" y="9.73" width="2.79" height="40.54"/><rect class="wa" x="36.04" y="19.95" width="2.79" height="20.10"/><rect class="wa" x="40.54" y="24.76" width="2.79" height="10.47"/><rect class="wa" x="45.05" y="28.52" width="2.79" height="2.97"/><rect class="wa" x="49.55" y="21.99" width="2.79" height="16.02"/><rect class="wa" x="54.05" y="19.92" width="2.79" height="20.16"/><rect class="wa" x="58.56" y="19.92" width="2.79" height="20.16"/><rect class="wa" x="63.06" y="23.39" width="2.79" height="13.22"/><rect class="wa" x="67.57" y="22.83" width="2.79" height="14.34"/><rect class="wa" x="72.07" y="25.94" width="2.79" height="8.12"/><rect class="wa" x="76.58" y="21.74" width="2.79" height="16.52"/><rect class="wa" x="81.08" y="21.99" width="2.79" height="16.02"/><rect class="wa" x="85.59" y="25.80" width="2.79" height="8.40"/><rect class="wa" x="90.09" y="28.18" width="2.79" height="3.64"/><rect class="wa" x="94.59" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="99.10" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="103.60" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="108.11" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="112.61" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="117.12" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="121.62" y="23.11" width="2.79" height="13.78"/><rect class="wa" x="126.13" y="19.92" width="2.79" height="20.16"/><rect class="wa" x="130.63" y="25.04" width="2.79" height="9.91"/><rect class="wa" x="135.14" y="24.20" width="2.79" height="11.59"/><rect class="wa" x="139.64" y="22.83" width="2.79" height="14.34"/><rect class="wa" x="144.14" y="20.48" width="2.79" height="19.04"/><rect class="wa" x="148.65" y="21.74" width="2.79" height="16.52"/><rect class="wa" x="153.15" y="21.46" width="2.79" height="17.08"/><rect class="wa" x="157.66" y="28.04" width="2.79" height="3.92"/><rect class="wa" x="162.16" y="21.99" width="2.79" height="16.02"/><rect class="wa" x="166.67" y="26.47" width="2.79" height="7.06"/><rect class="wa" x="171.17" y="28.60" width="2.79" height="2.80"/><rect class="wa" x="175.68" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="180.18" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="184.68" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="189.19" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="193.69" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="198.20" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="202.70" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="207.21" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="211.71" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="216.22" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="220.72" y="18.83" width="2.79" height="22.34"/><rect class="wa" x="225.23" y="17.18" width="2.79" height="25.65"/><rect class="wa" x="229.73" y="21.99" width="2.79" height="16.02"/><rect class="wa" x="234.23" y="27.17" width="2.79" height="5.66"/><rect class="wa" x="238.74" y="27.17" width="2.79" height="5.66"/><rect class="wa" x="243.24" y="20.48" width="2.79" height="19.04"/><rect class="wa" x="247.75" y="24.20" width="2.79" height="11.59"/><rect class="wa" x="252.25" y="27.73" width="2.79" height="4.54"/><rect class="wa" x="256.76" y="27.45" width="2.79" height="5.10"/><rect class="wa" x="261.26" y="20.48" width="2.79" height="19.04"/><rect class="wa" x="265.77" y="20.48" width="2.79" height="19.04"/><rect class="wa" x="270.27" y="29.27" width="2.79" height="1.46"/><rect class="wa" x="274.77" y="23.39" width="2.79" height="13.22"/><rect class="wa" x="279.28" y="23.11" width="2.79" height="13.78"/><rect class="wa" x="283.78" y="25.94" width="2.79" height="8.12"/><rect class="wa" x="288.29" y="27.96" width="2.79" height="4.09"/><rect class="wa" x="292.79" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="297.30" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="301.80" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="306.31" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="310.81" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="315.32" y="18.27" width="2.79" height="23.46"/><rect class="wa" x="319.82" y="18.27" width="2.79" height="23.46"/><rect class="wa" x="324.32" y="25.94" width="2.79" height="8.12"/><rect class="wa" x="328.83" y="22.55" width="2.79" height="14.90"/><rect class="wa" x="333.33" y="24.48" width="2.79" height="11.03"/><rect class="wa" x="337.84" y="26.47" width="2.79" height="7.06"/><rect class="wa" x="342.34" y="22.27" width="2.79" height="15.46"/><rect class="wa" x="346.85" y="20.48" width="2.79" height="19.04"/><rect class="wa" x="351.35" y="27.73" width="2.79" height="4.54"/><rect class="wa" x="355.86" y="26.75" width="2.79" height="6.50"/><rect class="wa" x="360.36" y="25.80" width="2.79" height="8.40"/><rect class="wa" x="364.86" y="28.18" width="2.79" height="3.64"/><rect class="wa" x="369.37" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="373.87" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="378.38" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="382.88" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="387.39" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="391.89" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="396.40" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="400.90" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="405.41" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="409.91" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="414.41" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="418.92" y="25.80" width="2.79" height="8.40"/><rect class="wa" x="423.42" y="20.48" width="2.79" height="19.04"/><rect class="wa" x="427.93" y="21.46" width="2.79" height="17.08"/><rect class="wa" x="432.43" y="22.83" width="2.79" height="14.34"/><rect class="wa" x="436.94" y="28.18" width="2.79" height="3.64"/><rect class="wa" x="441.44" y="28.46" width="2.79" height="3.08"/><rect class="wa" x="445.95" y="19.95" width="2.79" height="20.10"/><rect class="wa" x="450.45" y="24.76" width="2.79" height="10.47"/><rect class="wa" x="454.95" y="27.17" width="2.79" height="5.66"/><rect class="wa" x="459.46" y="23.64" width="2.79" height="12.71"/><rect class="wa" x="463.96" y="23.11" width="2.79" height="13.78"/><rect class="wa" x="468.47" y="21.74" width="2.79" height="16.52"/><rect class="wa" x="472.97" y="23.67" width="2.79" height="12.66"/><rect class="wa" x="477.48" y="26.75" width="2.79" height="6.50"/><rect class="wa" x="481.98" y="29.30" width="2.79" height="1.40"/><rect class="wa" x="486.49" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="490.99" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="495.50" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="500.00" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="504.50" y="29.27" width="2.79" height="1.46"/><rect class="wa" x="509.01" y="17.18" width="2.79" height="25.65"/><rect class="wa" x="513.51" y="21.04" width="2.79" height="17.92"/><rect class="wa" x="518.02" y="23.92" width="2.79" height="12.15"/><rect class="wa" x="522.52" y="24.48" width="2.79" height="11.03"/><rect class="wa" x="527.03" y="28.66" width="2.79" height="2.69"/><rect class="wa" x="531.53" y="24.20" width="2.79" height="11.59"/><rect class="wa" x="536.04" y="27.03" width="2.79" height="5.94"/><rect class="wa" x="540.54" y="27.87" width="2.79" height="4.26"/><rect class="wa" x="545.05" y="26.08" width="2.79" height="7.84"/><rect class="wa" x="549.55" y="26.08" width="2.79" height="7.84"/><rect class="wa" x="554.05" y="29.05" width="2.79" height="1.90"/><rect class="wa" x="558.56" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="563.06" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="567.57" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="572.07" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="576.58" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="581.08" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="585.59" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="590.09" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="594.59" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="599.10" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="603.60" y="26.75" width="2.79" height="6.50"/><rect class="wa" x="608.11" y="7.52" width="2.79" height="44.97"/><rect class="wa" x="612.61" y="2.00" width="2.79" height="56.00"/><rect class="wa" x="617.12" y="12.75" width="2.79" height="34.50"/><rect class="wa" x="621.62" y="17.18" width="2.79" height="25.65"/><rect class="wa" x="626.13" y="25.58" width="2.79" height="8.85"/><rect class="wa" x="630.63" y="18.27" width="2.79" height="23.46"/><rect class="wa" x="635.14" y="19.39" width="2.79" height="21.22"/><rect class="wa" x="639.64" y="21.04" width="2.79" height="17.92"/><rect class="wa" x="644.14" y="17.74" width="2.79" height="24.53"/><rect class="wa" x="648.65" y="16.62" width="2.79" height="26.77"/><rect class="wa" x="653.15" y="17.74" width="2.79" height="24.53"/><rect class="wa" x="657.66" y="21.46" width="2.79" height="17.08"/><rect class="wa" x="662.16" y="22.55" width="2.79" height="14.90"/><rect class="wa" x="666.67" y="21.99" width="2.79" height="16.02"/><rect class="wa" x="671.17" y="21.04" width="2.79" height="17.92"/><rect class="wa" x="675.68" y="25.94" width="2.79" height="8.12"/><rect class="wa" x="680.18" y="22.55" width="2.79" height="14.90"/><rect class="wa" x="684.68" y="28.18" width="2.79" height="3.64"/><rect class="wa" x="689.19" y="21.46" width="2.79" height="17.08"/><rect class="wa" x="693.69" y="21.46" width="2.79" height="17.08"/><rect class="wa" x="698.20" y="20.48" width="2.79" height="19.04"/><rect class="wa" x="702.70" y="26.89" width="2.79" height="6.22"/><rect class="wa" x="707.21" y="23.67" width="2.79" height="12.66"/><rect class="wa" x="711.71" y="27.45" width="2.79" height="5.10"/><rect class="wa" x="716.22" y="28.80" width="2.79" height="2.41"/><rect class="wa" x="720.72" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="725.23" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="729.73" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="734.23" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="738.74" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="743.24" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="747.75" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="752.25" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="756.76" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="761.26" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="765.77" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="770.27" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="774.77" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="779.28" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="783.78" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="788.29" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="792.79" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="797.30" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="801.80" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="806.31" y="17.74" width="2.79" height="24.53"/><rect class="wa" x="810.81" y="17.74" width="2.79" height="24.53"/><rect class="wa" x="815.32" y="22.55" width="2.79" height="14.90"/><rect class="wa" x="819.82" y="23.11" width="2.79" height="13.78"/><rect class="wa" x="824.32" y="17.74" width="2.79" height="24.53"/><rect class="wa" x="828.83" y="23.39" width="2.79" height="13.22"/><rect class="wa" x="833.33" y="26.22" width="2.79" height="7.56"/><rect class="wa" x="837.84" y="21.99" width="2.79" height="16.02"/><rect class="wa" x="842.34" y="18.83" width="2.79" height="22.34"/><rect class="wa" x="846.85" y="19.95" width="2.79" height="20.10"/><rect class="wa" x="851.35" y="18.27" width="2.79" height="23.46"/><rect class="wa" x="855.86" y="12.75" width="2.79" height="34.50"/><rect class="wa" x="860.36" y="15.52" width="2.79" height="28.95"/><rect class="wa" x="864.86" y="21.46" width="2.79" height="17.08"/><rect class="wa" x="869.37" y="23.39" width="2.79" height="13.22"/><rect class="wa" x="873.87" y="24.48" width="2.79" height="11.03"/><rect class="wa" x="878.38" y="24.20" width="2.79" height="11.59"/><rect class="wa" x="882.88" y="23.64" width="2.79" height="12.71"/><rect class="wa" x="887.39" y="28.46" width="2.79" height="3.08"/><rect class="wa" x="891.89" y="23.92" width="2.79" height="12.15"/><rect class="wa" x="896.40" y="15.52" width="2.79" height="28.95"/><rect class="wa" x="900.90" y="19.92" width="2.79" height="20.16"/><rect class="wa" x="905.41" y="19.39" width="2.79" height="21.22"/><rect class="wa" x="909.91" y="23.39" width="2.79" height="13.22"/><rect class="wa" x="914.41" y="25.04" width="2.79" height="9.91"/><rect class="wa" x="918.92" y="16.08" width="2.79" height="27.83"/><rect class="wa" x="923.42" y="18.27" width="2.79" height="23.46"/><rect class="wa" x="927.93" y="27.96" width="2.79" height="4.09"/><rect class="wa" x="932.43" y="28.52" width="2.79" height="2.97"/><rect class="wa" x="936.94" y="23.92" width="2.79" height="12.15"/><rect class="wa" x="941.44" y="21.46" width="2.79" height="17.08"/><rect class="wa" x="945.95" y="22.83" width="2.79" height="14.34"/><rect class="wa" x="950.45" y="23.92" width="2.79" height="12.15"/><rect class="wa" x="954.95" y="29.36" width="2.79" height="1.29"/><rect class="wa" x="959.46" y="22.83" width="2.79" height="14.34"/><rect class="wa" x="963.96" y="21.99" width="2.79" height="16.02"/><rect class="wa" x="968.47" y="22.83" width="2.79" height="14.34"/><rect class="wa" x="972.97" y="25.04" width="2.79" height="9.91"/><rect class="wa" x="977.48" y="26.36" width="2.79" height="7.28"/><rect class="wa" x="981.98" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="986.49" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="990.99" y="29.40" width="2.79" height="1.20"/><rect class="wa" x="995.50" y="29.40" width="2.79" height="1.20"/><line class="wl" x1="27.0" x2="27.0" y1="0" y2="60"/><line class="wl" x1="219.8" x2="219.8" y1="0" y2="60"/><line class="wl" x1="421.6" x2="421.6" y1="0" y2="60"/><line class="wl" x1="607.2" x2="607.2" y1="0" y2="60"/><line class="wl g" x1="765.3" x2="765.3" y1="0" y2="60"/></svg>
+          <span class="ll ll0">300</span><span class="ll ll1">260</span><span class="ll ll2">220</span><span class="ll ll3">180</span><span class="ll g ll4">140 sent · 0 ms played</span><span class="soldmark">SOLD 180</span>
+        </div>
+        <div class="lane"><span class="lname">caller</span>
+          <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><rect class="wc" x="0.00" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="4.50" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="9.01" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="13.51" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="18.02" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="22.52" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="27.03" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="31.53" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="36.04" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="40.54" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="45.05" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="49.55" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="54.05" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="58.56" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="63.06" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="67.57" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="72.07" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="76.58" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="81.08" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="85.59" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="90.09" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="94.59" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="99.10" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="103.60" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="108.11" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="112.61" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="117.12" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="121.62" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="126.13" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="130.63" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="135.14" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="139.64" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="144.14" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="148.65" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="153.15" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="157.66" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="162.16" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="166.67" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="171.17" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="175.68" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="180.18" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="184.68" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="189.19" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="193.69" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="198.20" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="202.70" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="207.21" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="211.71" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="216.22" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="220.72" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="225.23" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="229.73" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="234.23" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="238.74" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="243.24" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="247.75" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="252.25" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="256.76" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="261.26" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="265.77" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="270.27" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="274.77" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="279.28" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="283.78" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="288.29" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="292.79" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="297.30" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="301.80" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="306.31" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="310.81" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="315.32" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="319.82" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="324.32" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="328.83" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="333.33" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="337.84" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="342.34" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="346.85" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="351.35" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="355.86" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="360.36" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="364.86" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="369.37" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="373.87" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="378.38" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="382.88" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="387.39" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="391.89" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="396.40" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="400.90" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="405.41" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="409.91" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="414.41" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="418.92" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="423.42" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="427.93" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="432.43" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="436.94" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="441.44" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="445.95" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="450.45" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="454.95" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="459.46" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="463.96" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="468.47" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="472.97" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="477.48" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="481.98" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="486.49" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="490.99" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="495.50" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="500.00" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="504.50" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="509.01" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="513.51" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="518.02" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="522.52" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="527.03" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="531.53" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="536.04" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="540.54" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="545.05" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="549.55" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="554.05" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="558.56" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="563.06" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="567.57" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="572.07" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="576.58" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="581.08" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="585.59" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="590.09" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="594.59" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="599.10" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="603.60" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="608.11" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="612.61" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="617.12" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="621.62" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="626.13" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="630.63" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="635.14" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="639.64" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="644.14" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="648.65" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="653.15" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="657.66" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="662.16" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="666.67" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="671.17" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="675.68" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="680.18" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="684.68" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="689.19" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="693.69" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="698.20" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="702.70" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="707.21" y="22.83" width="2.79" height="14.34"/><rect class="wc" x="711.71" y="13.31" width="2.79" height="33.38"/><rect class="wc" x="716.22" y="6.42" width="2.79" height="47.15"/><rect class="wc" x="720.72" y="6.42" width="2.79" height="47.15"/><rect class="wc" x="725.23" y="7.52" width="2.79" height="44.97"/><rect class="wc" x="729.73" y="9.73" width="2.79" height="40.54"/><rect class="wc" x="734.23" y="11.94" width="2.79" height="36.12"/><rect class="wc" x="738.74" y="18.83" width="2.79" height="22.34"/><rect class="wc" x="743.24" y="22.27" width="2.79" height="15.46"/><rect class="wc" x="747.75" y="28.60" width="2.79" height="2.80"/><rect class="wc" x="752.25" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="756.76" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="761.26" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="765.77" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="770.27" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="774.77" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="779.28" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="783.78" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="788.29" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="792.79" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="797.30" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="801.80" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="806.31" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="810.81" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="815.32" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="819.82" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="824.32" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="828.83" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="833.33" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="837.84" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="842.34" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="846.85" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="851.35" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="855.86" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="860.36" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="864.86" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="869.37" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="873.87" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="878.38" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="882.88" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="887.39" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="891.89" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="896.40" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="900.90" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="905.41" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="909.91" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="914.41" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="918.92" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="923.42" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="927.93" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="932.43" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="936.94" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="941.44" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="945.95" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="950.45" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="954.95" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="959.46" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="963.96" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="968.47" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="972.97" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="977.48" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="981.98" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="986.49" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="990.99" y="29.40" width="2.79" height="1.20"/><rect class="wc" x="995.50" y="29.40" width="2.79" height="1.20"/></svg>
+          <span class="shout" id="shout">Mine.</span>
+        </div>
+        <span class="playhead" id="playhead"></span>
+      </div>
+      <div class="player">
+        <button class="play" id="play" type="button" aria-pressed="false"><span class="ic"><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><svg class="bars" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg></span>Hear lot 1 sell</button>
+        <span class="pstate" id="pstate" aria-live="polite">11.1 s of the call · sound on</span>
+      </div>
+      <p class="fine">Audio: Twilio's two-channel recording of call …e69d1e; the caller is a synthetic voice (macOS <code>say</code>). Dial and wire log: the server's session log of the same call, synced by its four price phrases (±0.045 s).</p>
+    </figure>
+  </div>
+</section>
+
+<section class="wire" id="wire">
+  <div class="wrap">
+    <p class="eyebrow">The wire · the same eleven seconds on the WebSocket</p>
+    <h2>The interrupt reached the server <span class="n">131 ms</span> after “one forty” was sent. <em>None of it had played.</em></h2>
+    <p class="lede">The caller said “mine” over the end of “one eighty”. The server had already sent the next price, but the interrupt reported <code>durationUntilInterruptMs: 0</code>, so it charged the last price played in full: 180.</p>
+    <div class="wiregrid">
+      <div class="term" id="term">
+        <header><i></i><i></i><i></i><span>wss /relay · call …e69d1e · lot 1</span></header>
+        <ol id="wirelog"><li class="w-in k-info" data-t="0.315"><button class="ts" type="button" aria-label="Jump to 0.315 seconds"> 0.315</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;info&quot;,&quot;name&quot;:&quot;tokensPlayed&quot;,&quot;value&quot;:&quot;Game value, three hundred to five hundred.&quot;}</code><code class="short" data-short="tokensPlayed “Game value, three hundred to five hundred.”"></code></li><li class="w-out k-text" data-t="0.316"><button class="ts" type="button" aria-label="Jump to 0.316 seconds"> 0.316</button><span class="dir" aria-hidden="true">→</span><code class="full">{&quot;type&quot;:&quot;text&quot;,&quot;token&quot;:&quot;Now at three hundred, who will take it? &quot;,&quot;last&quot;:true,&quot;interruptible&quot;:true,&quot;preemptible&quot;:false}</code><code class="short" data-short="text “Now at three hundred, who will take it?” · interruptible"></code></li><li class="w-in k-info" data-t="2.474"><button class="ts" type="button" aria-label="Jump to 2.474 seconds"> 2.474</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;info&quot;,&quot;name&quot;:&quot;tokensPlayed&quot;,&quot;value&quot;:&quot;Now at three hundred, who will take it?&quot;}</code><code class="short" data-short="tokensPlayed “Now at three hundred, who will take it?”"></code></li><li class="w-out k-text" data-t="2.475"><button class="ts" type="button" aria-label="Jump to 2.475 seconds"> 2.475</button><span class="dir" aria-hidden="true">→</span><code class="full">{&quot;type&quot;:&quot;text&quot;,&quot;token&quot;:&quot;Now at two sixty, who will take it? &quot;,&quot;last&quot;:true,&quot;interruptible&quot;:true,&quot;preemptible&quot;:false}</code><code class="short" data-short="text “Now at two sixty, who will take it?” · interruptible"></code></li><li class="w-in k-info" data-t="4.634"><button class="ts" type="button" aria-label="Jump to 4.634 seconds"> 4.634</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;info&quot;,&quot;name&quot;:&quot;tokensPlayed&quot;,&quot;value&quot;:&quot;Now at two sixty, who will take it?&quot;}</code><code class="short" data-short="tokensPlayed “Now at two sixty, who will take it?”"></code></li><li class="w-out k-text" data-t="4.635"><button class="ts" type="button" aria-label="Jump to 4.635 seconds"> 4.635</button><span class="dir" aria-hidden="true">→</span><code class="full">{&quot;type&quot;:&quot;text&quot;,&quot;token&quot;:&quot;Now at two twenty, who will take it? &quot;,&quot;last&quot;:true,&quot;interruptible&quot;:true,&quot;preemptible&quot;:false}</code><code class="short" data-short="text “Now at two twenty, who will take it?” · interruptible"></code></li><li class="w-in k-info" data-t="6.735"><button class="ts" type="button" aria-label="Jump to 6.735 seconds"> 6.735</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;info&quot;,&quot;name&quot;:&quot;tokensPlayed&quot;,&quot;value&quot;:&quot;Now at two twenty, who will take it?&quot;}</code><code class="short" data-short="tokensPlayed “Now at two twenty, who will take it?”"></code></li><li class="w-out k-text" data-t="6.735"><button class="ts" type="button" aria-label="Jump to 6.735 seconds"> 6.735</button><span class="dir" aria-hidden="true">→</span><code class="full">{&quot;type&quot;:&quot;text&quot;,&quot;token&quot;:&quot;Now at one eighty, who will take it? &quot;,&quot;last&quot;:true,&quot;interruptible&quot;:true,&quot;preemptible&quot;:false}</code><code class="short" data-short="text “Now at one eighty, who will take it?” · interruptible"></code></li><li class="w-in k-info" data-t="8.495"><button class="ts" type="button" aria-label="Jump to 8.495 seconds"> 8.495</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;info&quot;,&quot;name&quot;:&quot;tokensPlayed&quot;,&quot;value&quot;:&quot;Now at one eighty, who will take it?&quot;}</code><code class="short" data-short="tokensPlayed “Now at one eighty, who will take it?”"></code></li><li class="w-out k-text" data-t="8.495"><button class="ts" type="button" aria-label="Jump to 8.495 seconds"> 8.495</button><span class="dir" aria-hidden="true">→</span><code class="full">{&quot;type&quot;:&quot;text&quot;,&quot;token&quot;:&quot;Now at one forty, who will take it? &quot;,&quot;last&quot;:true,&quot;interruptible&quot;:true,&quot;preemptible&quot;:false}</code><code class="short" data-short="text “Now at one forty, who will take it?” · interruptible"></code></li><li class="w-in k-info" data-t="8.626"><button class="ts" type="button" aria-label="Jump to 8.626 seconds"> 8.626</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;info&quot;,&quot;name&quot;:&quot;clientSpeaking&quot;,&quot;value&quot;:&quot;on&quot;}</code><code class="short" data-short="clientSpeaking “on”"></code></li><li class="w-in k-interrupt" data-t="8.626"><button class="ts" type="button" aria-label="Jump to 8.626 seconds"> 8.626</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;interrupt&quot;,&quot;utteranceUntilInterrupt&quot;:&quot;&quot;,&quot;durationUntilInterruptMs&quot;:0}</code><code class="short" data-short="interrupt · utteranceUntilInterrupt “” · durationUntilInterruptMs 0"></code></li><li class="w-srv k-resolver" data-t="8.627"><button class="ts" type="button" aria-label="Jump to 8.627 seconds"> 8.627</button><span class="dir" aria-hidden="true">·</span><code class="full">resolver: heard 180 · sent 140 · rule A2 · charged from what played</code><code class="short" data-short="resolver: heard 180 · sent 140 · rule A2 · charged from what played"></code></li><li class="w-in k-prompt" data-t="8.627"><button class="ts" type="button" aria-label="Jump to 8.627 seconds"> 8.627</button><span class="dir" aria-hidden="true">←</span><code class="full">{&quot;type&quot;:&quot;prompt&quot;,&quot;voicePrompt&quot;:&quot;Mine.&quot;,&quot;lang&quot;:&quot;en-US&quot;,&quot;last&quot;:false,&quot;turnState&quot;:&quot;start&quot;}</code><code class="short" data-short="prompt “Mine.”"></code></li><li class="w-out k-text" data-t="8.878"><button class="ts" type="button" aria-label="Jump to 8.878 seconds"> 8.878</button><span class="dir" aria-hidden="true">→</span><code class="full">{&quot;type&quot;:&quot;text&quot;,&quot;token&quot;:&quot;Sold, at one eighty, to paddle eight thirty five. &quot;,&quot;last&quot;:true,&quot;interruptible&quot;:false,&quot;preemptible&quot;:false}</code><code class="short" data-short="text “Sold, at one eighty, to paddle eight thirty five.” · not interruptible"></code></li><li class="w-srv k-round-outcome" data-t="8.879"><button class="ts" type="button" aria-label="Jump to 8.879 seconds"> 8.879</button><span class="dir" aria-hidden="true">·</span><code class="full">round-outcome: sold_caller · hammer 180 · paddle 835</code><code class="short" data-short="round-outcome: sold_caller · hammer 180 · paddle 835"></code></li></ol>
+        <footer>← messages as received · → rebuilt from the session log in the format <code>src/session.ts</code> sends · agentSpeaking and clientSpeaking-off events omitted · seconds on the clip's clock · tap a time to jump there</footer>
+      </div>
+      <div class="screens">
+        <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i>&nbsp;paddle-saleroom.fly.dev · the live board</div><img src="/site/board-live.webp" width="1440" height="1000" loading="lazy" alt="The live board during a test call: the dial running at 320 with an amber trail, the heard tape of phrases, and the catalogue card for lot 1, a gilt-bronze key from The Met."></div>
+        <figcaption>The live board on a two-caller test run of the deployed build: one clock per caller, the heard tape under the dial, the lot's card from The Met.</figcaption></figure>
+        <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i>&nbsp;/judge · call from the browser</div><img src="/site/judge-sold.webp" width="1280" height="1000" loading="lazy" alt="The judge page during a browser call: the keypad, the hang-up button, and the dial stopped at 320 with the word Sold."></div>
+        <figcaption>/judge: the browser call. Any key is a bid once the clock runs.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="receipts" id="receipts" aria-label="Measured on recorded test calls">
+  <div class="wrap">
+    <div class="rgrid">
+      <div class="r"><span class="big"><span data-count="69">69</span><span class="of">/69</span></span><p>sales priced right: 68 exact, plus 1 tie billed to the caller; 0 overcharges</p><span class="src">evidence/summary.json</span></div>
+      <div class="r"><span class="big"><span>0</span><span class="of">/33</span></span><p>false SOLD on synthetic coughs, “uh-huh”, questions and room talk (final matcher; 95 % upper bound 10.4 %)</p><span class="src">evidence/summary-final-matcher.json</span></div>
+      <div class="r"><span class="big"><span data-count="530">530</span><small>ms</small></span><p>from the caller's first sound to the auctioneer going quiet, p50 over 57 bids</p><span class="src">evidence/summary.json</span></div>
+      <div class="r"><span class="big"><span data-count="165">165</span><small>tests</small></span><p>with no network, plus 17 recorded calls replayed offline through the state machine</p><span class="src">npm test · npm run replay</span></div>
+    </div>
+    <p class="rstrip">All 32 test calls unless marked · synthetic caller voices on fixed demo lots, no phone network · LLM first token p50 289.5 ms (n 56) · bid → SOLD line p50 1.5 s (n 29, final matcher) · question → answer p50 1.26 s (n 15) · <a href="/evidence">every table</a></p>
+  </div>
+</section>
+
+<section class="cat" id="lot" aria-label="Lot 1 in the catalogue">
+  <div class="wrap">
+    <figure class="platebox" aria-label="Lot 1">
+      <div class="plate">
+        <img src="/site/lot-199408.jpg" width="599" height="559" loading="lazy" alt="Lot 1: a gold pocket watch by Robert Roskell, 1820–21, from The Met's Open Access collection.">
+        <div class="sticker" id="sticker" aria-hidden="true"><small>SOLD</small><strong>180</strong><small>PADDLE 835</small></div>
+      </div>
+      <figcaption class="platecap"><span class="lot">Lot 1</span><h3>Pocket watch</h3><p>Robert Roskell, 1820–21 · The Metropolitan Museum of Art, Open Access (CC0)</p><span class="est">Estimate 300–500 (game value) · sold at 180 to paddle 835</span></figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow" id="rules">House rules · how a lot sells</p>
+      <h2>You pay for what you <em>heard.</em> Not for what was sent.</h2>
+      <ol class="steps">
+        <li><span>Call. The auctioneer reads the lot's catalogue card: <b>three Met Open Access lots a day</b>.</span></li>
+        <li><span>The clock falls, one price per phrase: <i>“Now at one eighty, who will take it?”</i></span></li>
+        <li><span>Say <b>mine</b>, or press any key once the clock is running.</span></li>
+        <li><span>The server prices the sale from what had played. Cut in inside a price and the tie goes to you.</span></li>
+        <li><span>No bid by the reserve, and the room takes it. Your paddle keeps its record across calls from the same browser.</span></li>
+      </ol>
+      <p class="tape" aria-label="The heard tape for lot 1"><span class="heard">Now at two twenty, who will take it?<br>Now at one eighty, who will take it?</span> <span class="mine">Mine.</span><br><s>Now at one forty, who will take it?</s> <span class="never">sent, never played</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="mech" id="mechanism">
+  <div class="wrap">
+    <p class="eyebrow">The rostrum · what each part is allowed to do</p>
+    <h2>The price is <em>code.</em> The model only talks.</h2>
+    <div class="bento">
+      <article class="card c1">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 24 13 13"/><circle cx="24" cy="24" r="2.4"/><path d="M24 6v4M42 24h-4M24 42v-4M6 24h4"/></svg>
+        <h3>The clock is code.</h3>
+        <p>The server owns the lot, the price, every step down and SOLD. The language model writes the auctioneer's patter, and every line it writes passes the numeral and sale guards before it is spoken. Lot 1 of call …e69d1e, one line of each kind (the price clock shown once):</p>
+        <ol class="said"><li class="by-code"><span class="who">code · catalogue card</span><q>Lot one. Pocket watch, by Robert Roskell, 1820 to 21.</q></li><li class="by-model"><span class="who">model · patter</span><q>Picture a sleek gold pocket watch, once tucked into a gentleman’s pocket, ticking away secrets of a forgotten era.</q></li><li class="by-code"><span class="who">code · estimate</span><q>Game value, three hundred to five hundred.</q></li><li class="by-code"><span class="who">code · price clock</span><q>Now at three hundred, who will take it?</q></li><li class="by-code"><span class="who">code · hammer</span><q>Sold, at one eighty, to paddle eight thirty five.</q></li></ol>
+        <div class="guard">
+          <div><b>Numeral guard</b>No digits or number words (“one” as a pronoun is allowed): prices are spelled by code. <span class="no"><s>“two hundred”</s></span></div>
+          <div><b>Sale guard</b>A line that matches a sale phrase is swapped for a code template. <span class="no"><s>“sold to you”</s></span></div>
+          <div><b>Card guard</b>An answer to a question must cite the lot's card, or say the card does not record it.</div>
+        </div>
+        <div class="chips"><span class="chip">test/guard.test.ts</span><span class="chip">per-call model budget</span><span class="chip">one deadline per ask</span></div>
+      </article>
+      <article class="card c2">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10c-5 0-5 4-5 7s-2 7-4 7c2 0 4 4 4 7s0 7 5 7M34 10c5 0 5 4 5 7s2 7 4 7c-2 0-4 4-4 7s0 7-5 7"/><path d="M19 24h10"/></svg>
+        <h3>One price, one interruptible token.</h3>
+        <p>Every price phrase is its own <code>text</code> token with <code>interruptible: true</code>. The hammer line goes out with <code>interruptible: false</code>, so nothing cuts a sale in half.</p>
+        <div class="chips"><span class="chip">type:"text"</span><span class="chip">interruptible</span></div>
+      </article>
+      <article class="card c3">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h4l3-9 4 18 4-14 3 8 3-5h3"/><path d="M33 8v32"/><path d="M37 24h7" stroke-dasharray="2 3"/></svg>
+        <h3>You pay what played.</h3>
+        <p>The next price waits for <code>tokensPlayed</code>. On a cut-in, <code>utteranceUntilInterrupt</code> says how much of the current price you heard.</p>
+        <div class="chips"><span class="chip">tokensPlayed</span><span class="chip">utteranceUntilInterrupt</span><span class="chip">src/heard.ts</span></div>
+      </article>
+      <article class="card c4">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v20H22l-9 8v-8H8z"/><path d="M15 18h18M15 23h11"/></svg>
+        <h3>Ask the auctioneer anything.</h3>
+        <p>A question freezes the clock. The answer comes from the lot's card, then <i>“Still at …”</i> resumes. First token p50 289.5 ms; question to answer p50 1.26 s.</p>
+        <div class="chips"><span class="chip">turnDetection</span><span class="chip">openai/gpt-oss-20b on Groq</span><span class="chip">Qwen fallback</span></div>
+      </article>
+      <article class="card c5">
+        <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 15h2M23 15h2M30 15h2M16 22h2M23 22h2M30 22h2M16 29h2M23 29h2M30 29h2M23 36h2"/></svg>
+        <h3>Keys, coughs and dropped lines.</h3>
+        <p>Any key is a bid once the clock runs. A synthetic cough was not: 0/33 false SOLD on the final matcher. A dropped line freezes the clock and resumes at the last price heard (unit-tested).</p>
+        <div class="chips"><span class="chip">dtmfDetection</span><span class="chip">interruptSensitivity: high</span><span class="chip">applicationReconnect</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cond" id="conditions">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Conditions of sale</p>
+      <h2>What these numbers do <em>not</em> prove.</h2>
+      <p class="lede">Four of the README's nine honest limits, word for word. The other five are in the README.</p>
+    </div>
+    <ol class="clauses">
+      <li>Every accuracy and latency figure uses synthetic voices over the Voice SDK path: <b>no PSTN hop and no human voice</b>. Twilio blocks the account from dialling its own number (error 21216), so the number itself has not been exercised end to end by this project; the same <code>/voice</code> webhook was exercised through browser calls.<cite>README · Honest limits 1</cite></li>
+      <li>Heard-price truth is Whisper&#x27;s transcript, not a human listener&#x27;s.<cite>README · Honest limits 2</cite></li>
+      <li>The false-SOLD bound is 0 / 33 with an upper 95 % bound of 10.4 %, on the final matcher only. It is not a claim of zero.<cite>README · Honest limits 3</cite></li>
+      <li>No external playtesters yet.<cite>README · Honest limits 9</cite></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">From the floor</p>
+      <h2>Questions a bidder would <em>ask.</em></h2>
+    </div>
+    <div class="qa">
+      <details><summary>Can I dial the number from a phone?</summary><p>It is wired to the same <code>/voice</code> webhook as the browser button, but this account cannot dial its own number (Twilio error 21216), so the handset path is untested. The browser button is the tested path.</p></details>
+      <details><summary>What does the language model decide?</summary><p>Nothing about money. It writes patter and answers from the lot's card; any line with a number or a sale phrase is rejected before it is spoken.</p></details>
+      <details><summary>What if I cough, or say “uh-huh”?</summary><p>On the final bid matcher, 0 of 33 non-bid sounds caused a SOLD. With 33 trials the 95 % upper bound is still 10.4 %: not a claim of zero.</p></details>
+      <details><summary>Who else is bidding?</summary><p>The room. If nobody cuts in before the clock reaches the room's reserve, the room takes the lot. The room bidders are characters.</p></details>
+      <details><summary>Is it real money?</summary><p>No. Estimates are game values and the lots are objects from The Met's Open Access collection (CC0). Your paddle keeps its record across calls from the same browser.</p></details>
+      <details><summary>How were the numbers measured?</summary><p>32 recorded test calls on the deployed server, with synthetic caller voices, not people on phones. Ground truth is Whisper's transcript of the auctioneer's recorded channel. <a href="/evidence">Method and every table</a>.</p></details>
+      <details><summary>Why half a second to go quiet?</summary><p>Stop latency is p50 530 ms over 57 bids: ConversationRelay has to hear you first. The price does not depend on it; it is charged from what had played.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-label="Call the saleroom">
+  <div class="wrap">
+    <h2>The line is <em>open.</em></h2>
+    <p>Three lots a day from The Met. Call from your browser: no phone and no US number needed.</p>
+    <div class="ctas">
+      <a class="btn go" href="/judge">Call from your browser</a>
+      <a class="btn" href="/pitch">Pitch deck</a>
+      <a class="btn" href="https://github.com/edycutjong/paddle">GitHub</a>
+    </div>
+    <a class="num" href="tel:+14058644630">+1 (405) 864-4630</a>
+    <small>The number answers on the same webhook; it has not yet been tested from a handset.</small>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>Paddle · MIT</span><a href="https://github.com/edycutjong/paddle">GitHub</a><a href="/pitch">Pitch deck</a><a href="/">Live board</a>
+  <a href="/evidence">Evidence</a><a href="/relay-log">Relay log</a><span>Lot images: The Met Open Access (CC0) · fonts: SIL OFL</span>
+  <span>Built for the Twilio Voice AI Hackathon</span><span class="ver">code 3ab1627</span>
+</footer>
+
+<script type="application/json" id="replay">{"clip":11.1,"ladder":[300,260,220,180,140,100],"stop":59,"ghost":79,"events":[{"t":0.316,"k":"send","price":300},{"t":2.475,"k":"send","price":260},{"t":4.635,"k":"send","price":220},{"t":6.735,"k":"send","price":180},{"t":8.495,"k":"send","price":140},{"t":8.627,"k":"heard","price":180,"sent":140},{"t":8.879,"k":"sold","price":180}],"mine":7.85,"soldAudio":8.95,"labels":[[0.3,300],[2.44,260],[4.68,220],[6.74,180]]}</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const R = JSON.parse($('#replay').textContent);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const bulbs = $$('#bulbs circle'), price = $('#dprice'), state = $('#dstate'), note = $('#dnote');
+  const lanes = $('#lanes'), head = $('#playhead'), btn = $('#play'), ps = $('#pstate'), term = $('#term');
+  const lines = $$('#wirelog li'), shout = $('#shout');
+  const lineT = lines.map(li => +li.dataset.t);
+
+  // ── dial states, from the replay events (the same mapping as the live board's bulbIndex) ──
+  const idxOf = p => Math.max(0, Math.min(99, Math.round((R.ladder[0] - p) / (R.ladder[0] - R.ladder[R.ladder.length - 1]) * 99)));
+  let shown = '';
+  function setDial(kind, p) {
+    const key = kind + p; if (key === shown) return; shown = key;
+    const idx = p == null ? -1 : idxOf(p);
+    bulbs.forEach((b, i) => {
+      let c = 'b';
+      if (kind === 'idle') c = 'b';
+      else if (kind === 'sold') c = i < idx ? 'b on' : i === idx ? 'b stop' : i === R.ghost ? 'b ghost' : 'b';
+      else if (kind === 'heard') c = i < idx ? 'b lit' : i === idx ? 'b head' : i === R.ghost ? 'b ghost' : 'b';
+      else c = i < idx ? 'b lit' : i === idx ? 'b head' : 'b';
+      if (b.getAttribute('class') !== c) b.setAttribute('class', c);
+      b.setAttribute('r', (c === 'b head' || c === 'b stop') ? 11 : 7);
+    });
+    price.textContent = p == null ? '—' : String(p);
+    if (kind === 'sold') { state.textContent = 'Sold'; state.setAttribute('class', 'state'); note.textContent = 'the last price heard'; }
+    else if (kind === 'heard') { state.textContent = 'CLOCK STOPPED'; state.setAttribute('class', 'state small'); note.textContent = 'heard 180 · sent 140'; }
+    else if (kind === 'idle') { state.textContent = 'LOT ON THE BLOCK'; state.setAttribute('class', 'state small'); note.textContent = ''; }
+    else { state.textContent = 'CLOCK RUNNING'; state.setAttribute('class', 'state small'); note.textContent = kind === 'sent' && p === 140 ? 'sent · not yet played' : ''; }
+  }
+  function renderAt(t) {
+    let kind = 'idle', p = null;
+    for (const e of R.events) {
+      if (e.t > t) break;
+      if (e.k === 'send') { kind = 'sent'; p = e.price; } else if (e.k === 'heard') { kind = 'heard'; p = e.price; } else if (e.k === 'sold') { kind = 'sold'; p = e.price; }
+    }
+    setDial(kind, p);
+    const w = lanes.querySelector('.lane').getBoundingClientRect().width;
+    head.style.transform = `translateX(${Math.min(1, t / R.clip) * w}px)`;
+    let now = -1;
+    lines.forEach((li, i) => { const d = lineT[i] <= t + 0.001; li.classList.toggle('done', d); if (d) now = i; });
+    lines.forEach((li, i) => li.classList.toggle('now', i === now));
+    if (t >= R.mine && !shout.classList.contains('pop')) shout.classList.add('pop');
+    if (t < R.mine) shout.classList.remove('pop', 'done');
+  }
+
+  // ── player: fetch → blob URL (no range requests needed), audio clock drives everything ──
+  let audio = null, raf = 0;
+  const fmt = t => t.toFixed(1).padStart(4, ' ');
+  async function ensure() {
+    if (audio) return audio;
+    ps.textContent = 'loading the recording…';
+    const blob = await (await fetch('/site/lot1-e69d1e.mp3')).blob();
+    audio = new Audio(URL.createObjectURL(blob));
+    audio.addEventListener('ended', () => { stop(); renderAt(R.clip); ps.textContent = 'Sold at 180 to paddle 835 · play again'; lanes.classList.remove('playing'); lanes.classList.add('paused'); });
+    return audio;
+  }
+  function tick() { renderAt(audio.currentTime); ps.textContent = `${fmt(audio.currentTime)} s of ${R.clip} s · recorded test call`; raf = requestAnimationFrame(tick); }
+  function stop() { cancelAnimationFrame(raf); btn.setAttribute('aria-pressed', 'false'); }
+  async function play(from) {
+    const a = await ensure();
+    if (from != null) a.currentTime = from; else if (a.ended || a.currentTime >= R.clip - 0.05) a.currentTime = 0;
+    term.classList.add('armed'); lanes.classList.add('playing'); lanes.classList.remove('paused');
+    root.classList.add('settled');
+    try { await a.play(); } catch { ps.textContent = 'the browser blocked audio; tap again'; return; }
+    btn.setAttribute('aria-pressed', 'true'); cancelAnimationFrame(raf); tick();
+  }
+  btn.addEventListener('click', () => { if (audio && !audio.paused) { audio.pause(); stop(); lanes.classList.replace('playing', 'paused'); ps.textContent = `paused at ${fmt(audio.currentTime)} s`; } else play(); });
+  function seek(t) {
+    term.classList.add('armed'); lanes.classList.add('paused'); root.classList.add('settled');
+    if (audio && !audio.paused) { audio.currentTime = t; return; }
+    if (audio) audio.currentTime = t;
+    renderAt(t); ps.textContent = `at ${fmt(t)} s · press play to hear it`;
+  }
+  lines.forEach((li, i) => li.querySelector('.ts').addEventListener('click', () => { seek(lineT[i]); if (audio && audio.paused) play(lineT[i]); }));
+  lanes.addEventListener('click', e => {
+    const r = lanes.querySelector('.lane svg').getBoundingClientRect();
+    const t = Math.max(0, Math.min(R.clip, (e.clientX - r.left) / r.width * R.clip));
+    if (audio && !audio.paused) audio.currentTime = t; else seek(t);
+  });
+  addEventListener('resize', () => { if (audio) renderAt(audio.currentTime); });
+
+  // ── one orchestrated load (from a visible default; reduced motion skips it) ──
+  if (!reduce) {
+    root.classList.add('armed');
+    bulbs.forEach((b, i) => b.style.animationDelay = (0.25 + i * 0.006) + 's');
+    setTimeout(() => root.classList.add('settled'), 2400);
+    const sticker = $('#sticker');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (e.target === sticker) { sticker.classList.add('go'); return; }
+      const el = e.target, end = +el.dataset.count, dec = (String(end).split('.')[1] || '').length, t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 1100), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: 0.4 });
+    $$('[data-count]').forEach(el => io.observe(el));
+    io.observe(sticker);
+    sticker.addEventListener('animationend', () => sticker.classList.add('done'));
+  }
+  shout.addEventListener('animationend', () => shout.classList.add('done'));
+  addEventListener('beforeprint', () => { root.classList.add('settled'); $$('details').forEach(d => d.open = true); });
+})();
+</script>
+</body>
+</html>
