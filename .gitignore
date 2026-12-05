@@ -10,3 +10,4 @@ coverage/
 evidence/**/*.wav
 var/
 scripts/bench/clips/
+!.env.example
