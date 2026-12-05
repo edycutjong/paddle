@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call the saleroom · 30 seconds · The Telephone Saleroom</title>
+<meta name="description" content="Dial the saleroom or call from your browser. An AI auctioneer counts the price down; shout MINE to buy at the last price you fully heard.">
+<meta name="theme-color" content="#12291F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312291F'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F4A93C'/%3E%3Ccircle cx='16' cy='7' r='4' fill='%23E2412C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-bucket="judge">
+<header class="top">
+  <a class="house tap" href="/">The Telephone Saleroom</a>
+  <nav class="site" aria-label="Site"><a href="/">Board</a><a href="/judge" aria-current="page">Call it</a><a href="/evidence">Evidence</a><a href="/relay-log">Relay log</a></nav>
+</header>
+<main class="page">
+  <p class="eyebrow">The 30-second page</p>
+  <h1>Interrupt the auctioneer. Pay the last price you fully heard.</h1>
+  <p class="lede">An AI auctioneer counts a price down on a live phone call. Say <b>MINE</b> to buy. The server owns the price; the language model only talks.</p>
+  <p class="number"><a class="tap" id="phone" href="#">Dial the saleroom</a></p>
+  <p class="hint">Or call from this page with the button below: no phone, no US number needed.</p>
+  <div class="callgrid">
+    <div>
+      <div class="callbox" id="callui">
+      <div class="callstate" id="callstate" data-s="idle" role="status" aria-live="polite">Ready</div>
+      <div class="err" id="callerr" role="alert" hidden></div>
+      <button class="btn tap" id="callbtn" type="button">Call the saleroom</button>
+      <button class="btn stop tap" id="hangup" type="button" hidden>Hang up</button>
+      <div class="keypad" id="keypad" hidden aria-label="Keypad: any key is a bid"></div>
+      <p class="hint">Any key is a bid, same as shouting MINE. Your microphone is used only for this call, and the call is recorded so every hammer price can be checked.</p>
+    </div>
+      <div class="panel mt24">
+        <h2>Four things to try</h2>
+        <ol class="try">
+          <li><b>Say MINE</b> as the price falls. The hammer lands on the last price you fully heard.</li>
+          <li><b>Cut him off in the middle of a price.</b> That is the tie: it goes to you, and he says so.</li>
+          <li><b>Ask how old it is.</b> The answer comes from the catalogue card, then the clock resumes.</li>
+          <li><b>Stay silent on lot 2.</b> The room takes it.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="dialwrap" id="dialwrap" aria-label="Your own clock"></div>
+  </div>
+  <article class="card cardwide" id="card" aria-label="Catalogue card"></article>
+  <ul class="notes">
+    <li>The room bidders are characters the auctioneer voices, not real people. Estimates are game values, not appraisals.</li>
+    <li>Lots are real CC0 objects from The Metropolitan Museum of Art's Open Access collection.</li>
+    <li>Calls are recorded so every hammer price can be recomputed from audio. Keep it to the auction.</li>
+    <li>Numbers on the board were measured with synthetic voices over the browser path. <a href="/evidence">Method and every table</a>.</li>
+  </ul>
+</main>
+<div class="mobilebar"><button class="btn tap" id="mobilecall" type="button">Call the saleroom</button></div>
+<script src="/vendor/twilio-voice.min.js"></script>
+<script type="module" src="/static/call.js"></script>
+</body>
+</html>

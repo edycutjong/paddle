@@ -1,0 +1,1 @@
+twilio-voice.min.js is @twilio/voice-sdk 2.19.1 (Apache License 2.0, https://github.com/twilio/twilio-voice.js), copied unmodified from the npm package's dist/twilio.min.js so the judged page makes no third-party request.

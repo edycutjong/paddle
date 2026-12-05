@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence · The Telephone Saleroom</title>
+<meta name="description" content="Every measured number behind the saleroom, with the method and a resolver-rule toggle.">
+<meta name="theme-color" content="#12291F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312291F'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23F4A93C'/%3E%3Ccircle cx='16' cy='7' r='4' fill='%23E2412C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="house tap" href="/">The Telephone Saleroom</a>
+  <nav class="site" aria-label="Site"><a href="/">Board</a><a href="/judge">Call it</a><a href="/evidence" aria-current="page">Evidence</a><a href="/relay-log">Relay log</a></nav>
+</header>
+<main class="page">
+  <p class="eyebrow">Evidence</p>
+  <h1>Every number, and how it was measured.</h1>
+  <p class="lede" id="scope">Measured on synthetic voices over the browser Voice SDK path into the real ConversationRelay stack. No human callers, no phone-network hop.</p>
+  <h2 class="h" id="heard">Heard-price accuracy</h2>
+  <p class="hint">The rule decides what “the last price you heard” means when a cut-in lands inside a price. Switch it and the numbers recompute from the committed per-sale rows.</p>
+  <div class="toggle" role="group" aria-label="Resolver rule">
+    <button type="button" class="tap" id="r-prod" aria-pressed="true">A2 + tie to the bidder (production)</button>
+    <button type="button" class="tap" id="r-strict" aria-pressed="false">A2 strict</button>
+  </div>
+  <table class="ev" id="acc"></table>
+  <h3 class="h">Error distribution (price steps from the audio truth)</h3>
+  <div id="dist" aria-label="Error distribution"></div>
+  <h2 class="h" id="stop">Latency</h2>
+  <table class="ev" id="lat"></table>
+  <h2 class="h" id="false">False SOLD</h2>
+  <table class="ev" id="fs"></table>
+  <h2 class="h">Method</h2>
+  <ul class="notes">
+    <li>Each test call is a real ConversationRelay call. The caller is the Twilio Voice JS SDK in headless Chrome playing synthetic clips (macOS <code>say</code>) at stated points. Twilio records both channels; Whisper word timestamps on the agent channel give the audio truth, independent of ConversationRelay's own text.</li>
+    <li>Latency is measured on the dual-channel recording, so neither the phone network nor the browser's WebRTC leg is in it.</li>
+    <li>A genuine tie (the cut-in lands inside a price) is judged by whether the sale price is one of the two prices it could be, so it is counted apart from exact matches.</li>
+    <li>Nothing here is a human-voice or phone-network measurement. Those rows do not exist yet and are not claimed.</li>
+  </ul>
+
+</main>
+<script type="module" src="/static/evidence.js"></script>
+</body>
+</html>
