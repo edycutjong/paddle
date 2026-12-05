@@ -11,7 +11,9 @@ test('item 16 + 13: questions containing "mine", and "mind", never bid', () => {
     'What is mine?', 'How do I say mine', 'Is it mine?', 'uh-huh', 'Hmm', 'minecraft', 'Wait, mine?', 'No, not mine']) {
     assert.equal(isBidText(t), false, t);
   }
-  assert.equal(checkBid('Mine? What does that mean?'), 'candidate-too-long');
+  assert.equal(checkBid('Mine? What does that mean?'), 'question-mark');
+  assert.equal(checkBid('Mine. What does that'), 'candidate-too-long');
+  assert.equal(checkBid('Same mine'), 'other-word');
   assert.equal(checkBid('Say mine?'), 'opener');
   assert.equal(checkBid('mind'), 'no-word');
 });
@@ -19,4 +21,10 @@ test('item 16 + 13: questions containing "mine", and "mind", never bid', () => {
 test('fillers and backchannels are recognised without a model call', () => {
   for (const t of ['uh-huh', 'Mm.', 'hmm', 'um, uh', '', 'Okay.']) assert.equal(isFiller(t), true, t);
   for (const t of ['How old is it?', 'mine', 'Let me have it for fifty']) assert.equal(isFiller(t), false, t);
+});
+
+test('real-call transcripts (P1b): every true bid sold, every question did not', () => {
+  for (const t of ['Mine.', "It's mine.", 'Mine!', 'Yes, mine.']) assert.equal(isBidText(t), true, t);
+  for (const t of ['Same mine?', 'Do I shop mine?', 'Mine? What', 'Mine. What', 'Mine. What does', 'Say mine?', 'Mine?', 'Same mine'])
+    assert.equal(isBidText(t), false, t);
 });

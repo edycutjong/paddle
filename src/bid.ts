@@ -1,23 +1,33 @@
 // The bid matcher: code, not the language model, decides whether the caller bid.
-// A bid is the whole word "mine" in a SHORT utterance: at most 3 words, not opening with a question or instruction
-// word. "Mine!", "It's mine", "That one's mine" bid; "Say mine?", "Do I shout mine?", "So when do I say mine?" and
-// "mind" do not. Because "Mine? What does that mean?" is one word at its first partial, a candidate is only a bid
-// once it is confirmed short: the prompt's turnState is `end` (or last:true), or 250 ms pass with no longer partial.
+// A bid is the whole word "mine" in a SHORT utterance: at most 3 words, no question mark, not opening with a question
+// or instruction word, and every other word from a small bid vocabulary. "Mine!", "It's mine", "That one's mine" bid;
+// "Say mine?", "Same mine?" (STT's version of it), "Do I shout mine?" and "mind" do not. Because "Mine? What does that
+// mean?" is one word at its first partial, a candidate is only a bid once it is confirmed short: the prompt's turnState
+// is `end` (or last:true), or CONFIRM_MS pass with no longer partial.
 import { norm } from './words.ts';
 
 export const BID_WORD = 'mine';
-export const CONFIRM_MS = 250;
+/** P1b real calls: a question's next partial came up to 500 ms after a bare "Mine." partial ("Mine." → "Mine. What",
+ *  F03), so the spec's 250 ms confirmation could sell on a question. 600 ms delays only the hammer line: the price
+ *  was fixed at the interrupt. */
+export const CONFIRM_MS = 600;
+/** Every word of a bid other than "mine" must be one of these (P1b: STT turned "Say mine?" into "Same mine?", which
+ *  passed an opener blacklist). */
+const BID_VOCAB = new Set(['mine', 'its', 'it', 'thats', 'that', 'ones', 'one', 'this', 'yes', 'yeah', 'yep', 'oh', 'ok', 'okay',
+  'me', 'right', 'here', 'sold', 'all', 'definitely']);
 const OPENERS = new Set(['say', 'do', 'what', 'how', 'when', 'should', 'can', 'is', 'so', 'why', 'where', 'does',
   'did', 'if', 'who', 'shall', 'could', 'would', 'will', 'which', 'wait', 'hang', 'not', 'no', 'don', 'dont']);
 
-export type BidCheck = 'bid' | 'candidate-too-long' | 'opener' | 'no-word';
+export type BidCheck = 'bid' | 'candidate-too-long' | 'opener' | 'no-word' | 'question-mark' | 'other-word';
 
 /** Classify one prompt text. 'bid' means: a bid IF confirmed short. */
 export function checkBid(text: string): BidCheck {
-  const w = norm(text.replace(/'/g, '')).split(' ').filter(Boolean);
+  const w = norm(text.replace(/['’]/g, '')).split(' ').filter(Boolean);
   if (!w.includes(BID_WORD)) return 'no-word';
+  if (/\?/.test(text)) return 'question-mark';
   if (w.length > 3) return 'candidate-too-long';
   if (OPENERS.has(w[0])) return 'opener';
+  if (!w.every(x => BID_VOCAB.has(x))) return 'other-word';
   return 'bid';
 }
 

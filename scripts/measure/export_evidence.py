@@ -8,7 +8,7 @@ src, dst = sys.argv[1], sys.argv[2]
 os.makedirs(dst, exist_ok=True)
 MASK = [(re.compile(r'\bAC[0-9a-f]{32}\b'), 'AC[account]'), (re.compile(r'\bAP[0-9a-f]{32}\b'), 'AP[app]'),
         (re.compile(r'\bSK[0-9a-f]{32}\b'), 'SK[key]')]
-for f in ('session.json', 'call.json', 'recordings.json', 'p1a-summary.json', 'whisper-agent.json', 'plan.json', 'browser.json'):
+for f in ('session.json', 'call.json', 'recordings.json', 'p1a-summary.json', 'whisper-agent.json', 'plan.json', 'browser.json', 'scenario.json'):
     p = os.path.join(src, f)
     if not os.path.exists(p): continue
     t = open(p).read()

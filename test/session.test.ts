@@ -90,7 +90,7 @@ test('item 4: half-spoken next price → tie to the bidder, said aloud', async (
   await h.toClock(); h.step(3); // 180 sent
   h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at one-eigh', durationUntilInterruptMs: 700 });
   h.msg({ type: 'prompt', voicePrompt: 'Mine', last: false, turnState: 'start' });
-  h.timers.advance(260); // confirmed short
+  h.timers.advance(610); // confirmed short
   assert.equal(h.lastText(), LINES.tie(180, 214));
   assert.deepEqual([h.outcomes[0].hammerPrice, h.outcomes[0].rule, h.outcomes[0].ambiguous], [180, 'A2+tie', true]);
 });
@@ -250,6 +250,19 @@ test('a bid during the intro: "the clock hasn\'t started yet", then the clock st
   const t = h.texts();
   assert.equal(t.at(-2), LINES.notStarted); assert.equal(t.at(-1), clockPhrase(300));
   assert.equal(h.outcomes.length, 0);
+});
+
+test('real call F03: "Mine." then "Mine. What" 500 ms later never sells', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who', durationUntilInterruptMs: 1100 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine.', last: false, turnState: 'start' });
+  h.timers.advance(500);
+  h.msg({ type: 'prompt', voicePrompt: 'Mine. What', last: false, turnState: 'interim' });
+  h.timers.advance(1000);
+  h.msg({ type: 'prompt', voicePrompt: 'Mine. What does that mean?', last: true, turnState: 'end' });
+  await flush(); h.timers.advance(3000); await flush();
+  assert.equal(h.outcomes.filter(o => o.outcome === 'sold_caller').length, 0);
 });
 
 test('exactly once: a second "mine" and a keypad press after the sale are ignored', async () => {
