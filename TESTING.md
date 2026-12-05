@@ -4,16 +4,16 @@ No login, no install, no cost to you. Two ways in; the product is the same.
 
 ## 1. Browser (works from anywhere)
 
-1. Open **https://paddle-saleroom.fly.dev/judge** in Chrome, Edge or Safari.
+1. Open **https://paddle-saleroom.fly.dev/judge** in Chrome (tested; other browsers the Twilio Voice JS SDK supports should work).
 2. Click **Call the saleroom** and allow the microphone.
 3. Listen to the greeting. Your first lot is a practice lot (the room only bids at the very last price).
-4. Wait for the price to start falling ("Now at two-sixty, who will take it?"), then say **"Mine!"**, or press any key.
-5. You are told the price you came in on and what you pay. Say nothing on a later lot and the room buys it instead.
+4. Wait for the price to start falling ("Now at five hundred, who will take it?"), then say **"Mine!"**, or press any key.
+5. You hear "Sold, at <price>, to paddle <n>"; on a tie, "You came in on <price>. Ties go to the bidder." Say nothing on a later lot and the room buys it instead.
 
 ## 2. Phone
 
 Dial **+1 (405) 864-4630** (a US number) and do the same. Please note: the browser path is the one this project has
-exercised end to end. Twilio rejects the account calling its own number (error 21216), so the handset path has not been
+exercised end to end. a REST call from the account's number to itself was rejected with error 21216, so the handset path has not been
 verified by the author; if a call from your phone fails, use the browser page and tell us.
 
 ## Things worth trying
@@ -36,5 +36,5 @@ tables.
 - Calls are recorded so hammer prices can be checked. Room bidders are characters; estimates are game values.
 - Lots are real objects from The Met's open-access collection (CC0).
 - The server is one always-on machine; calls are limited per caller and by minutes and balance to keep a public number from being abused.
-  If you hear "The saleroom is closed right now", a limit or the kill switch was hit; the board and evidence pages stay open.
+  If you hear "The saleroom is closed right now", the kill switch or the balance floor was hit; other limits say so in their own words ("has your paddle for today", "All lines are busy", "line budget is spent"). The board and evidence pages stay open.
 - Run the code: `npm test` (no network, 167 tests) after `npm ci`. Full setup is in the [README](README.md#-getting-started).
