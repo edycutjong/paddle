@@ -29,13 +29,6 @@
    "note": ""
   },
   {
-   "href": "https://www.metmuseum.org/art/collection/search/190455",
-   "from": "/",
-   "status": 429,
-   "ok": true,
-   "note": "external host rate-limited the checker (429); the page itself is live for people"
-  },
-  {
    "href": "/evidence#heard",
    "from": "/",
    "status": 200,
