@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Paddle — a phone auction you win by interrupting: the price clock counts down and you pay the last price you fully heard. The bulb stops on 180 the instant you shout Mine! Every lower price you never heard goes dark.">
+  <!-- Paddle mark: a bidder's paddle whose face is the saleroom clock. Amber trail = prices played, red sold dot on the stop,
+       the arc past it dark. Colours: CSS custom property with a hex fallback (v8) — tokens win when _tokens.css is loaded, hex when standalone. -->
+  <defs>
+    <radialGradient id="lamp" cx="72%" cy="22%" r="75%"><stop offset="0" stop-color="#F4A93C" stop-opacity=".16"/><stop offset="1" stop-color="#F4A93C" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" style="fill:var(--bg, #12291F)"/>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#lamp)"/>
+  <rect x="17" y="17" width="478" height="478" rx="115" fill="none" style="stroke:var(--rule, #3A5A4A)" stroke-width="2"/>
+  <g>
+    <path d="M226 330H286V434A30 30 0 0 1 226 434Z" style="fill:var(--card, #F3ECDD)"/>
+    <rect x="231" y="352" width="50" height="12" rx="3" fill="#D9CEB7"/>
+    <path d="M240 404H272M240 420H272" stroke="#D9CEB7" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="256" cy="206" r="150" style="fill:var(--card, #F3ECDD)"/>
+    <circle cx="256" cy="206" r="122" style="fill:var(--face, #0B1D15)"/>
+    <circle cx="256" cy="206" r="120.5" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
+    <circle cx="256" cy="206" r="70" fill="none" stroke="#2C4639" stroke-width="2"/>
+    <circle cx="256" cy="206" r="6" fill="#2C4639"/>
+    <circle cx="256" cy="108" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="281.36" cy="111.34" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="305" cy="121.13" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="325.3" cy="136.7" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="340.87" cy="157" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="350.66" cy="180.64" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="354" cy="206" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="350.66" cy="231.36" r="9" style="fill:var(--primary, #F4A93C)" opacity=".62"/>
+    <circle cx="325.3" cy="275.3" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="305" cy="290.87" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="281.36" cy="300.66" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="256" cy="304" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="230.64" cy="300.66" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="207" cy="290.87" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="186.7" cy="275.3" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="171.13" cy="255" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="161.34" cy="231.36" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="158" cy="206" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="161.34" cy="180.64" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="171.13" cy="157" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="186.7" cy="136.7" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="207" cy="121.13" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="230.64" cy="111.34" r="9" style="fill:var(--dim, #2C4639)"/>
+    <circle cx="343.87" cy="261" r="42" fill="#06120C" opacity=".5" filter="url(#shadow)"/>
+    <circle cx="340.87" cy="255" r="40" style="fill:var(--accent, #E2412C);stroke:var(--primary, #F4A93C)" stroke-width="6"/>
+    <path d="M318.87 245A24.8 24.8 0 0 1 344.87 231" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4.8" stroke-linecap="round"/>
+  </g>
+</svg>
