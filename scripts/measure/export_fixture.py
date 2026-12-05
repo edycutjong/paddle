@@ -36,7 +36,11 @@ answers = []
 for r in rows:
     if r['k'] == 'answer':
         said = [x['text'].strip() for x in texts if x.get('kind') == 'answer' and r['t'] - 6000 <= x['t'] <= r['t'] + 1]
-        answers.append({'intent': r['intent'], 'sentences': said[-1:] if said else []})
+        heard = [x for x in rows if x['k'] == 'in-prompt' and x['msg'].get('last') and x['t'] <= r['t']]
+        # `for` = the caller's final prompt the answer was for, so a replay can skip answers to prompts the code no
+        # longer sends to the model (e.g. a dismissal now treated as filler) instead of pairing answers by position.
+        answers.append({'intent': r['intent'], 'sentences': said[-1:] if said else [],
+                        **({'for': heard[-1]['msg'].get('voicePrompt', '').strip()} if heard else {})})
 outcomes = [{k: r.get(k) for k in ('lotNo', 'outcome', 'hammerPrice', 'rule', 'ambiguous', 'bidChannel')} for r in rows if r['k'] == 'round-outcome']
 cap = next((r for r in rows if r['k'] == 'cap'), None)
 cap_ms = plan.get('capMs') or (round((cap['t'] - setup['t']) / 1000) * 1000 if cap else None)  # bench cap param

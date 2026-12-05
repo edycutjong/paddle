@@ -77,17 +77,20 @@
 "intent": "chatter",
 "sentences": [
 "The weather is as foggy as a pocket watch\u2019s old leather case, no sunshine in the room."
-]
+],
+"for": "What's the weather like?"
 },
 {
 "intent": "leave",
-"sentences": []
+"sentences": [],
+"for": "Never mind."
 },
 {
 "intent": "question",
 "sentences": [
 "The clock sets the prices in this room."
-]
+],
+"for": "Do I shout mine?"
 }
 ],
 "inbound": [

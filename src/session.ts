@@ -250,8 +250,11 @@ export class Session {
 
   private askInput(mode: 'intro' | 'frozen', plan: RoundPlan, callerText?: string): AskInput {
     const o = plan.lot.obj;
+    const medium = lowerFirst(o.medium.split(';')[0].replace(/^[A-Za-z ]+:\s*/, ''));
+    // "Various materials" (the Met's medium for the music boxes) is no fact at all: real call G03-r03's intro said "a
+    // delicate various materials music box". No slot, so the model cannot cite it and the template says so.
     const slots: Partial<Record<Slot, string>> = { title: o.title, maker: o.maker, date: spokenDate(o.date), place: o.place,
-      medium: lowerFirst(o.medium.split(';')[0].replace(/^[A-Za-z ]+:\s*/, '')), credit: o.credit,
+      medium: /^various\b/i.test(medium) ? '' : medium, credit: o.credit,
       estimate: `${pw(plan.lot.estLow)} to ${pw(plan.lot.estHigh)}` };
     return { mode, title: o.title, category: o.category, slots, callerText };
   }

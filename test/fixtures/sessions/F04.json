@@ -76,7 +76,8 @@
 "intent": "question",
 "sentences": [
 "Shout \u201cmine\u201d or press any key to buy at the last price you heard."
-]
+],
+"for": "Do I shout mine?"
 }
 ],
 "inbound": [

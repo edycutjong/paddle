@@ -131,7 +131,7 @@ export function templateLine(intent: Intent, input: AskInput): string {
       if (/\b(who|maker|made it|artist)\b/.test(q) && /\b(old|when|year|date|age)\b/.test(q) && s.maker && s.date) return `The card names ${s.maker}, ${s.date}.`;
       if (/\b(old|when|year|date|age|made in)\b/.test(q) && s.date) return `The card dates it ${s.date}.`;
       if (/\b(who|maker|made it|artist)\b/.test(q)) return s.maker ? `The card names ${s.maker}.` : 'The catalogue does not record the maker.';
-      if (/\b(made of|material|metal|gold|silver)\b/.test(q) && s.medium) return `The card says ${s.medium}.`;
+      if (/\b(made of|material|metal|gold|silver)\b/.test(q)) return s.medium ? `The card says ${s.medium}.` : 'The catalogue does not record what it is made of.';
       if (/\b(where|from)\b/.test(q)) return s.place ? `The card says ${s.place}.` : 'The catalogue does not record where it was made.';
       if (/\b(worth|value|estimate)\b/.test(q) && s.estimate) return `The game estimate is ${s.estimate}.`;
       return 'The full card is on the board, and the clock is waiting for you.';
@@ -208,8 +208,8 @@ export class LlmAuctioneer implements Auctioneer {
           if (intent === 'question') {
             // The rules have one wording, and it is code's (real calls: "press the button to confirm the last bid").
             if (RULES_TALK.test(s)) { events.push({ kind: 'grounding-guard', detail: { provider: p.name, reason: 'rules' } }); deliver(RULES_LINE); return false; }
-            // A fact must come from the card: cite a slot or say the card does not record it (real calls: "It is made
-            // of various materials", no slot). Otherwise the intent's template answers from the card.
+            // A fact must come from the card: cite a slot or say the card does not record it. Without this an invented
+            // fact ("It was owned by a queen") passes every other guard. Otherwise the intent's template answers.
             if (!/\{[a-z]+\}/.test(s) && !NOT_RECORDED.test(s)) {
               events.push({ kind: 'grounding-guard', detail: { provider: p.name, reason: 'no-slot' } }); rejected = true; return false;
             }

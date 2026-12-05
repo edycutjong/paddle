@@ -77,13 +77,15 @@
 "intent": "question",
 "sentences": [
 "It means you can press any key to buy the lot at the last price it displayed."
-]
+],
+"for": "Mine. What does that mean?"
 },
 {
 "intent": "question",
 "sentences": [
 "It dates from circa 1810."
-]
+],
+"for": "How old is it?"
 }
 ],
 "inbound": [

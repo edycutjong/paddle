@@ -77,7 +77,8 @@
 "intent": "chatter",
 "sentences": [
 "Understood; the clock remains paused until you are ready to proceed."
-]
+],
+"for": "Never mind."
 }
 ],
 "inbound": [

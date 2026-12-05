@@ -75,11 +75,13 @@
 "answers": [
 {
 "intent": "unclear",
-"sentences": []
+"sentences": [],
+"for": "Never mind."
 },
 {
 "intent": "leave",
-"sentences": []
+"sentences": [],
+"for": "Never mind."
 }
 ],
 "inbound": [

@@ -121,7 +121,7 @@ test('a factual answer must come from the card: no slot → the template answers
     return { said, r };
   };
   try {
-    let x = await ask('question\nIt is made of various materials.', "What's it made of?"); // real call, no slot
+    let x = await ask('question\nIt is made of solid silver.', "What's it made of?"); // an invented fact, no slot
     assert.deepEqual(x.said, ['The card says gold.']);
     assert.ok(x.r.events.some(e => e.kind === 'grounding-guard'));
     x = await ask('question\nIt is made of {medium}.', "What's it made of?");
@@ -135,4 +135,11 @@ test('a factual answer must come from the card: no slot → the template answers
     x = await ask('chatter\nA fine day for a sale of a different kind.', 'Lovely weather');
     assert.equal(x.said.length, 1, 'chatter keeps its voice');
   } finally { globalThis.fetch = realFetch; }
+});
+
+test('template: an empty medium slot is said to be unrecorded, never filled in (G03-r03)', async () => {
+  const { templateLine } = await import('../src/llm.ts');
+  const base = { mode: 'frozen' as const, title: 'Music box', category: 'music box', callerText: "What's it made of?" };
+  assert.equal(templateLine('question', { ...base, slots: { medium: '' } }), 'The catalogue does not record what it is made of.');
+  assert.equal(templateLine('question', { ...base, slots: { medium: 'gold' } }), 'The card says gold.');
 });

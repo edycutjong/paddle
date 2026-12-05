@@ -41,10 +41,13 @@ export const isBidText = (t: string) => checkBid(t) === 'bid';
 const FILLER = new Set(['uh', 'um', 'umm', 'hmm', 'mm', 'mmm', 'mhm', 'uh huh', 'uhhuh', 'ah', 'oh', 'er', 'erm',
   'huh', 'hm', 'ok', 'okay', 'yeah', 'yes', 'right', 'sure', 'cough', 'ahem', 'mm hmm', 'oops']);
 
+/** Dismissals: nothing to answer and no wish to leave (real call G03-r03: "Never mind." went to the model as "leave"). */
+const DISMISS = new Set(['never mind', 'nevermind', 'sorry', 'nothing', 'forget it', 'no nothing', 'oh sorry', 'sorry never mind']);
+
 export function isFiller(text: string): boolean {
   const n = norm(text);
   if (!n) return true;
-  if (FILLER.has(n)) return true;
+  if (FILLER.has(n) || DISMISS.has(n)) return true;
   return n.split(' ').every(w => FILLER.has(w));
 }
 

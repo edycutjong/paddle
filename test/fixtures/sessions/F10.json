@@ -75,13 +75,15 @@
 "answers": [
 {
 "intent": "leave",
-"sentences": []
+"sentences": [],
+"for": "Never mind."
 },
 {
 "intent": "question",
 "sentences": [
 "It is made of various materials."
-]
+],
+"for": "What is it made of?"
 }
 ],
 "inbound": [

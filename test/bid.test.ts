@@ -19,7 +19,7 @@ test('item 16 + 13: questions containing "mine", and "mind", never bid', () => {
 });
 
 test('fillers and backchannels are recognised without a model call', () => {
-  for (const t of ['uh-huh', 'Mm.', 'hmm', 'um, uh', '', 'Okay.']) assert.equal(isFiller(t), true, t);
+  for (const t of ['uh-huh', 'Mm.', 'hmm', 'um, uh', '', 'Okay.', 'Never mind.', 'Sorry.', 'forget it']) assert.equal(isFiller(t), true, t); // G03-r03: "Never mind." went to the model as leave
   for (const t of ['How old is it?', 'mine', 'Let me have it for fifty']) assert.equal(isFiller(t), false, t);
 });
 

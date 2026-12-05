@@ -12,7 +12,7 @@ import { fakeTimers, flush } from './helpers.ts';
 const dir = new URL('./fixtures/sessions/', import.meta.url).pathname;
 const pool = loadPool(new URL('../data/pool.json', import.meta.url).pathname);
 interface Fx { name: string; paddle: number; capMs?: number; rounds: { lotNo: number; id: number; ladder: number[]; room: number; teaching: boolean; est: [number, number] }[];
-  colour: string[]; answers: { intent: string; sentences: string[] }[]; inbound: { dt: number; msg: Record<string, unknown> }[];
+  colour: string[]; answers: { intent: string; sentences: string[]; for?: string }[]; inbound: { dt: number; msg: Record<string, unknown> }[];
   expected: Partial<RoundOutcome>[] }
 
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort() : []) {
@@ -23,7 +23,10 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(x => x.endsWith(
     const llm: Auctioneer = { async ask(i, onIntent, onSentence): Promise<AskResult> {
       const res: AskResult = { intent: 'intro', sentences: [], provider: 'replay', firstSentenceMs: 0, ttftMs: 0, events: [] };
       if (i.mode === 'intro') { const c = colour.shift(); if (c && onIntent('intro')) { onSentence(c); res.sentences.push(c); } return res; }
-      const a = answers.shift() ?? { intent: 'unclear', sentences: [] };
+      // Answers recorded with the caller text they were for are matched by it, so an answer to a prompt the code no longer
+      // sends to the model (a dismissal now treated as filler) is never handed to a later question by position.
+      const at = answers.findIndex(x => x.for === undefined || x.for === (i.callerText ?? '').trim());
+      const a = at >= 0 ? answers.splice(at, 1)[0] : { intent: 'unclear', sentences: [] };
       res.intent = a.intent as AskResult['intent'];
       if (onIntent(res.intent)) for (const s of a.sentences) { onSentence(s); res.sentences.push(s); }
       return res;

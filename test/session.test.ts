@@ -11,9 +11,9 @@ import type { Auctioneer, AskInput, AskResult } from '../src/llm.ts';
 import type { Intent } from '../src/guard/schema.ts';
 import { fakeTimers, flush } from './helpers.ts';
 
-const obj = (id: number, title: string): PoolObject => ({ id, category: 'pocket watch', title, maker: 'Robert Roskell', date: '1820–21',
-  place: '', medium: 'Gold', credit: '', image: 'https://x/y.jpg', url: 'https://x' });
-const lot = (lotNo: number, id = 199408): Lot => ({ day: '2026-12-05', lotNo, obj: obj(id, 'Pocket watch'), estLow: 300, estHigh: 500,
+const obj = (id: number, title: string, medium = 'Gold'): PoolObject => ({ id, category: 'pocket watch', title, maker: 'Robert Roskell', date: '1820–21',
+  place: '', medium, credit: '', image: 'https://x/y.jpg', url: 'https://x' });
+const lot = (lotNo: number, id = 199408, medium = 'Gold'): Lot => ({ day: '2026-12-05', lotNo, obj: obj(id, 'Pocket watch', medium), estLow: 300, estHigh: 500,
   start: 300, step: 40, floor: 100 });
 
 /** A scripted auctioneer: intent + one sentence per caller text; `down` = every provider failed. */
@@ -37,14 +37,14 @@ class FakeLlm implements Auctioneer {
   }
 }
 
-function harness(o: { rooms?: number[]; teaching?: boolean; capMs?: number } = {}) {
+function harness(o: { rooms?: number[]; teaching?: boolean; capMs?: number; medium?: string } = {}) {
   const timers = fakeTimers();
   const out: Record<string, unknown>[] = [];
   const llm = new FakeLlm();
   const outcomes: RoundOutcome[] = [];
   const events: [string, Record<string, unknown>][] = [];
   let ended: string | null = null;
-  const rounds = [1, 2, 3].map(n => roundPlan(lot(n), 'CA' + 'a'.repeat(32), false, o.rooms?.[n - 1] ?? 100));
+  const rounds = [1, 2, 3].map(n => roundPlan(lot(n, 199408, o.medium), 'CA' + 'a'.repeat(32), false, o.rooms?.[n - 1] ?? 100));
   const s = new Session({ out: { send: m => { out.push(m); } }, log: new SessionLog(null, 'test'), llm, rounds, paddleNo: 214, lotsWonBefore: 0,
     gavelUrl: 'https://paddle.example/audio/gavel.mp3', timers, timing: { capMs: o.capMs ?? TIMING.capMs },
     onRound: r => outcomes.push(r), onEvent: (k, d) => events.push([k, d]), onEnd: r => { ended = r; } });
@@ -575,4 +575,14 @@ test('after a no-interrupt freeze the clock never goes back up to a price above 
   h.msg({ type: 'prompt', voicePrompt: 'Uh.', last: true, turnState: 'end' });
   await flush();
   assert.match(h.lastText(), /Still at two sixty, who will take it\? $/);
+});
+
+test('"Various materials" is no fact: the medium slot stays empty, so neither model nor template can cite it (G03-r03)', async () => {
+  const h = harness({ medium: 'Various materials' });
+  await h.toClock();
+  assert.equal(h.llm.calls[0].mode, 'intro');
+  assert.equal(h.llm.calls[0].slots.medium, '');
+  const g = harness();
+  await g.toClock();
+  assert.equal(g.llm.calls[0].slots.medium, 'gold');
 });

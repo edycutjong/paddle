@@ -77,7 +77,8 @@
 "intent": "question",
 "sentences": [
 "It dates from 19th century."
-]
+],
+"for": "How old is it?"
 }
 ],
 "inbound": [

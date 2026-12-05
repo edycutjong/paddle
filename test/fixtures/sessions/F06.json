@@ -77,17 +77,20 @@
 "intent": "question",
 "sentences": [
 "It dates from 1820 to 21."
-]
+],
+"for": "How old is it?"
 },
 {
 "intent": "unclear",
-"sentences": []
+"sentences": [],
+"for": "Han."
 },
 {
 "intent": "question",
 "sentences": [
 "It is made of various materials."
-]
+],
+"for": "What is it made of?"
 }
 ],
 "inbound": [

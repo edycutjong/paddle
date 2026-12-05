@@ -77,21 +77,25 @@
 "intent": "haggle",
 "sentences": [
 "I\u2019m afraid the clock dictates the price; I can\u2019t lower it for you."
-]
+],
+"for": "Come on. Let me have it for 50."
 },
 {
 "intent": "unclear",
-"sentences": []
+"sentences": [],
+"for": "Same eye?"
 },
 {
 "intent": "unclear",
-"sentences": []
+"sentences": [],
+"for": "Do I shop mine?"
 },
 {
 "intent": "question",
 "sentences": [
 "Press any key to buy at the last price you heard."
-]
+],
+"for": "Mine? What does that mean?"
 }
 ],
 "inbound": [

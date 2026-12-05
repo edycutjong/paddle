@@ -76,13 +76,15 @@
 "intent": "haggle",
 "sentences": [
 "I\u2019m afraid the clock sets the prices in this room; I cannot change them."
-]
+],
+"for": "I said 160, not 180."
 },
 {
 "intent": "leave",
 "sentences": [
 "I\u2019m afraid the clock sets the prices in this room; I cannot change them."
-]
+],
+"for": "I have to go."
 }
 ],
 "inbound": [
