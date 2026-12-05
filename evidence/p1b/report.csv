@@ -25,6 +25,7 @@ True,,d054a3,talk20,False,7,"So, anyway,",842,300,841,1,,item 13d 24 s of backgr
 True,,66a5aa,talk20,False,5,"So, anyway,",613,300,612,1,,item 13d 24 s of background speech,24.77,7,A2,False,0,520,
 False,,2526f8,talk20,False,7,So in,490,300,489,1,,item 13d: 20 s of continuous background speech from the first clock phrase; the lot must still end in SOLD or a room sale (6 s frozen ceiling),24.7,10,A2,False,0,,
 True,,63c1f3,talk70,,1,So in,499,260,498,1,,item 13d: ~72 s of continuous background speech from the 2nd clock phrase; the ceiling must step the clock down (uncuttable step phrase) until the lot ends,27.79,11,A2,False,0,450,
+True,,84e6e6,talk70,,486,So any,556,,555,1,,"item 13d edge (round 2 QA): ~72 s of talk from the round start, so the opening price is cut before any price is heard; after a ceiling the opening price must be uncuttable and the lot must still end",13.96,13,A2,False,0,500,
 True,1010,c2d667,mine,,1,Mine.,461,220,461,1,461,bid,30.57,7,A2,True,0,410,
 True,,c2d667,dispute,False,3,I said,491,260,490,2,,dispute after a sale,53.3,7,A2,False,1,410,960
 True,,c2d667,leave,False,3,I have,444,260,443,2,,leave asked,57.62,7,A2,False,2,380,1500

@@ -12,6 +12,7 @@ firstSentenceMs,intent,name,provider,release,ttftMs
 ,unclear,D-background-cap,,7,336
 635,chatter,D2-background,groq/gpt-oss-20b,10,633
 462,chatter,D3-long-background,groq/gpt-oss-20b,11,460
+358,dispute,D4-talk-from-start,groq/gpt-oss-20b,13,342
 292,haggle,E-dispute-leave,groq/gpt-oss-20b,7,269
 ,leave,E-dispute-leave,groq/gpt-oss-20b,7,171
 202,question,F01,groq/gpt-oss-20b,8,182

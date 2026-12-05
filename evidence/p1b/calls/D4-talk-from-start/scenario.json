@@ -1,0 +1,49 @@
+{
+ "scenario": {
+  "name": "D4-talk-from-start",
+  "params": {
+   "catalogue": "demo",
+   "cap": "150"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "round",
+    "after": 0,
+    "do": "talk70",
+    "note": "item 13d edge (round 2 QA): ~72 s of talk from the round start, so the opening price is cut before any price is heard; after a ceiling the opening price must be uncuttable and the lot must still end"
+   }
+  ],
+  "maxMs": 180000
+ },
+ "sid": "CAe1bb9faa0c8fdf2b079e23f5ce84e6e6",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 13d edge (round 2 QA): ~72 s of talk from the round start, so the opening price is cut before any price is heard; after a ceiling the opening price must be uncuttable and the lot must still end",
+   "do": "talk70",
+   "triggerWall": 1796437837138.995,
+   "targetWall": 1796437837138.995,
+   "firedWall": 1796437837625,
+   "lateMs": 486
+  }
+ ],
+ "stepsFired": 1,
+ "stepsTotal": 1,
+ "browserLog": [
+  [
+   1747.8999999910593,
+   "accept"
+  ],
+  [
+   15706.09999999404,
+   "clip",
+   "talk70",
+   15706.09999999404
+  ],
+  [
+   161940,
+   "disconnect"
+  ]
+ ]
+}

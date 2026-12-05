@@ -272,6 +272,12 @@ test('real call D3 lot 2: speech from the round start; after a ceiling the openi
   h.timers.advance(TIMING.frozenCeilingMs + 1);
   const sent = h.out.filter(m => m.type === 'text').at(-1)!;
   assert.equal(sent.token, clockPhrase(300)); assert.equal(sent.interruptible, false, 'the opening price cannot be cut again');
+  // Real call D4: the talker froze the round mid-phrase (no price yet), then the uncuttable 300 finished playing.
+  h.msg({ type: 'prompt', voicePrompt: 'so anyway I told him', last: false, turnState: 'interim' });
+  h.timers.advance(TIMING.waitInterruptMs + 50);
+  h.played();
+  h.timers.advance(TIMING.frozenCeilingMs + 1);
+  assert.ok(h.lastText().endsWith(clockPhrase(260)), 'the next ceiling steps from the 300 heard in full, not back to 300');
 });
 
 test('a bid after an uncuttable step phrase played pays that step price, never the higher frozen one', async () => {

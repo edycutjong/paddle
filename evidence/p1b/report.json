@@ -1,6 +1,6 @@
 {
  "summary": {
-  "calls": 31,
+  "calls": 32,
   "caller_sales": 69,
   "sales_with_audio_truth": 69,
   "heard_price_exact": {
@@ -65,10 +65,10 @@
    "max": 1340
   },
   "stop_latency_all_clips_ms": {
-   "n": 122,
-   "p50": 535.0,
-   "p90": 759.0,
-   "p95": 849.5,
+   "n": 123,
+   "p50": 530.0,
+   "p90": 758.0,
+   "p95": 849.0,
    "min": 20,
    "max": 1480
   },
@@ -101,10 +101,10 @@
    "max": 6790
   },
   "llm_ttft_ms": {
-   "n": 55,
-   "p50": 289.0,
-   "p90": 402.4,
-   "p95": 461.2,
+   "n": 56,
+   "p50": 289.5,
+   "p90": 400.5,
+   "p95": 461.0,
    "min": 122,
    "max": 633
   },
@@ -186,6 +186,12 @@
     "provider": "groq/gpt-oss-20b",
     "ttftMs": 460,
     "firstSentenceMs": 462
+   },
+   {
+    "intent": "dispute",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 342,
+    "firstSentenceMs": 358
    },
    {
     "intent": "haggle",
@@ -1587,6 +1593,101 @@
      "provider": "groq/gpt-oss-20b",
      "ttftMs": 460,
      "firstSentenceMs": 462
+    }
+   ]
+  },
+  {
+   "call": "CAe1bb9faa0c8fdf2b079e23f5ce84e6e6",
+   "name": "D4-talk-from-start",
+   "release": 13,
+   "offset_fit": {
+    "offset_s": -28.937,
+    "n": 36
+   },
+   "sales": [
+    {
+     "call": "84e6e6",
+     "lot": 1,
+     "outcome": "sold_room",
+     "hammer": 100,
+     "room": 100,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": "",
+     "sent_price": null,
+     "truth": 100,
+     "whisper": "l take it no bid heard now at 180 who will take it no bid heard now at 140 who will take it no bid heard now at 100 who will take it nothing",
+     "release": 13
+    },
+    {
+     "call": "84e6e6",
+     "lot": 2,
+     "outcome": "sold_room",
+     "hammer": 100,
+     "room": 100,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 100,
+     "whisper": "180 who will take it now at 160 who will take it now at 140 who will take it now at 120 who will take it now at 100 who will take it nothing",
+     "release": 13
+    },
+    {
+     "call": "84e6e6",
+     "lot": 3,
+     "outcome": "sold_room",
+     "hammer": 180,
+     "room": 180,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 180,
+     "whisper": "340 who will take it now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it nothing",
+     "release": 13
+    }
+   ],
+   "steps": [
+    {
+     "call": "84e6e6",
+     "step": 0,
+     "lot": 1,
+     "clip": "talk70",
+     "note": "item 13d edge (round 2 QA): ~72 s of talk from the round start, so the opening price is cut before any price is heard; after a ceiling the opening price must be uncuttable and the lot must still end",
+     "fired_late_ms": 486,
+     "onset_rec": 13.96,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 500,
+     "first_partial_ms": 556,
+     "first_partial": "So any",
+     "interrupt_after_onset_ms": 555,
+     "heard_price": null,
+     "rule": "A2",
+     "sale_after": false,
+     "release": 13
+    }
+   ],
+   "events": {
+    "ev-interrupt": 11
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "time",
+     "lots": 3,
+     "won": 0
+    }
+   ],
+   "answers": [
+    {
+     "intent": "dispute",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 342,
+     "firstSentenceMs": 358
     }
    ]
   },

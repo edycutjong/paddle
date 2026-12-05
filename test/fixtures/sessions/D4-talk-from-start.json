@@ -1,0 +1,3467 @@
+{
+"name": "D4-talk-from-start",
+"paddle": 835,
+"capMs": 150000,
+"rounds": [
+{
+"lotNo": 1,
+"id": 199408,
+"ladder": [
+300,
+260,
+220,
+180,
+140,
+100
+],
+"room": 100,
+"teaching": false,
+"est": [
+300,
+500
+]
+},
+{
+"lotNo": 2,
+"id": 187197,
+"ladder": [
+300,
+280,
+260,
+240,
+220,
+200,
+180,
+160,
+140,
+120,
+100
+],
+"room": 100,
+"teaching": false,
+"est": [
+300,
+500
+]
+},
+{
+"lotNo": 3,
+"id": 505645,
+"ladder": [
+500,
+460,
+420,
+380,
+340,
+300,
+260,
+220,
+180,
+140,
+100
+],
+"room": 180,
+"teaching": false,
+"est": [
+300,
+500
+]
+}
+],
+"colour": [
+"Picture a tiny, elegant device, crafted from gold, that once ticked beside a gentleman's pocket.",
+"Picture a delicate various materials music box, its gentle chimes once lifted a child's bedside, now waiting for a new admirer."
+],
+"answers": [
+{
+"intent": "dispute",
+"sentences": [
+"I\u2019m sorry, but I can\u2019t comment on that."
+]
+}
+],
+"inbound": [
+{
+"dt": 76.3,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 76.8,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 77.0,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 1060.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 2279.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Telephone saleroom."
+}
+},
+{
+"dt": 5078.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Shout MINE, or press any key, to buy at the price you hear."
+}
+},
+{
+"dt": 9598.4,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " I'm the auctioneer, an AI, and this call is recorded so every hammer price can be checked."
+}
+},
+{
+"dt": 13598.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Welcome back, paddle eight thirty five: you own seventy lots."
+}
+},
+{
+"dt": 13599.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 13885.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 14748.8,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 14749.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 14751.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Lot one. "
+}
+},
+{
+"dt": 14752.2,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "Lot one. ",
+"durationUntilInterruptMs": 866
+}
+},
+{
+"dt": 14754.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So any",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 14953.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 15120.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 15336.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 15547.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 15754.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 15959.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 16164.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 16377.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 16590.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 16810.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 17255.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 17427.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 17687.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 17886.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said it is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 18076.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said it is always",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 18616.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 19016.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesday.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 19437.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 19793.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 20034.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 20233.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 20443.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 20972.8,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 21205.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 21406.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 21604.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because last",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 22137.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 22317.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 22544.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 22734.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 22917.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 22918.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 23218.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early. And the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 23455.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 23866.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 24104.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 24297.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 24672.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 24865.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before it was canceled, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 25150.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 25569.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 25993.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And no",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 26229.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 26653.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 26836.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 27110.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us any",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 27314.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 27791.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 27854.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 28033.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 28496.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 28692.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 28901.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 29286.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 29525.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 29557.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 29557.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 29718.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 29913.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30112.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30591.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30697.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for some",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30919.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31149.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31356.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31973.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and they",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 32167.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 32356.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 32627.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 32997.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 33370.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 34010.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 34348.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 34469.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas, which",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 34643.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas, which I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 34892.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas, which I thought",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 35092.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas, which I thought was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 35238.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "No bid heard."
+}
+},
+{
+"dt": 36147.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36386.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36750.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36879.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Shout the word, or press any key."
+}
+},
+{
+"dt": 37265.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 37426.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 38225.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 38608.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him, all things considered. So",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 38658.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Now at two sixty, who will take it?"
+}
+},
+{
+"dt": 38658.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 38902.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him, all things considered. So, anyway,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 39132.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 39534.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 39744.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him that",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 39974.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40129.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40384.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40781.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40982.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 41292.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 41708.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 41878.7,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "No bid heard."
+}
+},
+{
+"dt": 41953.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 42326.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 42577.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 42779.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 43171.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 43457.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Now at two twenty, who will take it?"
+}
+},
+{
+"dt": 43459.0,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 44044.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 44289.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 44534.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 45504.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 45693.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true. Because last",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 45911.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46108.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46296.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46488.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true. Because last Tuesday, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46680.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46880.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 47291.8,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 47343.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early, and the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 47556.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early, and the week",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 47971.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true. Because last Tuesday, it was early, and the week before",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 48170.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true. Because last Tuesday, it was early, and the week before, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 48178.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "No bid heard."
+}
+},
+{
+"dt": 48356.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true. Because last Tuesday, it was early, and the week before, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 48902.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 49278.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entire",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 49469.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 49857.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Now at one eighty, who will take it?"
+}
+},
+{
+"dt": 49858.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 50000.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely. And",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 50360.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely. And nobody",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 50619.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely. And nobody told",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 50817.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely. And nobody told us",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 51458.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 52127.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 52608.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 52750.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 52982.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 53397.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 53654.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 53833.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 53844.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 54109.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 54221.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 54651.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 54738.4,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "No bid heard."
+}
+},
+{
+"dt": 54842.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 55079.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 55487.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 56053.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 56254.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 56278.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Now at one forty, who will take it?"
+}
+},
+{
+"dt": 56278.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 56456.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 56853.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 57050.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 57500.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 57828.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 58548.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 58788.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 58982.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 59145.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 59602.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 60149.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 60239.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprise",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 60446.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 60718.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 61038.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "No bid heard."
+}
+},
+{
+"dt": 61260.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him. All",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 61486.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him. All things",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 62328.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him. All things considered,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 62538.4,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Now at one hundred, who will take it?"
+}
+},
+{
+"dt": 62538.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 62684.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 62881.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 63299.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 63452.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 63689.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 63886.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 64093.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 64347.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 64545.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 64927.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 65251.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 65494.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he's",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 65686.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 65877.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 66116.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is all",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 66354.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 66545.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 66703.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 66737.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 67177.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesday.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 67637.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 67983.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 67997.7,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Nothing from the telephone?"
+}
+},
+{
+"dt": 68178.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 68383.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 68632.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 69298.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 69505.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 69750.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because last",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 69997.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " The lady in green takes it at one hundred."
+}
+},
+{
+"dt": 69998.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 70246.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 70469.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 70603.0,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 70620.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 70899.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 71360.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 71606.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 72010.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 72225.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 72411.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 72828.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 73028.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before it was canceled, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 73198.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled in time",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 73447.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entire",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 73668.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 74150.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And no",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 74332.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 74796.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 74977.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 75218.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us any",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 75447.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 76027.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 76202.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 76635.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 76816.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 76830.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 77069.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 77479.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 77639.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 77834.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 78081.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 78280.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 78577.7,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 78577.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 78744.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 79004.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 79182.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 79586.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 80089.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and they",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 80278.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 80480.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 80677.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 81103.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 81548.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in in the rain waiting for something to happen, and then a man came along selling",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 81763.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 82159.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 82581.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas, which",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 82842.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 83070.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 83162.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 83311.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 83674.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 84312.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 84512.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 84749.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of his.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 84938.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 84938.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 84948.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 85335.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 85539.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 86396.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 87755.5,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 87755.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered, So, anyway, I told him the train was late again, and he said it is always late on Tuesday. Which is not true because last Tuesday, it was early. And the week before, it was canceled entirely, and nobody told us anything. We just stood there on the platform in the rain waiting for something to happen. And then a man came along selling umbrellas, which I thought was rather enterprising of him, all things considered. So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling umbrellas. Which I thought was rather enterprising of him. All things considered,",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 88344.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 90198.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "I\u2019m sorry, but I can\u2019t comment on that."
+}
+},
+{
+"dt": 91977.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Still at three hundred, who will take it?"
+}
+},
+{
+"dt": 91978.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 92179.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 93998.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two eighty, who will take it?"
+}
+},
+{
+"dt": 93999.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 94200.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 96158.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two sixty, who will take it?"
+}
+},
+{
+"dt": 96158.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 96371.8,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 97898.4,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two forty, who will take it?"
+}
+},
+{
+"dt": 97899.0,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 98118.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 99977.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two twenty, who will take it?"
+}
+},
+{
+"dt": 99978.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 100175.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 101797.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two hundred, who will take it?"
+}
+},
+{
+"dt": 101798.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 102022.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 103558.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at one eighty, who will take it?"
+}
+},
+{
+"dt": 103558.8,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 103776.0,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 105538.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at one sixty, who will take it?"
+}
+},
+{
+"dt": 105538.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 105754.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 107278.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at one forty, who will take it?"
+}
+},
+{
+"dt": 107279.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 107492.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 109338.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at one twenty, who will take it?"
+}
+},
+{
+"dt": 109339.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 109557.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 111238.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at one hundred, who will take it?"
+}
+},
+{
+"dt": 111238.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 112433.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 113678.7,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Nothing from the telephone?"
+}
+},
+{
+"dt": 115778.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " The gentleman at the back takes it at one hundred."
+}
+},
+{
+"dt": 115778.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 116629.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 119878.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Lot three. Music Box, Switzerland, circa 1810."
+}
+},
+{
+"dt": 126797.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Picture a delicate various materials music box, its gentle chimes once lifted a child's bedside, now waiting for a new admirer."
+}
+},
+{
+"dt": 128758.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Game value, three hundred to five hundred."
+}
+},
+{
+"dt": 128759.0,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 128993.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 130757.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at five hundred, who will take it?"
+}
+},
+{
+"dt": 130758.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 130986.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 132837.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at four sixty, who will take it?"
+}
+},
+{
+"dt": 132838.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 133040.0,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 134958.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at four twenty, who will take it?"
+}
+},
+{
+"dt": 134959.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 135173.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 136698.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three eighty, who will take it?"
+}
+},
+{
+"dt": 136699.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 136915.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 138478.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three forty, who will take it?"
+}
+},
+{
+"dt": 138479.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 138677.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 140458.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 140458.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 140667.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 142618.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two sixty, who will take it?"
+}
+},
+{
+"dt": 142618.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 142837.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 144698.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two twenty, who will take it?"
+}
+},
+{
+"dt": 144698.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 144902.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 146438.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at one eighty, who will take it?"
+}
+},
+{
+"dt": 146443.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 147638.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 148898.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Nothing from the telephone?"
+}
+},
+{
+"dt": 151238.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " A commission bid on the book takes it at one eighty."
+}
+},
+{
+"dt": 151238.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 152010.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 152978.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "We're out of time."
+}
+},
+{
+"dt": 155858.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " That's the saleroom for today, paddle eight thirty five."
+}
+},
+{
+"dt": 158738.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Tomorrow's lots open at nine, Eastern. Goodbye."
+}
+},
+{
+"dt": 158738.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+}
+],
+"expected": [
+{
+"lotNo": 1,
+"outcome": "sold_room",
+"hammerPrice": 100,
+"rule": null,
+"ambiguous": false,
+"bidChannel": null
+},
+{
+"lotNo": 2,
+"outcome": "sold_room",
+"hammerPrice": 100,
+"rule": null,
+"ambiguous": false,
+"bidChannel": null
+},
+{
+"lotNo": 3,
+"outcome": "sold_room",
+"hammerPrice": 180,
+"rule": null,
+"ambiguous": false,
+"bidChannel": null
+}
+]
+}

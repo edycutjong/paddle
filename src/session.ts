@@ -461,6 +461,9 @@ export class Session {
     this.d.log.add('no-bid', { why, price: r.frozenPrice });
     // No price heard yet (speech from the round's start). After a ceiling the opening price is uncuttable too, or
     // speech that never stops cuts it at 0 ms every 6 s (P1b real call D3 lot 2: 58 s with no price heard).
+    // If a price did play in full before the freeze (an uncuttable opening price), the ceiling steps from it instead
+    // (real call D4: the clock restarted at the same 300 once, a wasted 6.5 s).
+    if (r.frozenPrice === null && why === 'ceiling' && this.lowestPlayed() !== null) r.frozenPrice = this.lowestPlayed();
     if (r.frozenPrice === null) { this.clearWait(); return this.startClock(why === 'ceiling'); }
     const first = !this.noBidSaid; this.noBidSaid = true;
     if (why === 'ceiling') {

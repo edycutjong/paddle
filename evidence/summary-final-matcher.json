@@ -1,5 +1,5 @@
 {
- "calls": 13,
+ "calls": 14,
  "heard_exact_k": 30,
  "heard_exact_n": 30,
  "heard_exact_wilson95_lo": 0.886,
@@ -23,8 +23,8 @@
  "turn_gap_n": 2,
  "turn_gap_p50_ms": 1135.0,
  "turn_gap_p95_ms": 1220.5,
- "llm_ttft_n": 28,
- "llm_ttft_p50_ms": 291.0,
- "llm_ttft_p95_ms": 435.8,
+ "llm_ttft_n": 29,
+ "llm_ttft_p50_ms": 292.0,
+ "llm_ttft_p95_ms": 432.4,
  "scope": "Fly release >= 9; synthetic voices (macOS say) over the Voice JS SDK path, no PSTN hop, no human voice"
 }
