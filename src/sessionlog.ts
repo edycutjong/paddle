@@ -37,6 +37,11 @@ export class SessionLog {
   private readonly maxRows: number;
   /** Rows dropped from memory by the cap. */
   dropped = 0;
+  /** Appends to the file that failed (each is also reported once on stderr). */
+  writeErrors = 0;
+  private tail: Promise<void> = Promise.resolve();
+  /** Resolves when every row added so far is on disk (or counted as failed). */
+  flushed(): Promise<void> { return this.tail; }
   constructor(dir: string | null, callSid: string, maxRows = Infinity) {
     this.callSid = callSid;
     this.maxRows = maxRows;
@@ -50,7 +55,15 @@ export class SessionLog {
     const row: LogRow = { ...stamp(), k, ...scrub(o) };
     this.rows.push(row);
     if (this.rows.length > this.maxRows) { this.rows.shift(); this.dropped++; }
-    if (this.file) fs.appendFile(this.file, JSON.stringify(row) + '\n', () => {});
+    // One append at a time, in order (concurrent fs.appendFile calls may land out of order), and a failed write is
+    // counted and reported rather than dropped: every hammer price is recomputed from this file.
+    if (this.file) {
+      const file = this.file, line = JSON.stringify(row) + '\n';
+      this.tail = this.tail.then(() => fs.promises.appendFile(file, line)).catch(e => {
+        this.writeErrors++;
+        if (this.writeErrors === 1) console.error(JSON.stringify({ k: 'session-log-write-error', callSid: this.callSid, error: String(e).slice(0, 200) }));
+      });
+    }
     return row;
   }
 }

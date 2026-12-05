@@ -40,6 +40,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
   const llmFor = deps.llm ?? ((v: 'live' | 'bad') => new LlmAuctioneer(v === 'bad'
     ? providersFromEnv().map(p => ({ ...p, key: 'invalid-key-for-the-llm-down-test' })) : providersFromEnv()));
   const gavelFile = new URL('../public/audio/gavel.mp3', import.meta.url).pathname;
+  let gavelMp3: Buffer | undefined;
   const live = new Map<string, Live>();
   const houseLog = new SessionLog(null, 'house', 500);
   const started = Date.now();
@@ -137,7 +138,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       }
       if (req.method === 'GET' && u.pathname === '/audio/gavel.mp3') {
         res.writeHead(200, { 'content-type': 'audio/mpeg', 'cache-control': 'public, max-age=86400' });
-        return res.end(fs.readFileSync(gavelFile));
+        return res.end(gavelMp3 ??= fs.readFileSync(gavelFile));
       }
       if (u.pathname.startsWith('/admin/')) {
         if (adminOk(req) && u.pathname === '/admin/rounds') return json(res, 200, store.rounds(u.searchParams.get('callSid') || ''));
@@ -244,10 +245,15 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       id: r.lot.obj.id, ladder: r.ladder, room: r.roomPrice, teaching: r.teaching, est: [r.lot.estLow, r.lot.estHigh] })) });
     return new Session({ out, log, timing: cap ? { capMs: cap } : undefined, llm: llmFor(bench && params.llm === 'bad' ? 'bad' : 'live'), rounds, paddleNo: caller.paddleNo,
       lotsWonBefore: caller.lotsWon, gavelUrl: `${cfg.publicBaseUrl}/audio/gavel.mp3`,
-      onRound: o => store.writeRound({ callSid, day: o.day, lotNo: o.lotNo, objectId: o.objectId, outcome: o.outcome,
+      onRound: o => { if (!store.writeRound({ callSid, day: o.day, lotNo: o.lotNo, objectId: o.objectId, outcome: o.outcome,
         hammerPrice: o.hammerPrice, roomPrice: o.roomPrice, heardText: o.heardText, durationUntilInterruptMs: o.durationUntilInterruptMs,
         rule: o.rule, ambiguous: o.ambiguous, bidChannel: o.bidChannel, bidText: o.bidText, sentPrice: o.sentPrice, sentLog: o.sentLog,
-        tRoundStart: o.tRoundStart, tInterrupt: o.tInterrupt, tBid: o.tBid, tSold: o.tSold, teaching: o.teaching }),
+        tRoundStart: o.tRoundStart, tInterrupt: o.tInterrupt, tBid: o.tBid, tSold: o.tSold, teaching: o.teaching })) {
+        // The one-outcome-per-round backstop fired: never silent, the house log and the event table both say so.
+        log.add('round-duplicate', { lotNo: o.lotNo, outcome: o.outcome, hammerPrice: o.hammerPrice });
+        store.event(callSid, 'round-duplicate', { lotNo: o.lotNo, outcome: o.outcome });
+        console.error(JSON.stringify({ k: 'round-duplicate', callSid, lotNo: o.lotNo }));
+      } },
       onEvent: (kind, detail) => store.event(callSid, kind, detail),
       onEnd: (reason, sum) => store.endCall(callSid, reason, sum.lots),
     });

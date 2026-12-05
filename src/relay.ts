@@ -1,8 +1,7 @@
-// One ConversationRelay WebSocket session — the P1a scaffold of the state machine.
-// GREETING (Twilio speaks welcomeGreeting) → CLOCK (code-spelled prices at a fixed cadence, one phrase per send)
-// → FROZEN on interrupt or keypad → line → next round or CLOSING → END.
-// The clock is deterministic code: no language model ever sets or speaks a price. The heard-price resolver arrives in
-// P1b; until then a bid freezes the clock, the raw evidence is logged, and the auctioneer says the clock stopped.
+// The measurement probe: a bench-only ConversationRelay session (customParameter mode=probe, accepted only from the
+// bench caller identity) that chants plain clock rounds so event shapes, keypad→interrupt timing and phrase durations
+// can be measured on real calls. No resolver, no model, no sale: a bid freezes the clock and the raw evidence is
+// logged. Callers get the full saleroom in session.ts. Also home to the transport types both sessions share.
 import { clockPhrase, priceWords, norm } from './words.ts';
 import type { SessionLog } from './sessionlog.ts';
 
