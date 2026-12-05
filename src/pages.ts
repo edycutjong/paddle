@@ -73,6 +73,17 @@ export function servePublic(res: http.ServerResponse, pathname: string, phone = 
   return true;
 }
 
+/** A browser that asks for a page we do not have gets the saleroom's 404 page (same CSP rules); API clients keep JSON. */
+export function serveNotFound(res: http.ServerResponse): boolean {
+  const file = path.join(PUBLIC, '404.html');
+  if (!fs.existsSync(file)) return false;
+  let body = cache.get(file);
+  if (!body || process.env.NODE_ENV !== 'production') { body = fs.readFileSync(file); cache.set(file, body); }
+  res.writeHead(404, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', ...SECURITY_HEADERS, 'content-security-policy': cspFor(body) });
+  res.end(body);
+  return true;
+}
+
 /** The one server-side substitution: /judge carries the number in its HTML, so a reader with scripts off still sees digits. */
 export function withPhone(body: Buffer, phone: string): Buffer | string {
   const m = /^\+1(\d{3})(\d{3})(\d{4})$/.exec(phone);

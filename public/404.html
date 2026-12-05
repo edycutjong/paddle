@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No such lot · The Telephone Saleroom</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Libre Bodoni";src:url(/fonts/LibreBodoni-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Libre Bodoni";src:url(/fonts/LibreBodoni-400i.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Libre Franklin";src:url(/fonts/LibreFranklin-400.woff2) format("woff2");font-weight:400}
+:root{--bg:#12291F;--ink:#F3ECDD;--muted:#9FB0A4;--dim:#2C4639;--before:#F4A93C;--rule:#3A5A4A}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Libre Franklin",Arial,sans-serif;padding:32px}
+main{max-width:34rem;text-align:center}
+svg{width:132px;height:132px;display:block;margin:0 auto 26px}
+svg circle{fill:var(--dim)}
+p.lot{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--before);margin:0}
+h1{font:700 clamp(44px,9vw,72px)/1 "Libre Bodoni",Georgia,serif;margin:10px 0 14px}
+h1 em{font-style:italic;font-weight:400;color:var(--before)}
+p{color:var(--muted);margin:0 0 26px}
+nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--rule);transition:color .2s,text-decoration-color .2s}
+a:hover{color:var(--before);text-decoration-color:var(--before)}
+:focus-visible{outline:2px solid var(--before);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="8" r="3"/><circle cx="79.7" cy="20.3" r="3"/><circle cx="92" cy="50" r="3"/><circle cx="79.7" cy="79.7" r="3"/><circle cx="50" cy="92" r="3"/><circle cx="20.3" cy="79.7" r="3"/><circle cx="8" cy="50" r="3"/><circle cx="20.3" cy="20.3" r="3"/></svg>
+  <p class="lot">Not in today's catalogue</p>
+  <h1>No such <em>lot.</em></h1>
+  <p>This page is not on the block. The saleroom is still open.</p>
+  <nav aria-label="Where to go"><a href="/">The live board</a><a href="/judge">Call the saleroom</a><a href="/about">About Paddle</a></nav>
+</main>
+</body>
+</html>

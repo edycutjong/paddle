@@ -115,7 +115,7 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 
 ## 📊 Engineering Rigor
 
-**165 tests** (`npm test`, no network) and a clean `tsc --noEmit`; 17 recorded real-call fixtures replay offline through the session state machine (`npm run replay`).
+**166 tests** (`npm test`, no network) and a clean `tsc --noEmit`; 17 recorded real-call fixtures replay offline through the session state machine (`npm run replay`).
 
 ### Measured on real calls
 
@@ -186,7 +186,7 @@ Point the number's voice webhook at `POST <PUBLIC_BASE_URL>/voice`. [`scripts/se
 ## 🧪 Testing & CI
 
 ```sh
-npm test            # 165 tests, node --test, no network
+npm test            # 166 tests, node --test, no network
 npm run typecheck   # tsc --noEmit
 npm run replay      # 17 real-call fixtures through the state machine, language model stubbed
 python3 scripts/bench.py   # recompute evidence/summary.json from the committed CSVs
@@ -218,7 +218,7 @@ src/
 public/          the board, /judge, /call, /evidence, /relay-log
 evidence/        measured data and METHOD.md
 scripts/         bench harness, measurement and offline replay
-test/            165 tests and recorded-call fixtures
+test/            166 tests and recorded-call fixtures
 ```
 
 ## 📄 License

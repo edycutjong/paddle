@@ -21,7 +21,7 @@ import twilio from 'twilio';
 import { LiveBus, type LineMeta } from './bus.ts';
 import { Guard, DEFAULT_GUARD, fetchBalance, type Bucket } from './abuse.ts';
 import { gameValues } from './catalogue.ts';
-import { servePublic, SECURITY_HEADERS } from './pages.ts';
+import { servePublic, SECURITY_HEADERS, serveNotFound } from './pages.ts';
 
 interface Live {
   log: SessionLog;
@@ -326,6 +326,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         if (u.pathname === '/admin/guard') return json(res, 200, guard.status());
         if (u.pathname === '/admin/close') { guard.setKilled(u.searchParams.get('on') !== '0'); return json(res, 200, guard.status()); }
       }
+      if (req.method === 'GET' && /text\/html/.test(String(req.headers.accept || '')) && serveNotFound(res)) return;
       json(res, 404, { error: 'not found' });
     } catch (e) {
       json(res, 500, { error: 'internal' });

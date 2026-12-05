@@ -131,6 +131,17 @@ test('pages: /about allows its inline blocks by sha256 only, load nothing third-
   await board.arrayBuffer();
 });
 
+test('unknown paths: browsers get the saleroom 404 page, API clients keep JSON', async () => {
+  const page = await fetch(local + '/no-such-lot', { headers: { accept: 'text/html,application/xhtml+xml' } });
+  assert.equal(page.status, 404);
+  assert.match(page.headers.get('content-type') ?? '', /text\/html/);
+  assert.match(page.headers.get('content-security-policy') ?? '', /style-src 'self' 'sha256-/);
+  assert.match(await page.text(), /No such <em>lot/);
+  const api = await fetch(local + '/no-such-lot');
+  assert.equal(api.status, 404);
+  assert.deepEqual(await api.json(), { error: 'not found' });
+});
+
 test('/api/today, /api/hammers, /api/evidence/*, /api/config answer with the committed shapes', async () => {
   const today = await (await fetch(local + '/api/today')).json() as { lots: unknown[]; hammers: unknown[]; day: string };
   assert.equal(today.lots.length, 3); assert.match(today.day, /^\d{4}-\d{2}-\d{2}$/);
