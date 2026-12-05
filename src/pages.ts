@@ -1,0 +1,47 @@
+// Static pages and assets for the public site (board, /judge, /call, /evidence, /relay-log). No templating and no
+// build step: the pages are plain files in public/ and read live data from the JSON/SSE endpoints. A strict CSP means
+// nothing on a judged page can load from a third party (fonts and the Voice SDK are self-hosted).
+import fs from 'node:fs';
+import path from 'node:path';
+import type http from 'node:http';
+
+const PUBLIC = new URL('../public/', import.meta.url).pathname;
+
+export const SECURITY_HEADERS = {
+  'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; " +
+    "connect-src 'self' https://*.twilio.com wss://*.twilio.com; media-src 'self' blob: data:; worker-src 'self' blob:; " +
+    "frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'permissions-policy': 'microphone=(self), camera=(), geolocation=()',
+} as const;
+
+const PAGES: Record<string, string> = {
+  '/': 'board.html', '/judge': 'judge.html', '/call': 'call.html', '/evidence': 'evidence.html', '/relay-log': 'relay-log.html',
+};
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+};
+const cache = new Map<string, Buffer>();
+
+/** Serve a page or a static asset; returns false when the path is not one of ours. */
+export function servePublic(res: http.ServerResponse, pathname: string): boolean {
+  let rel: string | null = PAGES[pathname] ?? null;
+  if (!rel) {
+    const m = /^\/(static|fonts|vendor)\/([A-Za-z0-9._-]+)$/.exec(pathname);
+    if (m) rel = `${m[1] === 'static' ? '' : m[1] + '/'}${m[2]}`;
+  }
+  if (!rel) return false;
+  const file = path.join(PUBLIC, rel);
+  if (!file.startsWith(PUBLIC) || !fs.existsSync(file)) return false;
+  const ext = path.extname(file);
+  const type = TYPES[ext];
+  if (!type) return false;
+  let body = cache.get(file);
+  if (!body || process.env.NODE_ENV !== 'production') { body = fs.readFileSync(file); cache.set(file, body); }
+  const long = ext === '.woff2';
+  res.writeHead(200, { 'content-type': type, 'cache-control': long ? 'public, max-age=31536000, immutable' : 'public, max-age=60', ...SECURITY_HEADERS });
+  res.end(body);
+  return true;
+}

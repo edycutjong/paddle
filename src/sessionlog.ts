@@ -37,6 +37,8 @@ export class SessionLog {
   private readonly maxRows: number;
   /** Rows dropped from memory by the cap. */
   dropped = 0;
+  /** Called with every row as it is added (the live board's tap). It must never throw into the call. */
+  onRow: ((row: LogRow) => void) | null = null;
   /** Appends to the file that failed (each is also reported once on stderr). */
   writeErrors = 0;
   private tail: Promise<void> = Promise.resolve();
@@ -54,6 +56,7 @@ export class SessionLog {
   add(k: string, o: Record<string, unknown> = {}): LogRow {
     const row: LogRow = { ...stamp(), k, ...scrub(o) };
     this.rows.push(row);
+    if (this.onRow) { try { this.onRow(row); } catch { /* the board must never break a call */ } }
     if (this.rows.length > this.maxRows) { this.rows.shift(); this.dropped++; }
     // One append at a time, in order (concurrent fs.appendFile calls may land out of order), and a failed write is
     // counted and reported rather than dropped: every hammer price is recomputed from this file.

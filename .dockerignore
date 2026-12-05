@@ -1,6 +1,11 @@
 node_modules
 var
-evidence
+evidence/*
+!evidence/summary.json
+!evidence/summary-final-matcher.json
+!evidence/p1b
+evidence/p1b/*
+!evidence/p1b/report-sales.csv
 scripts
 test
 .git

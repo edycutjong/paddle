@@ -12,10 +12,16 @@ import fs from 'node:fs';
 import { RelaySession, probePlan, type Outbound } from './relay.ts';
 import { Session } from './session.ts';
 import { Store, callerHash, type Caller } from './store.ts';
-import { loadPool, catalogueDay, dailyLots, roundPlan, demoLots, type DemoSeedLot, type RoundPlan } from './catalogue.ts';
+import type { LotView } from './bus.ts';
+import { loadPool, catalogueDay, dailyLots, roundPlan, demoLots, type DemoSeedLot, type RoundPlan, type PoolObject } from './catalogue.ts';
 import { LlmAuctioneer, providersFromEnv, type Auctioneer } from './llm.ts';
 import { returningGreeting } from './twiml.ts';
 import { priceWords, paddleWords } from './words.ts';
+import twilio from 'twilio';
+import { LiveBus, type LineMeta } from './bus.ts';
+import { Guard, DEFAULT_GUARD, fetchBalance, type Bucket } from './abuse.ts';
+import { gameValues } from './catalogue.ts';
+import { servePublic, SECURITY_HEADERS } from './pages.ts';
 
 interface Live {
   log: SessionLog;
@@ -23,6 +29,8 @@ interface Live {
   out: { ws: WebSocket | null };
   recordingSid: string | null;
   disposeTimer: NodeJS.Timeout | null;
+  /** Who is on this line (set at /voice): a browser identity, never a phone number. */
+  meta: { identity: string | null; bench: boolean; channel: 'pstn' | 'browser'; bucket: Bucket; startedAt: number };
 }
 
 export interface ServerDeps {
@@ -30,6 +38,8 @@ export interface ServerDeps {
   /** The auctioneer's model client; `bad` = a client whose keys are invalid (bench acceptance item 11). */
   llm?: (variant: 'live' | 'bad') => Auctioneer;
   store?: Store;
+  /** The Twilio balance reader (USD); tests inject a stub so nothing touches the network. */
+  balance?: () => Promise<number | null>;
 }
 
 export function createServer(cfg: Config, deps: ServerDeps = { startRecording: startDualRecording }) {
@@ -44,11 +54,21 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
   const live = new Map<string, Live>();
   const houseLog = new SessionLog(null, 'house', 500);
   const started = Date.now();
+  const bus = new LiveBus(pool);
+  const guard = new Guard(store, { ...DEFAULT_GUARD, ...cfg.guard }, { killedByEnv: cfg.houseClosed });
+  /** Browser identities that asked for the judge bucket (via /judge's /token); unspoofable from a Voice SDK param. */
+  const judgeIdentities = new Map<string, number>();
+  const imgDir = path.join(cfg.dataDir, 'img');
+  const evidenceDir = new URL('../evidence/', import.meta.url).pathname;
+  const clientIp = (req: http.IncomingMessage) => String(req.headers['fly-client-ip'] || req.socket.remoteAddress || 'unknown');
+  const browserIdentity = (uuid: string) => 'b' + callerHash(cfg.paddleSecret, 'browser:' + uuid.toLowerCase()).slice(0, 24);
+  const exemptHash = (h: string) => cfg.demoCallers.includes(h);
 
   function liveFor(callSid: string): Live {
     let l = live.get(callSid);
     if (!l) {
-      l = { log: new SessionLog(sessionsDir, callSid), session: null, out: { ws: null }, recordingSid: null, disposeTimer: null };
+      l = { log: new SessionLog(sessionsDir, callSid), session: null, out: { ws: null }, recordingSid: null, disposeTimer: null,
+        meta: { identity: null, bench: false, channel: 'pstn', bucket: 'public', startedAt: Date.now() } };
       live.set(callSid, l);
     }
     return l;
@@ -67,7 +87,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
   }
 
   const send = (res: http.ServerResponse, code: number, type: string, body: string) => {
-    res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' });
+    res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', ...SECURITY_HEADERS });
     res.end(body);
   };
   const json = (res: http.ServerResponse, code: number, o: unknown) => send(res, code, 'application/json', JSON.stringify(o));
@@ -94,14 +114,135 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     return params;
   }
 
+  const lotView = (o: PoolObject, lotNo: number, lo: number | null, hi: number | null): LotView => ({
+    lotNo, title: o.title, maker: o.maker, date: o.date, medium: o.medium, credit: o.credit, img: `/img/${o.id}.jpg`, url: o.url, estLow: lo, estHigh: hi });
+  const estFor = (id: number): { lo: number; hi: number } => {
+    const d = demoSeed.find(x => x.id === id);
+    const g = gameValues(id);
+    return { lo: d?.estLow ?? g.estLow, hi: d?.estHigh ?? g.estHigh };
+  };
+  const poolById = new Map(pool.map(o => [o.id, o]));
+  function hammerViews(day: string, limit = 50) {
+    return store.hammers(day, limit).map(h => {
+      const o = poolById.get(h.objectId); const e = estFor(h.objectId);
+      return { at: h.at, paddle: h.paddle, lotNo: h.lotNo, title: o?.title ?? 'Lot', price: h.price, outcome: h.outcome, heard: h.heard, tie: h.tie,
+        lot: o ? lotView(o, h.lotNo, e.lo, e.hi) : null };
+    });
+  }
+  /** Best bargain today: caller sales ranked by how far under the (game-value) estimate the hammer fell. */
+  function bargainViews(day: string) {
+    return store.hammers(day, 200).filter(h => h.outcome === 'sold_caller' && h.price !== null).map(h => {
+      const o = poolById.get(h.objectId); const e = estFor(h.objectId);
+      return { paddle: h.paddle, lotNo: h.lotNo, title: o?.title ?? 'Lot', price: h.price as number, under: e.lo - (h.price as number) };
+    }).filter(b => b.under > 0).sort((a, b) => b.under - a.under).slice(0, 5);
+  }
+  let evidenceCache: unknown = null;
+  function evidenceSummary() {
+    if (evidenceCache) return evidenceCache;
+    const rd = (f: string) => { try { return JSON.parse(fs.readFileSync(evidenceDir + f, 'utf8')); } catch { return null; } };
+    return (evidenceCache = { all: rd('summary.json'), finalMatcher: rd('summary-final-matcher.json') });
+  }
+  let rowsCache: Record<string, string>[] | null = null;
+  /** The committed per-sale rows behind the accuracy numbers (evidence/p1b/report-sales.csv), for the /evidence rule toggle. */
+  function evidenceRows(): Record<string, string>[] {
+    if (rowsCache) return rowsCache;
+    let text = '';
+    try { text = fs.readFileSync(evidenceDir + 'p1b/report-sales.csv', 'utf8'); } catch { return (rowsCache = []); }
+    const recs: string[][] = []; let cur: string[] = [], field = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i]!;
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; } else field += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { cur.push(field); field = ''; }
+      else if (c === '\n') { cur.push(field); recs.push(cur); cur = []; field = ''; }
+      else if (c !== '\r') field += c;
+    }
+    if (field || cur.length) { cur.push(field); recs.push(cur); }
+    const [hdr, ...body] = recs;
+    const keep = ['call', 'name', 'release', 'outcome', 'rule', 'ambiguous', 'exact', 'correct', 'tie_ok', 'error_steps', 'hammer', 'truth', 'sent_price', 'heard_text'];
+    return (rowsCache = body.filter(r => r.length === hdr!.length).map(r => Object.fromEntries(keep.map(k => [k, r[hdr!.indexOf(k)] ?? '']))));
+  }
+  async function serveImage(res: http.ServerResponse, id: number) {
+    const o = poolById.get(id);
+    if (!o) return json(res, 404, { error: 'not found' });
+    const file = path.join(imgDir, `${id}.jpg`);
+    try {
+      if (!fs.existsSync(file)) {
+        const r = await fetch(o.image, { signal: AbortSignal.timeout(10000) });
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/') || buf.length > 3_000_000) return json(res, 502, { error: 'image unavailable' });
+        fs.mkdirSync(imgDir, { recursive: true });
+        fs.writeFileSync(file, buf);
+      }
+      res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400', ...SECURITY_HEADERS });
+      res.end(fs.readFileSync(file));
+    } catch { json(res, 502, { error: 'image unavailable' }); }
+  }
+
   const server = http.createServer(async (req, res) => {
     const u = new URL(req.url || '/', 'http://internal');
     const pq = u.pathname + u.search;
     try {
       if (req.method === 'GET' && u.pathname === '/healthz') {
         return json(res, 200, { ok: true, uptimeS: Math.round((Date.now() - started) / 1000), liveCalls: live.size,
-          version: process.env.GIT_SHA || 'dev', relay: relayUrl(cfg) });
+          version: process.env.GIT_SHA || 'dev', relay: relayUrl(cfg), open: guard.closed() === null });
       }
+      if (req.method === 'GET' && u.pathname === '/api/config') {
+        return json(res, 200, { phone: cfg.publicPhone, open: guard.closed() === null, judging: guard.judging(), browserCall: Boolean(cfg.twimlAppSid && cfg.apiKeySid) });
+      }
+      if (req.method === 'GET' && u.pathname === '/token') {
+        const ip = clientIp(req);
+        const uuid = u.searchParams.get('id') || '';
+        if (!/^[0-9a-fA-F-]{36}$/.test(uuid)) return json(res, 400, { error: 'bad-id', message: 'Reload the page and try again.' });
+        if (!cfg.twimlAppSid || !cfg.apiKeySid) return json(res, 503, { error: 'not-configured', message: 'Browser calling is not set up on this server. Dial the number instead.' });
+        const closed = guard.closed();
+        if (closed) return json(res, 503, { error: 'closed', message: 'The saleroom is closed right now. The board and the evidence stay open.' });
+        const identity = browserIdentity(uuid);
+        if (identity === cfg.benchIdentity) return json(res, 400, { error: 'bad-id' }); // structurally impossible; checked anyway
+        const lim = guard.token(ip, exemptHash(callerHash(cfg.paddleSecret, `client:${identity}`)));
+        if (!lim.ok) {
+          houseLog.add('guard', { reason: 'token-' + lim.why });
+          res.setHeader('retry-after', String(lim.retryAfterS));
+          return json(res, 429, { error: 'token-cap', retryAfterS: lim.retryAfterS,
+            message: 'The saleroom is full. Try again in a few minutes, or dial the number.' });
+        }
+        const bucket: Bucket = u.searchParams.get('bucket') === 'judge' ? 'judge' : 'public';
+        const now = Date.now();
+        if (bucket === 'judge') judgeIdentities.set(identity, now + 10 * 60_000); else judgeIdentities.delete(identity);
+        if (judgeIdentities.size > 2000) for (const [k, v] of judgeIdentities) if (v < now) judgeIdentities.delete(k);
+        const tok = new twilio.jwt.AccessToken(cfg.accountSid, cfg.apiKeySid, cfg.apiKeySecret, { identity, ttl: 300 });
+        tok.addGrant(new twilio.jwt.AccessToken.VoiceGrant({ outgoingApplicationSid: cfg.twimlAppSid, incomingAllow: false }));
+        return json(res, 200, { token: tok.toJwt(), identity, ttl: 300, bucket });
+      }
+      if (req.method === 'GET' && u.pathname === '/events') {
+        const me = u.searchParams.get('me') || '';
+        const line = u.searchParams.get('line');
+        if (me && !/^b[0-9a-f]{24}$/.test(me)) return json(res, 400, { error: 'bad-me' });
+        if (line && !/^\d{3}$/.test(line)) return json(res, 400, { error: 'bad-line' });
+        const ok = bus.subscribe(req, res, { me: me || undefined, line: line ? Number(line) : undefined, relay: u.searchParams.get('relay') === '1' });
+        if (!ok) return json(res, 503, { error: 'busy' });
+        return;
+      }
+      if (req.method === 'GET' && u.pathname === '/api/today') {
+        const day = catalogueDay();
+        const lots = dailyLots(pool, day).map(l => lotView(l.obj, l.lotNo, l.estLow, l.estHigh));
+        const hammers = hammerViews(day);
+        const lastDay = hammers.length ? null : store.lastHammerDay();
+        const last = lastDay && lastDay !== day ? hammerViews(lastDay, 1)[0] ?? null : null;
+        return json(res, 200, { day, lots, hammers, bargains: bargainViews(day), lastDay: last ? lastDay : null, last,
+          open: guard.closed() === null, phone: cfg.publicPhone });
+      }
+      if (req.method === 'GET' && u.pathname === '/api/hammers') {
+        const day = u.searchParams.get('day') || catalogueDay();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return json(res, 400, { error: 'bad-day' });
+        return json(res, 200, { day, hammers: hammerViews(day), bargains: bargainViews(day) });
+      }
+      if (req.method === 'GET' && u.pathname === '/api/evidence/summary') {
+        return json(res, 200, evidenceSummary());
+      }
+      if (req.method === 'GET' && u.pathname === '/api/evidence/rows') return json(res, 200, evidenceRows());
+      if (req.method === 'GET' && /^\/img\/\d+\.jpg$/.test(u.pathname)) return serveImage(res, Number(u.pathname.slice(5, -4)));
+      if (req.method === 'GET' && servePublic(res, u.pathname)) return;
       if (req.method === 'POST' && u.pathname === '/voice') {
         const p = await twilioForm(req, res, pq); if (!p) return;
         const from = p.From || '';
@@ -110,13 +251,27 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         const mode = isBench && p.script === 'probe' ? 'probe' : 'public';
         const l = p.CallSid ? liveFor(p.CallSid) : null;
         // A caller who hangs up before ConversationRelay connects never opens the socket: drop the entry after a minute.
-        if (l && !l.session && !l.disposeTimer) l.disposeTimer = setTimeout(() => { if (!l.session) live.delete(l.log.callSid); }, 60000);
+        if (l && !l.session && !l.disposeTimer) l.disposeTimer = setTimeout(() => { if (!l.session) { live.delete(l.log.callSid); bus.close(l.log.callSid); } }, 60000);
         l?.log.add('http-voice', { from, callStatus: p.CallStatus, direction: p.Direction, profile, mode });
-        if (cfg.houseClosed) return send(res, 200, 'text/xml', sayHangupTwiml(CLOSED_LINE));
         // Paddle identity: HMAC of the caller (E.164 or client id). The raw number never reaches the database.
         const hash = callerHash(cfg.paddleSecret, from || 'anonymous:' + (p.CallSid || ''));
-        const caller = store.touchCaller(hash, from.startsWith('client:') ? 'browser' : 'pstn', isBench ? 'bench' : null);
-        if (p.CallSid) store.startCall(p.CallSid, caller.id, profile);
+        const identity = from.startsWith('client:') ? from.slice('client:'.length) : null;
+        const exempt = isBench || exemptHash(hash);
+        const judgeUntil = identity ? judgeIdentities.get(identity) : undefined;
+        // The judge bucket: /judge's token (browser) or, during the judging window, the number itself.
+        const bucket: Bucket = (judgeUntil && judgeUntil > Date.now()) || (guard.judging() && !identity) ? 'judge' : 'public';
+        const verdict = guard.admit({ hash, callSid: p.CallSid || null, exempt, bucket });
+        if (!verdict.ok) {
+          houseLog.add('guard', { reason: verdict.reason, ...verdict.detail });
+          store.event(p.CallSid || null, 'guard', { reason: verdict.reason, ...verdict.detail });
+          console.log(JSON.stringify({ k: 'guard', reason: verdict.reason, ...verdict.detail }));
+          if (l) { if (l.disposeTimer) clearTimeout(l.disposeTimer); live.delete(l.log.callSid); }
+          return send(res, 200, 'text/xml', sayHangupTwiml(verdict.line));
+        }
+        const caller = store.touchCaller(hash, identity ? 'browser' : 'pstn', isBench ? 'bench' : null);
+        if (exempt && !isBench) store.setCohort(caller.id, 'exempt');
+        if (p.CallSid) store.startCall(p.CallSid, caller.id, profile, bucket);
+        if (l) l.meta = { identity, bench: isBench, channel: identity ? 'browser' : 'pstn', bucket, startedAt: Date.now() };
         l?.log.add('caller', { paddle: caller.paddleNo, calls: caller.calls, lotsWon: caller.lotsWon, returning: caller.returning });
         const greeting = caller.returning ? returningGreeting(paddleWords(caller.paddleNo), caller.lotsWon, priceWords) : undefined;
         const params: Record<string, string> = { mode, profile };
@@ -152,6 +307,8 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
           return rows ? json(res, 200, { callSid: sid, rows }) : json(res, 404, { error: 'not found' });
         }
         if (u.pathname === '/admin/house') return json(res, 200, { dropped: houseLog.dropped, rows: houseLog.rows });
+        if (u.pathname === '/admin/guard') return json(res, 200, guard.status());
+        if (u.pathname === '/admin/close') { guard.setKilled(u.searchParams.get('on') !== '0'); return json(res, 200, guard.status()); }
       }
       json(res, 404, { error: 'not found' });
     } catch (e) {
@@ -178,7 +335,12 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     let l: Live | null = null;
     const opened = stamp();
     // Setup or a message that throws must not take the process, and every other live call on it, down.
+    let winStart = Date.now(), winN = 0;
     ws.on('message', raw => {
+      // Cost breaker on the socket: a runaway peer (more than 40 messages/s sustained) is cut off, not served.
+      const now = Date.now();
+      if (now - winStart > 10_000) { winStart = now; winN = 0; }
+      if (++winN > 400) { l?.log.add('guard-ws-flood'); console.error(JSON.stringify({ k: 'guard-ws-flood', callSid: l?.log.callSid ?? null })); return ws.close(1008, 'rate'); }
       try { onRaw(raw); } catch (e) {
         l?.log.add('session-error', { error: String((e as Error)?.stack || e).slice(0, 400) });
         console.error(JSON.stringify({ k: 'session-error', callSid: l?.log.callSid ?? null, error: String(e).slice(0, 200) }));
@@ -193,6 +355,11 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         l = liveFor(callSid);
         if (l.disposeTimer) { clearTimeout(l.disposeTimer); l.disposeTimer = null; }
         l.out.ws = ws;
+        if (!l.log.onRow) {
+          const sid = callSid, who = store.callCaller(callSid);
+          bus.open(sid, { paddle: who?.paddleNo ?? 0, identity: l.meta.identity, bench: l.meta.bench, channel: l.meta.channel });
+          l.log.onRow = row => bus.row(sid, row);
+        }
         l.log.add('ws-open', { at: opened.t });
         l.log.add('in-setup', { msg: m });
         const reconnect = m.connectionType === 'reconnect';
@@ -234,7 +401,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       cur.out.ws = null;
       // applicationReconnect: hold the session (clock stopped) briefly in case Twilio reconnects the same call.
       if (cur.session instanceof Session) cur.session.suspend();
-      cur.disposeTimer = setTimeout(() => { cur.session?.dispose(); live.delete(cur.log.callSid); }, 15000);
+      cur.disposeTimer = setTimeout(() => { cur.session?.dispose(); live.delete(cur.log.callSid); bus.close(cur.log.callSid); }, 15000);
     });
   }
 
@@ -283,14 +450,44 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     l.log.add('recording-start', { ok: r.ok, sid: r.sid ?? null, attempts: scrub(r.attempts) });
   }
 
-  return { server, live, store };
+  /** Background guard work: the Twilio balance floor (every 10 min) and the per-call hard-cap sweep (every 15 s). */
+  function startWatchers() {
+    const readBalance = deps.balance ?? (() => fetchBalance(cfg.accountSid, cfg.apiKeySid || cfg.accountSid, cfg.apiKeySid ? cfg.apiKeySecret : cfg.authToken));
+    const checkBalance = async () => {
+      const b = await readBalance();
+      if (b === null) { houseLog.add('balance-unreadable'); return; }
+      const was = guard.closed();
+      guard.setBalance(b);
+      if (guard.closed() === 'balance' && was !== 'balance') {
+        houseLog.add('guard', { reason: 'balance-floor', balance: b, floor: guard.cfg.balanceFloorUsd });
+        console.error(JSON.stringify({ k: 'guard', reason: 'balance-floor', balance: b }));
+      }
+    };
+    void checkBalance();
+    const t1 = setInterval(() => void checkBalance(), 10 * 60_000);
+    const t2 = setInterval(() => {
+      for (const [sid, l] of live) {
+        if (!l.session || Date.now() - l.meta.startedAt <= guard.cfg.callHardCapMs) continue;
+        l.log.add('cost-breaker', { ageMs: Date.now() - l.meta.startedAt });
+        store.endCall(sid, 'cost-breaker');
+        try { l.session.dispose(); } catch { /* already gone */ }
+        try { l.out.ws?.close(1008, 'cap'); } catch { /* already gone */ }
+        live.delete(sid); bus.close(sid);
+      }
+    }, 15_000);
+    t1.unref(); t2.unref();
+    return () => { clearInterval(t1); clearInterval(t2); };
+  }
+
+  return { server, live, store, bus, guard, startWatchers };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const cfg = loadConfig();
-  const { server } = createServer(cfg);
+  const { server, startWatchers, bus } = createServer(cfg);
+  startWatchers();
   server.listen(cfg.port, () => console.log(JSON.stringify({ k: 'listening', port: cfg.port, relay: relayUrl(cfg) })));
-  const stop = () => server.close(() => process.exit(0));
+  const stop = () => { bus.closeAll(); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 3000).unref(); };
   process.on('SIGTERM', stop);
   process.on('SIGINT', stop);
 }

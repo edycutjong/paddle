@@ -6,6 +6,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY src ./src
 COPY data ./data
 COPY public ./public
+COPY evidence ./evidence
 ARG GIT_SHA=dev
 ENV GIT_SHA=$GIT_SHA PORT=8080 DATA_DIR=/data
 USER node
