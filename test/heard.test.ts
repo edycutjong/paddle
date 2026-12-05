@@ -1,4 +1,4 @@
-// The heard-price resolver: replay fixtures, including the a2a r02 tie fixture and the P1a current-phrase shape.
+// The heard-price resolver: replay fixtures, including the tie fixture and the P1a current-phrase shape.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolve, noInterruptPrice, normUtterance, type SentPhrase } from '../src/heard.ts';
@@ -9,7 +9,7 @@ const clock = (p: number): SentPhrase => ({ seq: seq++, price: p, text: clockPhr
 const line = (t: string): SentPhrase => ({ seq: seq++, price: null, text: t });
 const intro = [line('Lot one. Pocket watch, by Robert Roskell, 1820 to 21. '), line('Game value, three hundred to five hundred. ')];
 
-test('fixture (a2a r02): "Now at one-eigh" → {180, A2+tie, ambiguous}; a clean A2 sale here would fail item 4', () => {
+test('fixture (tie): "Now at one-eigh" → {180, A2+tie, ambiguous}; a clean A2 sale here would fail item 4', () => {
   const sent = [...intro, clock(300), clock(260), clock(220), clock(180)];
   const h = resolve(sent, 'Now at one-eigh');
   assert.equal(h.price, 180); assert.equal(h.rule, 'A2+tie'); assert.equal(h.ambiguous, true); assert.equal(h.partialLast, true);

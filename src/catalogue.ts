@@ -47,7 +47,7 @@ export function catalogueDay(now: Date = new Date()): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** Game values from the object id (specs/seed-data.md): est_low = 100 × (3 + h mod 4), est_high = est_low + 200,
+/** Game values from the object id: est_low = 100 × (3 + h mod 4), est_high = est_low + 200,
  *  start = est_high, step = the smallest of STEPS that reaches the floor (≈ max(60, 0.3 × est_low)) in ≤12 phrases. */
 export function gameValues(id: number): { estLow: number; estHigh: number; start: number; step: number; floor: number } {
   const h = sha(String(id)).readUInt32BE(0);

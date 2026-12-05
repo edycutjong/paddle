@@ -24,7 +24,7 @@ export const TIMING = {
   greetingFallbackMs: 14000,
   /** FROZEN: "No bid heard" after this long with no caller speech in progress. */
   noBidMs: 1200,
-  /** FROZEN never lasts longer than this from the interrupt, whatever the speech state says (a2a r02). */
+  /** FROZEN never lasts longer than this from the interrupt, whatever the speech state says (speech that never stops must not stall a lot). */
   frozenCeilingMs: 6000,
   /** A keypad press or a gap prompt waits this long for CR's `interrupt` before the no-interrupt rule prices it. */
   waitInterruptMs: 300,

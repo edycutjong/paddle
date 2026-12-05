@@ -1,5 +1,5 @@
 // The P1b state machine against simulated ConversationRelay traffic (fake timers, scripted model). Each test names the
-// build-plan acceptance item it covers; the real-call versions of the same items are in evidence/p1b/.
+// acceptance item it covers; the real-call versions of the same items are in evidence/p1b/.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Session, LINES, TIMING, type RoundOutcome } from '../src/session.ts';
