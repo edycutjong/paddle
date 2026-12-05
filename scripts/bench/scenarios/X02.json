@@ -1,0 +1,41 @@
+{
+ "name": "X02",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "nth": 2,
+   "after": 1100,
+   "do": "how-old",
+   "note": "item 7: question mid-chant"
+  },
+  {
+   "lot": 1,
+   "on": "kind",
+   "kind": "answer",
+   "after": 500,
+   "do": "mine",
+   "note": "item 7b: \"mine\" during the answer sells at the frozen price, rule A2, no tie wording"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "nth": 11,
+   "after": 2400,
+   "do": "dtmf:5",
+   "note": "items 5 + 13c: keypad in the silent room-grace gap after the floor phrase played (no interrupt possible): priced at the last confirmed-played phrase, flagged no-interrupt"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "nth": 9,
+   "after": 2400,
+   "do": "dtmf:7",
+   "note": "items 5 + 13c: second keypad gap bid (lot 3 ladder stops at its 180 reserve: floor phrase is the 9th)"
+  }
+ ],
+ "maxMs": 240000
+}

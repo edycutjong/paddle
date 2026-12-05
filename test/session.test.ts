@@ -279,6 +279,19 @@ test('a bid after an uncuttable step phrase played pays that step price, never t
   assert.equal(h.outcomes[0]?.hammerPrice, 260);
 });
 
+test('real call X01: a keypad press in the room-grace gap beats the room even if its interrupt never comes', async () => {
+  const h = harness({ rooms: [220, 100, 100] });
+  await h.toClock(); h.step(1); h.step(1); // 300, 260 played; 220 (the room's reserve) sent
+  h.step(1); // 220 played: nothing lower to offer, the grace starts
+  h.timers.advance(TIMING.roomGraceMs - 100);
+  h.msg({ type: 'dtmf', digit: '5' }); // no audio is playing, so CR raises no interrupt
+  h.timers.advance(150); // the grace ends while the keypad still waits for its interrupt
+  await flush(); h.timers.advance(TIMING.waitInterruptMs + 50); await flush();
+  assert.equal(h.outcomes[0]?.outcome, 'sold_caller');
+  assert.equal(h.outcomes[0]?.hammerPrice, 220, 'the last confirmed-played price');
+  assert.equal(h.outcomes[0]?.rule, 'no-interrupt');
+});
+
 test('a bid during the intro: "the clock hasn\'t started yet", then the clock starts; no sale without a price', async () => {
   const h = harness();
   h.s.begin(); h.msg({ type: 'info', name: 'agentSpeaking', value: 'off' });

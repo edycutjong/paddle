@@ -356,7 +356,7 @@ export class Session {
     if ('text' in src) {
       heard = resolve(r.sent.filter(x => !x.dropped), src.text);
       // An interrupt during an answer or recovery line never moves the price: it stays where the clock froze.
-      if (wasAnswer && r.frozenPrice !== null) heard = { ...heard, price: r.frozenPrice, rule: heard.price === r.frozenPrice ? heard.rule : 'frozen', ambiguous: false };
+      if (wasAnswer && r.frozenPrice !== null) heard = { ...heard, price: r.frozenPrice, rule: 'frozen', ambiguous: false };
       r.interrupt = { t: this.now(), text: src.text, durMs: src.durMs };
     } else {
       const ni = noInterruptPrice(r.sent.filter(x => !x.dropped), src.onset);
@@ -508,6 +508,13 @@ export class Session {
     const r = this.r!;
     r.graceTimer = null;
     if (this.state !== 'clock' || r.done) return;
+    if (this.buffered) {
+      // A keypad press or speech is still waiting for its interrupt (real call X01: the room bought 200 ms after the
+      // caller's keypad press in the grace gap). The caller's input is settled first; the room only buys if it was no bid.
+      const b = this.buffered;
+      this.d.log.add('grace-bid-first', { kind: b.kind });
+      return this.freeze({ onset: b.t, why: b.kind });
+    }
     const last = [...r.sent].reverse().find(s => s.price !== null && !s.dropped);
     const price = at ?? last?.price ?? r.plan.ladder[0];
     r.done = true;
