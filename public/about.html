@@ -88,7 +88,7 @@ h2 em,h1 em{font-style:italic;color:var(--before)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.92fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero h1{font-size:clamp(44px,5.5vw,82px);line-height:.98;margin:8px 0 24px}
 .hero h1 em{text-shadow:0 0 36px rgba(244,169,60,.32)}
-.sub{max-width:36em;color:var(--soft);font-size:18.5px;margin:0}
+.sub{max-width:36em;color:var(--soft);font-size:18.5px;margin:0}.sub.dek{color:var(--ink);margin:0 0 12px}
 .sub b{color:var(--ink);font-weight:600}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);padding:13px 19px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;background:rgba(11,29,21,.5);transition:border-color .2s,transform .2s,background .2s}
@@ -135,7 +135,7 @@ svg.dial{display:block;width:100%;height:auto;overflow:visible}
 .soldmark{position:absolute;bottom:-15px;font:600 11.5px var(--font-body);letter-spacing:.16em;color:#F59A8C;white-space:nowrap;transform:translateX(3px)}
 .playhead{position:absolute;top:-4px;bottom:-4px;left:84px;width:2px;background:var(--ink);box-shadow:0 0 12px rgba(243,236,221,.6);opacity:0;transform-origin:left;pointer-events:none}
 .lanes.playing .playhead,.lanes.paused .playhead{opacity:1}
-.soldmark{transition:opacity .25s}.lanes.playing .shout:not(.pop),.lanes.playing:not(.past-sold) .soldmark{opacity:0}
+.soldmark{transition:opacity .25s}.lanes.playing .shout:not(.pop),.lanes.playing:not(.past-sold) .soldmark{opacity:0}.lanes.at-end .playhead{opacity:0}
 .prog{position:absolute;inset:0 auto 0 84px;width:0;pointer-events:none;overflow:hidden}
 .player{display:flex;align-items:center;gap:14px;max-width:560px;margin:22px auto 0}
 .play{white-space:nowrap;display:inline-flex;align-items:center;gap:12px;font:600 15px var(--font-body);color:var(--ink-card);background:var(--ink);border:0;padding:12px 18px 12px 14px;cursor:pointer;transition:transform .2s,background .2s}
@@ -306,7 +306,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
   .hero .wrap,.wiregrid,.cat .wrap,.cond .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
   .stage{max-width:620px;width:100%;margin:12px auto 0}
   .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero .copy{display:contents}
-  .hero .eyebrow{order:1}.hero h1{order:2}.hero .stage{order:3}.hero .sub{order:4;margin-top:26px}.hero .ctas{order:5}.hero .dialline{order:6}.hero .strip{order:7}
+  .hero .eyebrow{order:1}.hero h1{order:2;margin-bottom:14px}.hero .dek{order:3;margin:0}.hero .stage{order:4}.hero .sub:not(.dek){order:5;margin-top:26px}.hero .ctas{order:6}.hero .dialline{order:7}.hero .strip{order:8}
   .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .r:nth-child(3){border-left:0;padding-left:0}
   .r:nth-child(n+3){border-top:1px solid var(--rule)}
@@ -325,9 +325,10 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
   .playhead,.prog{left:0}
   .ll{font-size:10px;top:-15px}.ll .llx{display:none}
   .ey-npc{display:none}
-  .dialbox{max-width:290px}
+  .dialbox{max-width:228px}
+  .hero h1{margin-bottom:10px}.player{margin-top:12px}.lotcap{margin-bottom:4px}
   .term li .ts{min-height:24px;display:flex;align-items:center}
-  .est .sold{display:block}.est .sold::before{content:none}
+  .est .sold{display:block}.platecap .est .sold::before{content:none}.est{grid-column:1/-1}
   .lotcap{flex-direction:column;gap:4px}
   .term li{grid-template-columns:46px 12px minmax(0,1fr);gap:0 6px;font-size:11.5px;padding:5px 12px}
   .term li .full{display:none}.term li .short{display:block;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
@@ -378,7 +379,8 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
     <div class="copy">
       <p class="eyebrow">Twilio Voice AI Hackathon · Track 2<span class="ey-npc"> · the voice-first NPC</span></p>
       <h1>The auctioneer that wants you to <em>interrupt.</em></h1>
-      <p class="sub">Say <i>mine</i>, or press any key once the clock runs. ConversationRelay reports how much of the price had played when you cut in, and the server, not the model, sells at the last price you fully heard. <b>32 recorded test calls, Whisper-checked: 69 of 69 hammers right</b> (68 exact, 1 tie to the caller), <b>0 overcharges</b>.</p>
+      <p class="sub dek">Call in, hear the price fall, and say <i>mine</i> or press any key.</p>
+      <p class="sub">ConversationRelay reports how much of the price had played when you cut in, and the server, not the model, sells at the last price you fully heard. <b>32 recorded test calls, Whisper-checked: 69 of 69 hammers right</b> (68 exact, 1 tie to the caller), <b>0 overcharges</b>.</p>
       <div class="ctas">
         <a class="btn" href="https://github.com/edycutjong/paddle"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
         <a class="btn" href="/pitch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>Pitch deck</a>
@@ -422,7 +424,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
         <button class="play" id="play" type="button" aria-pressed="false"><span class="ic"><svg class="tri" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><svg class="bars" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg></span>Hear lot 1 sell</button>
         <span class="pstate" id="pstate" aria-live="polite">11.1 s of the call · sound on</span>
       </div>
-      <p class="fine">Audio: Twilio's two-channel recording of call …e69d1e; the caller is a synthetic voice (macOS <code>say</code>). Dial and wire log: the server's session log of the same call, synced by its four price phrases (±0.045 s).</p>
+      <p class="fine">Audio: Twilio's recording of call …e69d1e, both channels mixed to mono; the caller is a synthetic voice (macOS <code>say</code>). Dial and wire log: the server's session log, synced by its four price phrases (±0.045 s).</p>
     </figure>
   </div>
 </section>
@@ -505,7 +507,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
       <article class="card c2">
         <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10c-5 0-5 4-5 7s-2 7-4 7c2 0 4 4 4 7s0 7 5 7M34 10c5 0 5 4 5 7s2 7 4 7c-2 0-4 4-4 7s0 7-5 7"/><path d="M19 24h10"/></svg>
         <h3>One price, one interruptible token.</h3>
-        <p>Each price phrase is its own <code>text</code> token with <code>interruptible: true</code> (except the phrase that restarts the clock after a non-bid freeze). The hammer line goes out <code>interruptible: false</code>, so nothing cuts a sale in half.</p>
+        <p>Each price phrase is its own <code>text</code> token with <code>interruptible: true</code> (except one that restarts the clock after 6 s of non-stop speech). The hammer line goes out <code>interruptible: false</code>, so nothing cuts a sale in half.</p>
         <div class="chips"><span class="chip">type:"text"</span><span class="chip">interruptible</span></div>
       </article>
       <article class="card c3">
@@ -523,7 +525,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
       <article class="card c5">
         <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 15h2M23 15h2M30 15h2M16 22h2M23 22h2M30 22h2M16 29h2M23 29h2M30 29h2M23 36h2"/></svg>
         <h3>Keys, coughs and dropped sockets.</h3>
-        <p>Any key is a bid once the clock runs. Non-bid sounds are not (0 of 33 sold, final matcher). If the WebSocket drops, the clock freezes and resumes at the last price heard when ConversationRelay reconnects (unit-tested).</p>
+        <p>Any key is a bid once the clock runs. Non-bid clips: 0 of 33 sold in tests (final matcher). If the WebSocket drops, the clock freezes and resumes at the last price heard when ConversationRelay reconnects (unit-tested).</p>
         <div class="chips"><span class="chip">dtmfDetection</span><span class="chip">interruptSensitivity: high</span><span class="chip">applicationReconnect</span></div>
       </article>
     </div>
@@ -554,11 +556,11 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
     </div>
     <div class="qa">
       <details><summary>Can I dial the number from a phone?</summary><p>It is wired to the same <code>/voice</code> webhook as the browser button, but a self-dial from this account was rejected (Twilio error 21216), so the handset path is untested. The browser button is the tested path.</p></details>
-      <details><summary>What if I cough, or say “uh-huh”?</summary><p>On the final bid matcher, 0 of 33 non-bid sounds caused a SOLD. With 33 trials the 95 % upper bound is still 10.4 %: not a claim of zero.</p></details>
+      <details><summary>What if I cough, or say “uh-huh”?</summary><p>On the final matcher, 0 of 33 synthetic non-bid clips caused a SOLD; one was a cough, one an “uh-huh”. The 95 % upper bound is 10.4 %: not a claim of zero.</p></details>
       <details><summary>Who else is bidding?</summary><p>The room. If nobody cuts in before the clock reaches the room's reserve, the room takes the lot. The room bidders are characters.</p></details>
-      <details><summary>Is it real money?</summary><p>No. Estimates are game values and the lots are objects from The Met's Open Access collection (CC0). Your paddle keeps its record across calls from the same browser.</p></details>
+      <details><summary>Is it real money?</summary><p>No. Estimates are game values and the lots are objects from The Met's Open Access collection (CC0).</p></details>
       <details><summary>How were the numbers measured?</summary><p>32 recorded test calls on the deployed server, with synthetic caller voices, not people on phones. Ground truth is Whisper's transcript of the auctioneer's recorded channel. <a href="/evidence">Method and every table</a>.</p></details>
-      <details><summary>Why half a second to go quiet?</summary><p>p50 530 ms over 57 bids, from the caller's first sound to the end of the auctioneer's audio, not broken down by stage. The price comes from what had played, not from when you spoke.</p></details>
+      <details><summary>Why half a second to go quiet?</summary><p>p50 530 ms over 57 bids, from the caller's first sound to the end of the auctioneer's audio, not broken down by stage. Spoken bids are priced from what had played, not from when you spoke.</p></details>
     </div>
   </div>
 </section>
@@ -632,7 +634,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
     let now = -1;
     lines.forEach((li, i) => { const d = lineT[i] <= t + 0.001; li.classList.toggle('done', d); if (d) now = i; });
     lines.forEach((li, i) => li.classList.toggle('now', i === now));
-    lanes.classList.toggle('past-sold', t >= R.soldAudio);
+    lanes.classList.toggle('past-sold', t >= R.soldAudio); lanes.classList.toggle('at-end', t >= R.clip - 0.02);
     if (t >= R.mine && !shout.classList.contains('pop')) shout.classList.add('pop');
     if (t < R.mine) shout.classList.remove('pop', 'done');
   }

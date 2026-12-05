@@ -105,7 +105,7 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 | ConversationRelay feature | How Paddle uses it | Code |
 |---|---|---|
 | `<ConversationRelay>` TwiML + WebSocket | `/voice` answers with signed-webhook validation; `/relay` validates the handshake too | `src/twiml.ts`, `src/signature.ts`, `src/relay.ts` |
-| Text tokens with `interruptible` / `preemptible` | each price is one `text` token, interruptible except the phrase that restarts the clock after a non-bid sound froze it (the next step down, or the opening price if none had played); the outcome and close lines are not interruptible | `src/session.ts` (`say`) |
+| Text tokens with `interruptible` / `preemptible` | each price is one `text` token, interruptible except the phrase that restarts the clock after a freeze reaches the 6 s ceiling, i.e. speech that never stops (the next step down, or the opening price if none had played); the outcome and close lines are not interruptible | `src/session.ts` (`say`) |
 | `interrupt` → `utteranceUntilInterrupt`, `durationUntilInterruptMs` | the heard-price resolver | `src/heard.ts` |
 | `tokensPlayed` / `speaker-events` | the clock sends the next price once `tokensPlayed` reports the previous one played (a logged `pace-fallback` timer covers a missing report), and a bid is charged the price that actually played (a bid with no interrupt, such as a key press before `tokensPlayed` reports, uses a timing estimate) | `src/session.ts` |
 | `interruptSensitivity`, `hints`, `partialPrompts`, `reportInputDuringAgentSpeech` | "mine" is caught while the agent is speaking | `src/twiml.ts` (`relayAttributes`) |
@@ -132,7 +132,7 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 | End of a caller question → agent answer starts | p50 1.26 s, p95 2.23 s | 15 questions | all 32 calls |
 | LLM request → first streamed token | p50 289.5 ms, p95 461 ms | 56 asks | all 32 calls |
 
-Read the stop latency as it is: half a second between the caller's first sound and the agent going quiet. The product is built around it, because the price is charged from what played, not from when the caller spoke.
+Read the stop latency as it is: half a second between the caller's first sound and the agent going quiet. The product is built around it, because a spoken bid is charged from what played, not from when the caller spoke.
 
 ### Attacks defeated
 

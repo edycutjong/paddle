@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paddle">
 <meta property="og:title" content="Paddle · pitch deck">
-<meta property="og:description" content="Interrupt the AI auctioneer, pay the last price you heard. 32 test calls: 68 of 69 hammers matched a Whisper transcript exactly; 1 tie went to the caller.">
+<meta property="og:description" content="Interrupt the AI auctioneer and pay the last price you heard. 0 overcharges in 69 test-call sales, Whisper-checked.">
 <meta name="author" content="edycutjong">
 <meta property="og:url" content="https://paddle-saleroom.fly.dev/pitch">
 <meta property="og:image" content="https://paddle-saleroom.fly.dev/static/og-image.png?v=p2a3">
@@ -153,6 +153,7 @@ svg.dial{display:block;width:100%;height:100%;overflow:visible}
 .ll.g{font-style:italic}
 .shout{position:absolute;top:50%;font:italic 700 60px/1 var(--font-display);color:var(--before);text-shadow:0 0 26px rgba(244,169,60,.5);transform:translate(-112%,-50%);white-space:nowrap}
 .soldmark{position:absolute;bottom:-40px;font:600 20px var(--font-body);letter-spacing:.18em;color:#F59A8C;white-space:nowrap;transform:translateX(5px)}
+.soldmark::before{content:"";position:absolute;left:-5px;bottom:100%;width:2px;height:20px;background:currentColor}
 .ph{position:absolute;top:-14px;bottom:56px;left:190px;width:3px;background:var(--ink);box-shadow:0 0 16px rgba(243,236,221,.7);opacity:0;pointer-events:none}
 .playing .ph{opacity:1}
 .callrow{position:absolute;left:150px;right:150px;bottom:104px;display:flex;align-items:center;gap:36px}
@@ -188,7 +189,7 @@ svg.arch{display:block;width:1620px;height:auto;margin-top:84px;overflow:visible
 
 /* ── 7 receipts ── */
 .sub7{margin:26px 0 0;font-size:38px;line-height:1.35;color:var(--soft)}
-.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:80px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:124px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .r{padding:46px 36px 44px;border-left:1px solid var(--rule)}
 .r:first-child{border-left:0;padding-left:0}
 .r .big{display:block;font:700 150px/1 var(--font-display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
@@ -390,10 +391,10 @@ document.addEventListener('DOMContentLoaded', () => {
   <aside class="speaker-notes" data-for="1">Paddle is a phone auction on Twilio ConversationRelay. The price falls on a clock; you buy by cutting the auctioneer off. The terminal card is the real moment from lot 1 of a recorded test call: the interrupt arrives with nothing of the next price played, and the resolver charges 180, the last price heard in full.</aside>
   <aside class="speaker-notes" data-for="2">Interruption is where a voice agent is tested. When the caller cuts in, the agent must stop, know exactly what the caller heard, and act on it. Miss the first and it talks over the caller; miss the second and it bills a price it sent but the caller never heard; leave the third to a model and the price is a guess. ConversationRelay gives us the first two as interruptible tokens and the played-text reports; the third is ours, in code. An auction makes the result checkable, because the price is a number and the call is recorded.</aside>
   <aside class="speaker-notes" data-for="3">The rule. On lot 1 the caller heard three hundred, two sixty, two twenty and one eighty, and said mine over the last word of that phrase. The server had already sent one forty. The two wire lines are the proof: the interrupt arrived 131 milliseconds after that send with an empty utteranceUntilInterrupt, so none of one forty had played, and the resolver charged one eighty under rule A2. Ties inside a price go to the caller.</aside>
-  <aside class="speaker-notes" data-for="4">Press P or the button to hear it: Twilio’s two-channel recording of that same call. The caller is a synthetic voice from macOS say, through the Voice JS SDK, not a person on a phone. Watch the caller lane: mine lands over the tail of who will take it, then silence where one forty would have been, then sold.</aside>
+  <aside class="speaker-notes" data-for="4">Press P or the button to hear it: Twilio’s recording of that same call, both channels mixed to mono. The caller is a synthetic voice from macOS say, through the Voice JS SDK, not a person on a phone. Watch the caller lane: mine lands over the tail of who will take it, then silence where one forty would have been, then sold.</aside>
   <aside class="speaker-notes" data-for="5">Architecture. ConversationRelay handles speech in and out and the interruption: Deepgram nova-3-general transcribes, ConversationRelay’s default TTS provider, ElevenLabs, speaks, and a Google failover for both is configured in the TwiML. Our server, one machine on Fly in Virginia, owns the clock, the heard-price resolver, the guards and the SQLite paddle record. The language model, gpt-oss-20b on Groq with a Qwen fallback, only writes patter and answers from the lot card.</aside>
-  <aside class="speaker-notes" data-for="6">Turn-taking beyond the bid. Ask a question mid-chant and the clock freezes while the answer comes from the lot’s card: p50 1.26 seconds over 15 questions. Any key is a bid once the clock is running (dtmfDetection). If the WebSocket to our server drops, ConversationRelay can reconnect (applicationReconnect) and the clock resumes at the last price the caller heard; that path is unit-tested; ConversationRelay reconnected once on a recorded call, during the intro, and a mid-clock resume has not been seen live. Non-bid sounds do not sell: 0 false sales in 33 synthetic non-bid clips on the final matcher (questions with mine in them, mind, hmm, a cough, uh-huh, room talk).</aside>
-  <aside class="speaker-notes" data-for="7">Receipts, all from recorded test calls with synthetic callers on the deployed server. 68 of 69 hammer prices matched what Whisper’s transcript of the recording says was heard; the other was a genuine tie, billed in the caller’s favour, and there were 0 overcharges. 0 false sales in 33 trials on the final matcher, which still allows a 95 % upper bound of 10.4 %. 530 ms median to go quiet; the price is charged from what had played, not from when the caller spoke.</aside>
+  <aside class="speaker-notes" data-for="6">Turn-taking beyond the bid. Ask a question mid-chant and the clock freezes while the answer comes from the lot’s card: p50 1.26 seconds over 15 questions. Any key is a bid once the clock is running (dtmfDetection). If the WebSocket to our server drops, ConversationRelay can reconnect (applicationReconnect) and the clock resumes at the last price the caller heard; that path is unit-tested; ConversationRelay reconnected once on a recorded call, during the intro, and a mid-clock resume has not been seen live. In testing, non-bid sounds did not sell: 0 false sales in 33 synthetic non-bid clips on the final matcher (18 questions with mine in them, 6 never mind, 4 hmm, 2 plain questions, one cough, one uh-huh, one room-talk clip).</aside>
+  <aside class="speaker-notes" data-for="7">Receipts, all from recorded test calls with synthetic callers on the deployed server. 68 of 69 hammer prices matched what Whisper’s transcript of the recording says was heard; the other was a genuine tie, billed in the caller’s favour, and there were 0 overcharges. 0 false sales in 33 trials on the final matcher, which still allows a 95 % upper bound of 10.4 %. 530 ms median to go quiet; a spoken bid is charged from what had played, not from when the caller spoke.</aside>
   <aside class="speaker-notes" data-for="8">Every line the model writes is checked in code before it is spoken: no digits or number words, no sale phrases, and facts only from the lot’s card. In the guard’s unit test, an invented “solid silver” is replaced by “The card says gold.” The number is open to anyone, so the house is guarded: per-caller and minute limits, a balance floor, a kill switch, and signed webhooks.</aside>
   <aside class="speaker-notes" data-for="9">What we have not proven, summarised from the README’s honest limits. No phone network hop and no human voices in the measurements; the ground truth is Whisper, not a person listening; and no outside playtesters yet. The clause numbers are the README’s own limit numbers; all nine limits are in the repository.</aside>
   <aside class="speaker-notes" data-for="10">Call it from the browser at the judge page: no phone and no US number needed. The phone number is wired to the same webhook but has not been tested from a handset, because a self-dial attempt from the account was rejected (error 21216). The code is at github.com/edycutjong/paddle. Next: human voices on real phones, and outside playtesters.</aside>
@@ -529,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="s-conditions paper" role="group" aria-roledescription="slide" aria-label="Slide 9 of 10">
       <h2 class="h2 rv">Conditions of <em>sale.</em></h2>
       <ol class="clauses rv rv2">
-        <li data-n="1"><span>Every accuracy and latency figure uses synthetic voices over the Voice SDK path: <b>no PSTN hop and no human voice</b>. …</span></li>
+        <li data-n="1"><span>All figures use synthetic voices over the Voice SDK path: <b>no PSTN hop, no human voice, no handset call yet</b>.</span></li>
         <li data-n="2"><span>Heard-price truth is Whisper’s transcript, not a human listener’s.</span></li>
         <li data-n="9"><span>No external playtesters yet.</span></li>
       </ol>
