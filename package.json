@@ -1,0 +1,25 @@
+{
+  "name": "paddle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A phone auction you win by interrupting: an AI auctioneer on Twilio ConversationRelay sells at the last price you fully heard.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "twilio": "^5.4.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@twilio/voice-sdk": "^2.19.1",
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "puppeteer-core": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}
