@@ -153,6 +153,8 @@ table.ev td.d { font: 400 15px/1.3 var(--font-data); }
 .toggle { display: inline-flex; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; margin: 8px 0 14px; }
 .toggle button { background: transparent; border: 0; color: var(--ink); padding: 0 18px; min-height: 44px; font: 600 15px/1 var(--font-body); cursor: pointer; }
 .toggle button[aria-pressed="true"] { background: var(--before); color: var(--ink-card); }
+/* the group clips overflow, so the focus ring is drawn inside the button */
+.toggle button:focus-visible { outline-offset: -5px; }
 .toggle button:not([aria-pressed="true"]):hover { background: rgba(244, 169, 60, .16); }
 .bar { display: flex; align-items: center; gap: 10px; margin: 6px 0; font: 400 15px/1 var(--font-data); }
 .bar i { display: block; height: 16px; background: var(--before); min-width: 2px; }

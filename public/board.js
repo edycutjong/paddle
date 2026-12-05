@@ -70,7 +70,7 @@ async function strip() {
       stat(`${a.heard_correct_k}/${a.heard_correct_n}`, 'heard price correct (68 exact + 1 tie)', '/evidence#heard'),
       stat(`${a.stop_bid_p50_ms} ms`, `barge-in → silence p50, n=${a.stop_bid_n}`, '/evidence#stop'),
       f ? stat(`${f.false_sold_k}/${f.false_sold_n}`, 'false SOLD, final matcher', '/evidence#false') : null,
-      stat(`${(a.bid_to_sold_p50_ms / 1000).toFixed(1)} s`, `bid → SOLD p50, n=${a.bid_to_sold_n}`, '/evidence#sold'));
+      stat(`${(a.bid_to_sold_p50_ms / 1000).toFixed(1)} s`, `bid → SOLD p50, n=${a.bid_to_sold_n}`, '/evidence#stop'));
   }
   const phone = today?.phone || (await (await fetch('/api/config')).json().catch(() => ({}))).phone || '';
   el.append(h('div', { class: 'call' }, phone ? h('a', { href: `tel:${phone}`, class: 'tap', text: `Call ${fmtPhone(phone)}` }) : 'Call the saleroom', ' · ', h('a', { href: '/judge', class: 'tap', text: 'or click to call' })));

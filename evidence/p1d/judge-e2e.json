@@ -1,0 +1,93 @@
+{
+ "base": "https://paddle-saleroom.fly.dev",
+ "paddleA": 233,
+ "paddleB": 662,
+ "item15_distinct_own_lines": true,
+ "item14_same_paddle_second_call": true,
+ "aSold": {
+  "price": "200",
+  "tape": [
+   "Now at five hundred, who will take it?",
+   "Now at four forty, who will take it?",
+   "Now at three eighty, who will take it?",
+   "Now at three twenty, who will take it?",
+   "Now at two sixty, who will take it?",
+   "Now at two hundred, who will take it?"
+  ]
+ },
+ "console": {
+  "A": [],
+  "B": []
+ },
+ "log": [
+  {
+   "t": "2026-12-05T04:02:17.314Z",
+   "who": "A",
+   "what": "live",
+   "lot": "PADDLE 233 · ON THE LINE"
+  },
+  {
+   "t": "2026-12-05T04:02:17.315Z",
+   "who": "B",
+   "what": "live",
+   "lot": "PADDLE 662 · ON THE LINE"
+  },
+  {
+   "t": "2026-12-05T04:02:17.315Z",
+   "who": "both",
+   "what": "distinct own lines (item 15)",
+   "paddleA": 233,
+   "paddleB": 662,
+   "distinct": true
+  },
+  {
+   "t": "2026-12-05T04:02:46.227Z",
+   "who": "board",
+   "what": "public board with two live lines",
+   "count": "line 1 of 2 · every caller has a private clock",
+   "lot": "LOT 1 · PADDLE 233",
+   "state": "CLOCK RUNNING"
+  },
+  {
+   "t": "2026-12-05T04:02:49.401Z",
+   "who": "A",
+   "what": "pressed key 5"
+  },
+  {
+   "t": "2026-12-05T04:02:49.903Z",
+   "who": "A",
+   "what": "sold",
+   "price": "200",
+   "tape": [
+    "Now at five hundred, who will take it?",
+    "Now at four forty, who will take it?",
+    "Now at three eighty, who will take it?",
+    "Now at three twenty, who will take it?",
+    "Now at two sixty, who will take it?",
+    "Now at two hundred, who will take it?"
+   ],
+   "title": "Key"
+  },
+  {
+   "t": "2026-12-05T04:02:49.984Z",
+   "who": "B",
+   "what": "still its own line while A sold",
+   "lot": "LOT 1 · PADDLE 662",
+   "state": "CLOCK RUNNING",
+   "price": "320"
+  },
+  {
+   "t": "2026-12-05T04:02:51.586Z",
+   "who": "A",
+   "what": "first call over",
+   "call": "Call ended"
+  },
+  {
+   "t": "2026-12-05T04:02:53.869Z",
+   "who": "A",
+   "what": "second call",
+   "lot": "PADDLE 233 · ON THE LINE",
+   "samePaddle": true
+  }
+ ]
+}
