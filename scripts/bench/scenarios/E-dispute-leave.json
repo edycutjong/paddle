@@ -1,0 +1,40 @@
+{
+ "name": "E-dispute-leave",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 900,
+   "do": "mine",
+   "price": 220,
+   "note": "bid"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 1200,
+   "do": "dispute",
+   "price": 260,
+   "note": "dispute after a sale"
+  },
+  {
+   "lot": 2,
+   "on": "still",
+   "after": 1200,
+   "do": "leave",
+   "note": "leave asked"
+  },
+  {
+   "lot": 2,
+   "on": "kind",
+   "after": 800,
+   "do": "yes",
+   "kind": "leave-ask",
+   "note": "confirm leave"
+  }
+ ],
+ "maxMs": 240000
+}

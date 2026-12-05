@@ -1,0 +1,25 @@
+{
+ "name": "D-background-cap",
+ "params": {
+  "catalogue": "demo",
+  "cap": "60"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1200,
+   "do": "talk20",
+   "price": 300,
+   "note": "item 13d 24 s of background speech"
+  },
+  {
+   "lot": 2,
+   "on": "round",
+   "after": 0,
+   "do": "none",
+   "note": "item 12 cap (bench cap 60 s)"
+  }
+ ],
+ "maxMs": 120000
+}

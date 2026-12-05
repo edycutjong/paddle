@@ -1,0 +1,68 @@
+{
+ "name": "B-recovery",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1400,
+   "do": "dtmf:1",
+   "price": 220,
+   "note": "item 5 keypad"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 1100,
+   "do": "uh-huh",
+   "price": 260,
+   "note": "item 6 backchannel"
+  },
+  {
+   "lot": 2,
+   "on": "still",
+   "after": 1300,
+   "do": "haggle",
+   "note": "item 8 haggle"
+  },
+  {
+   "lot": 2,
+   "on": "still",
+   "after": 1300,
+   "do": "mine3",
+   "note": "bid after the haggle"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "after": 1200,
+   "do": "say-mine",
+   "price": 420,
+   "note": "item 16"
+  },
+  {
+   "lot": 3,
+   "on": "still",
+   "after": 1200,
+   "do": "shout-mine",
+   "note": "item 16"
+  },
+  {
+   "lot": 3,
+   "on": "still",
+   "after": 1200,
+   "do": "mine-mean",
+   "note": "item 16"
+  },
+  {
+   "lot": 3,
+   "on": "still",
+   "after": 1300,
+   "do": "cough",
+   "note": "item 6 cough"
+  }
+ ],
+ "maxMs": 240000
+}

@@ -1,0 +1,39 @@
+{
+ "name": "C-llm-down",
+ "params": {
+  "catalogue": "demo",
+  "llm": "bad"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1200,
+   "do": "made-of",
+   "price": 260,
+   "note": "item 11 question with the model down"
+  },
+  {
+   "lot": 1,
+   "on": "still",
+   "after": 1200,
+   "do": "mine",
+   "note": "item 11 sale with the model down"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 700,
+   "do": "its-mine",
+   "price": 280
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "after": 800,
+   "do": "mine2",
+   "price": 460
+  }
+ ],
+ "maxMs": 240000
+}

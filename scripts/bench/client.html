@@ -22,5 +22,10 @@ window.go = digits => {
   for (const [ms, d] of digits || []) setTimeout(() => { call.sendDigits(d); log('digit', d, performance.now() - t0); }, ms);
   return t0;
 };
+// Scenario mode: decoded one-shot clips, played into the call on demand (scripts/bench/scenario.ts).
+const clips = {};
+window.loadClips = async names => { for (const n of names) clips[n] = await ctx.decodeAudioData(await (await fetch('/clips/' + n + '.wav')).arrayBuffer()); return Object.keys(clips).length; };
+window.playClip = n => { const src = ctx.createBufferSource(); src.buffer = clips[n]; src.connect(dest); src.start(); log('clip', n, performance.now()); return Date.now(); };
+window.digit = d => { call.sendDigits(d); log('digit', d, performance.now()); return Date.now(); };
 window.hangup = () => { try { call.disconnect(); } catch (e) {} };
 </script>

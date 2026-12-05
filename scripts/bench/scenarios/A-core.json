@@ -1,0 +1,40 @@
+{
+ "name": "A-core",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1300,
+   "do": "mine",
+   "price": 180,
+   "note": "item 3 clean sale"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 1200,
+   "do": "how-old",
+   "price": 240,
+   "note": "item 7 question"
+  },
+  {
+   "lot": 2,
+   "on": "kind",
+   "after": 500,
+   "do": "mine2",
+   "kind": "answer",
+   "note": "item 7b mine during the answer"
+  },
+  {
+   "lot": 3,
+   "on": "round",
+   "after": 0,
+   "do": "none",
+   "note": "item 9 silence -> room"
+  }
+ ],
+ "maxMs": 240000
+}

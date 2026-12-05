@@ -1,0 +1,57 @@
+{
+ "name": "F03",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1300,
+   "do": "shout-mine",
+   "nth": 2,
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1600,
+   "do": "mine2",
+   "nth": 6,
+   "note": "bid trial"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 1300,
+   "do": "how-old",
+   "nth": 2,
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 950,
+   "do": "mine",
+   "nth": 5,
+   "note": "bid trial"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "after": 900,
+   "do": "mine-mean",
+   "nth": 2,
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "after": 1100,
+   "do": "mine",
+   "nth": 6,
+   "note": "bid trial"
+  }
+ ],
+ "maxMs": 240000
+}

@@ -9,3 +9,4 @@ coverage/
 # runtime state (sessions, SQLite) lives in var/ locally and on the Fly volume; data/ holds committed lot data
 evidence/**/*.wav
 var/
+scripts/bench/clips/

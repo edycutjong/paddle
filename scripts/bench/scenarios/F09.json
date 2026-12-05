@@ -1,0 +1,57 @@
+{
+ "name": "F09",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1100,
+   "do": "weather",
+   "nth": 2,
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1300,
+   "do": "mine2",
+   "nth": 5,
+   "note": "bid trial"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 1100,
+   "do": "mind",
+   "nth": 2,
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "after": 950,
+   "do": "mine3",
+   "nth": 6,
+   "note": "bid trial"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "after": 900,
+   "do": "shout-mine",
+   "nth": 2,
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "after": 1300,
+   "do": "mine3",
+   "nth": 6,
+   "note": "bid trial"
+  }
+ ],
+ "maxMs": 240000
+}

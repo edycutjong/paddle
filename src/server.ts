@@ -114,7 +114,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         l?.log.add('caller', { paddle: caller.paddleNo, calls: caller.calls, lotsWon: caller.lotsWon, returning: caller.returning });
         const greeting = caller.returning ? returningGreeting(paddleWords(caller.paddleNo), caller.lotsWon, priceWords) : undefined;
         const params: Record<string, string> = { mode, profile };
-        if (isBench) for (const k of ['catalogue', 'teach', 'llm']) if (p[k]) params[k] = String(p[k]).slice(0, 20);
+        if (isBench) for (const k of ['catalogue', 'teach', 'llm', 'cap']) if (p[k]) params[k] = String(p[k]).slice(0, 20);
         return send(res, 200, 'text/xml', relayTwiml({ relayUrl: relayUrl(cfg), actionUrl: `${cfg.publicBaseUrl}/connect-action`,
           profile, greeting, params }));
       }
@@ -228,7 +228,9 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     }
     log.add('plan', { day, demo: useDemo, paddle: caller.paddleNo, rounds: rounds.map(r => ({ lotNo: r.lot.lotNo, id: r.lot.obj.id,
       ladder: r.ladder, room: r.roomPrice, teaching: r.teaching })) });
-    return new Session({ out, log, llm: llmFor(bench && params.llm === 'bad' ? 'bad' : 'live'), rounds, paddleNo: caller.paddleNo,
+    // Bench only: a shorter call cap so the cap path can be checked on a real call without paying for 3:45.
+    const cap = bench && params.cap ? Math.min(225, Math.max(30, Number(params.cap) || 225)) * 1000 : undefined;
+    return new Session({ out, log, timing: cap ? { capMs: cap } : undefined, llm: llmFor(bench && params.llm === 'bad' ? 'bad' : 'live'), rounds, paddleNo: caller.paddleNo,
       lotsWonBefore: caller.lotsWon, gavelUrl: `${cfg.publicBaseUrl}/audio/gavel.mp3`,
       onRound: o => store.writeRound({ callSid, day: o.day, lotNo: o.lotNo, objectId: o.objectId, outcome: o.outcome,
         hammerPrice: o.hammerPrice, roomPrice: o.roomPrice, heardText: o.heardText, durationUntilInterruptMs: o.durationUntilInterruptMs,
