@@ -212,3 +212,6 @@ table.ev td.d { font: 400 15px/1.3 var(--font-data); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .tap:hover, .tap:active { transform: none; }
 }
+
+/* Azeret Mono draws "fi" as a ligature ("five" read as "fıve" on the heard tape); data must read letter for letter. */
+.tape, .tape *, .card .est, .card .ph span, .rows .d, .rows .heard, .rows .tie, footer.strip .n, .keypad button, table.ev td.d, .bar { font-variant-ligatures: none; }
