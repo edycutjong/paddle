@@ -64,15 +64,17 @@ const ERR = {
   mic: 'The microphone could not be opened. Close other apps that use it, then press Call again.',
   net: 'Network trouble: could not reach the saleroom. Check your connection and press Call again.',
   cap: 'Too many browser calls from this connection right now. Try again later, or dial the number.',
+  capday: 'The saleroom\'s browser-call allowance for today is used up. Try again later, or dial the number.',
   server: 'The saleroom is not taking browser calls right now. Dial the number instead.',
   closed: 'The saleroom is closed right now. The board and the evidence stay open.',
   dropped: 'The connection dropped. Check your network and press Call again.',
   expired: 'This page has been open too long. Reload it, then press Call again.',
 };
-/** Voice SDK error codes: 31402/31401 = microphone, 31205/20101/20104 = token, 31005/31009/53xxx = network/signalling. */
+/** Voice SDK error codes: 31401 = microphone permission denied, 31402 = microphone could not be opened, 31205/20101/20104 = token, 31005/31009/53xxx = network/signalling. */
 function deviceMessage(e) {
   const c = Number(e && e.code);
-  if (c === 31402 || c === 31401) return ERR.denied;
+  if (c === 31401) return ERR.denied;
+  if (c === 31402) return ERR.mic;
   if (c === 31205 || c === 20101 || c === 20104 || c === 20151) return ERR.expired;
   if (c === 31005 || c === 31009 || (c >= 53000 && c < 54000) || c === 31003) return ERR.dropped;
   return `The call hit an error (code ${e && e.code ? e.code : 'unknown'}). Press Call again; if it keeps failing, dial the number.`;
@@ -81,7 +83,7 @@ function deviceMessage(e) {
 function cleanup() {
   const had = call; const dev = device;
   call = null; device = null;                      // clear first: destroy() fires disconnect handlers that re-enter here
-  hang.hidden = true; pad.hidden = true; btn.hidden = false; busy(false);
+  hang.hidden = true; pad.hidden = true; btn.hidden = false; busy(false); document.body.classList.remove('incall');
   btn.textContent = had ? 'Call again' : 'Call the saleroom';
   if (mbtn) { mbtn.hidden = false; mbtn.textContent = btn.textContent; mbtn.classList.remove('stop'); }
   try { dev && dev.destroy(); } catch { /* gone */ }
@@ -99,7 +101,7 @@ async function start() {
     device.on('error', e => { showErr(deviceMessage(e)); setState('ended', 'Call ended'); cleanup(); });
     device.on('tokenWillExpire', async () => { try { device.updateToken((await getToken()).token); } catch { /* the call carries on until it ends */ } });
     call = await device.connect({ params: {} });
-    btn.hidden = true; hang.hidden = false; pad.hidden = false;
+    btn.hidden = true; hang.hidden = false; pad.hidden = false; document.body.classList.add('incall');
     if (mbtn) { mbtn.hidden = false; mbtn.textContent = 'Hang up'; mbtn.classList.add('stop'); mbtn.disabled = false; }
     call.on('ringing', () => setState('connecting', 'Ringing…'));
     call.on('accept', () => setState('live', 'In the saleroom'));

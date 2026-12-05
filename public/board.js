@@ -14,14 +14,18 @@ function pick() {
 /** A past hammer shaped like a LineState, so the idle dial is the real stopped clock, not a sentence. */
 function frozenLine(src) {
   if (!src) return null;
-  if (src.ladder) return { id: 'idle', idle: true, paddle: src.paddle, state: 'sold', lot: src.lot, price: src.price, ladder: src.ladder, exactLadder: src.exactLadder, tape: src.tape || [], cut: src.cut || null,
+  if (src.idle) return src;                          // a live line we kept when its call ended (already a LineState)
+  if (src.ladder) return { id: 'idle', idle: true, at: src.at, paddle: src.paddle, state: 'sold', lot: src.lot, price: src.price, ladder: src.ladder, exactLadder: src.exactLadder, tape: src.tape || [], cut: src.cut || null,
     sold: { outcome: src.outcome, price: src.price, tie: src.tie, rule: src.rule || null, heard: src.heard } };
-  return src;   // the line we kept when a live call ended
+  return src;
 }
 
 function render() {
   const { line, count } = pick();
-  const idleSrc = !line ? (frozen || (today && (today.hammers[0] || today.last))) : null;
+  // A kept line only stands in until a newer hammer exists on the server's list.
+  const newest = today && today.hammers[0];
+  if (frozen && newest && Date.parse(newest.at) > frozen.keptAt) frozen = null;
+  const idleSrc = !line ? (frozen || (today && (newest || today.last))) : null;
   const shown = line || frozenLine(idleSrc);
   dial.update({ line: shown, lineCount: count, lineIndex: 1 });
   renderCard(card, shown?.lot ?? null, shown && shown.state === 'sold' ? shown.sold : null);
@@ -83,7 +87,7 @@ async function strip() {
 
 openEvents('/events', {
   line: l => { lines.set(l.id, l); render(); },
-  gone: g => { const l = lines.get(g.id); if (l && l.sold && l.sold.price != null && !l.bench) frozen = { ...l, idle: true, state: 'sold', paddle: l.sold.outcome === 'sold_caller' ? l.paddle : null }; lines.delete(g.id); render(); },
+  gone: g => { const l = lines.get(g.id); if (l && l.sold && l.sold.price != null && !l.bench) frozen = { ...l, idle: true, state: 'sold', at: new Date().toISOString(), keptAt: Date.now(), paddle: l.sold.outcome === 'sold_caller' ? l.paddle : null }; lines.delete(g.id); render(); },
   sold: s => { if (!s.bench) loadToday(); },
 });
 loadToday();

@@ -1,13 +1,14 @@
 # Paddle
 
 A phone auction you win by interrupting. An AI auctioneer chants a falling price on a live call; shout **"mine!"**
-(or press any key) and you buy at the last price you fully heard.
+(or press a keypad key once the clock is running) and you buy at the last price you fully heard (cut in inside a price and the tie goes to you, at that lower price).
 
 Built on **Twilio ConversationRelay**: the server owns the price clock as deterministic code, sends each price as an
 interruptible text token over the ConversationRelay WebSocket, and settles from the `interrupt` message.
 
-> Status: early build. The server answers calls, speaks the greeting and a test lot's clock, and logs every
-> ConversationRelay message with timestamps. The full saleroom (heard-price settlement, lots, the SOLD board) is next.
+> Status: live at https://paddle-saleroom.fly.dev. The server answers calls (phone and browser), runs three lots a day from The Met's
+> Open Access collection, settles on the last price heard in full, and publishes the SOLD board, a quick judge page (`/judge`),
+> the evidence tables (`/evidence`) and the ConversationRelay message log (`/relay-log`). Method and every number: [evidence/METHOD.md](evidence/METHOD.md).
 
 ## Run the tests
 ```sh

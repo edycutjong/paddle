@@ -58,7 +58,8 @@ export function createDial(root) {
     const st = line ? line.state : 'connected';
     const idx = line ? bulbIndex(p, ladder) : -1;
     const lotNo = line?.lot?.lotNo;
-    const who = line && (line.paddle ? `PADDLE ${line.paddle}` : line.idle ? 'THE ROOM' : '');
+    const roomSale = line && line.sold && line.sold.outcome === 'sold_room';
+    const who = line && (roomSale ? 'THE ROOM' : line.paddle ? `PADDLE ${line.paddle}` : line.idle ? 'THE ROOM' : '');
     lot.textContent = line ? (lotNo ? `LOT ${lotNo} · ${who}` : `${who} · ON THE LINE`) : 'THE TELEPHONE SALEROOM';
     price.textContent = p == null ? '—' : String(p);
     const [word, cls] = STATE_WORD[st] || STATE_WORD.connected;
@@ -98,8 +99,8 @@ function splitHeard(text, heard) {
 const RULE_WHY = {
   'A2': 'priced at the last price ConversationRelay reported played in full',
   'A2+tie': 'the cut-in landed inside a price: the tie goes to the bidder',
-  'unaligned': 'the cut-in text did not match the clock, so the last price heard in full applies',
-  'no-interrupt': 'a keypad or gap bid with no interrupt: priced at the last phrase confirmed played',
+  'unaligned': 'the cut-in text did not match the clock, so the price before the latest phrase applies',
+  'no-interrupt': 'a keypad or gap bid with no interrupt: priced at the last phrase confirmed played or timed to have finished',
 };
 
 function renderTape(el, line) {
@@ -127,7 +128,7 @@ function renderTape(el, line) {
   } else if (line.sold && line.sold.outcome === 'sold_room') {
     el.append(h('div', { class: 'why', text: 'No bid: the room took it at its reserve (the room bidders are characters).' }));
   }
-  if (line.idle) el.append(h('div', { class: 'why', text: 'Line open. Call to start the clock.' }));
+  if (line.idle) el.append(h('div', { class: 'why', text: `${line.at ? 'Last hammer ' + fmtEt(line.at) + ' ET. ' : ''}Line open. Call to start the clock.` }));
 }
 
 /** The catalogue card for a lot (or the empty frame). */

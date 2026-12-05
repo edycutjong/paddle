@@ -157,6 +157,7 @@ main.page h1 { font: 700 clamp(36px, 6vw, 64px)/1.05 var(--font-display); margin
 
 /* ---- /evidence and /relay-log ---- */
 table.ev { width: 100%; border-collapse: collapse; font-size: 16px; margin: 10px 0 26px; }
+table.ev th[scope=row] { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
 table.ev th { text-align: left; font: 600 12px/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--rule); }
 table.ev td { padding: 10px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 table.ev td.d { font: 400 15px/1.3 var(--font-data); }
@@ -193,10 +194,14 @@ table.ev td.d { font: 400 15px/1.3 var(--font-data); }
   .rows li.head { display: none; }
   .rows .heard { grid-column: 1 / 3; }
   .rows.bargains li { grid-template-columns: 1fr auto; }
-  footer.strip { padding: 16px 20px 24px; gap: 18px; }
+  footer.strip { padding: 16px 20px 96px; gap: 18px; }
+  .tape { min-height: 0; }
+  .howto .btn { display: none; }
   footer.strip .call { margin-left: 0; text-align: left; }
   main.page { padding: 16px 20px 110px; }
   .callgrid { grid-template-columns: 1fr; grid-template-areas: "call" "dial" "tips"; gap: 24px; }
+  body.incall .callgrid { grid-template-areas: "dial" "call" "tips"; }
+  body[data-bucket="judge"].incall #hangup { display: none; }
   .mobilebar { display: block; position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--rule); z-index: 5; }
   .mobilebar .btn { width: 100%; }
   body[data-bucket="judge"] #callbtn { display: none; }
