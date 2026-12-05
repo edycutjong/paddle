@@ -8,7 +8,7 @@
 // price can be recomputed from the log and checked against the dual-channel recording.
 import { clockPhrase, priceWords, paddleWords, norm } from './words.ts';
 import { resolve, noInterruptPrice, type Heard } from './heard.ts';
-import { checkBid, isFiller, isYes, CONFIRM_MS } from './bid.ts';
+import { checkBid, isFiller, isYes, isRulesQuestion, CONFIRM_MS } from './bid.ts';
 import type { RoundPlan } from './catalogue.ts';
 import type { Auctioneer, AskInput } from './llm.ts';
 import type { Intent, Slot } from './guard/schema.ts';
@@ -108,6 +108,7 @@ export const LINES = {
   leaveAsk: 'Leaving the saleroom? Say yes to go, or stay for the clock. ',
   stay: (x: number) => `Then we carry on. Still at ${pw(x)}, who will take it? `,
   failover: "The line's a little crackly: press any key to bid. ",
+  rules: 'Shout mine, or press any key, and you buy at the last price you heard. ',
   lineBack: (x: number) => `Sorry, the line dropped. Still at ${pw(x)}, who will take it? `,
   close: (paddle: number, won: number, time: boolean) =>
     `${time ? "We're out of time. " : ''}That's the saleroom for today, paddle ${paddleWords(paddle)}. ` +
@@ -571,6 +572,12 @@ export class Session {
   private answer(text: string) {
     const r = this.r!;
     this.cancel(this.quietTimer); this.quietTimer = null;
+    if (isRulesQuestion(text)) {
+      // The rules are code: the one line a caller must get exactly right is never paraphrased by a model.
+      this.d.log.add('answer', { intent: 'question', provider: 'code-rules', ttftMs: 0, firstSentenceMs: 0, sentences: 1 });
+      this.say(LINES.rules, { kind: 'answer' });
+      return this.resumeAt(r.frozenPrice, LINES.still);
+    }
     this.state = 'answer';
     const id = ++this.askId;
     const live = () => this.state === 'answer' && this.askId === id;
@@ -688,6 +695,6 @@ export class Session {
     if (this.state !== 'ended' && this.state !== 'closing') this.abandon(reason);
     for (const h of this.timers) this.tm.clear(h);
     this.timers.clear();
-    if (this.state !== 'ended') { this.state = 'ended'; this.d.onEnd?.(reason, { lots: this.outcomes.length, won: this.wonThisCall }); }
+    if (this.state !== 'ended') { this.state = 'ended'; this.d.onEnd?.(reason, { lots: this.outcomes.filter(o => o.outcome !== 'abandoned').length, won: this.wonThisCall }); }
   }
 }

@@ -469,3 +469,15 @@ test('the caller cuts "Leaving the saleroom?" short: the reply window opens at o
   h.timers.advance(TIMING.noBidMs + 1);
   assert.equal(h.lastText(), LINES.noBid(260, true), 'silence after the cut question resumes the clock within the no-bid window');
 });
+
+test('a rules question gets the fixed rules line from code, never a model paraphrase, then the frozen price', async () => {
+  for (const q of ['Do I shout mine?', 'Mine? What does that mean?', 'How do I bid?']) {
+    const h = harness();
+    await h.toClock(); h.step(1);
+    h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will', durationUntilInterruptMs: 1200 });
+    h.msg({ type: 'prompt', voicePrompt: q, last: true, turnState: 'end' });
+    await flush();
+    assert.deepEqual(h.texts().slice(-2), [LINES.rules, LINES.still(260)], q);
+    assert.equal(h.llm.calls.filter(c => c.mode === 'frozen').length, 0, `${q}: no model call`);
+  }
+});

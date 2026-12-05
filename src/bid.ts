@@ -47,3 +47,18 @@ export function isFiller(text: string): boolean {
 }
 
 export const isYes = (t: string) => /\b(yes|yeah|yep|yup|i do|go|bye|goodbye)\b/.test(norm(t));
+
+/** A question about how to bid ("Say mine?", "Do I shout mine?", "How do I bid?"). It gets the fixed rules line, never a
+ *  model paraphrase: on P1b real calls the model answered rules questions with "shouting mine won't alter it" (G01),
+ *  "buy at the current bid" (G05) and "the last price it displayed" (F01). A complaint ("I said mine!") is not one. */
+export function isRulesQuestion(text: string): boolean {
+  const w = norm(text.replace(/['’]/g, '')).split(' ').filter(Boolean);
+  if (!w.length) return false;
+  const s = ` ${w.join(' ')} `;
+  const question = /\?/.test(text) || OPENERS.has(w[0]);
+  const topic = /\b(mine|bid|bidding|buy|rule|rules)\b/.test(s) || /\bhow (do|does|can) (i|this|it|you)\b/.test(s) || /\bwhat do i (do|say)\b/.test(s);
+  // "I said mine!" is a complaint, "How do I bid?" is not; "Can I buy it for less?" is a haggle (the model's job).
+  const complaint = !OPENERS.has(w[0]) && /\bi (said|shouted|bid|called|did)\b/.test(s);
+  const haggle = /\d/.test(text) || /\b(less|cheaper|lower|discount|deal|offer|knock|half|for (a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred))\b/.test(s);
+  return question && topic && !complaint && !haggle;
+}

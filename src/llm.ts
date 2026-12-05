@@ -1,9 +1,11 @@
 // The auctioneer's voice between the fixed lines: lot-intro colour and one-sentence answers while a clock is frozen.
-// The model never sees or speaks a price: it gets the lot's title and the NAMES of the facts it may cite as slots;
-// code fills the slots and owns every number. Each streamed sentence is guarded (intent, slots, numerals, length)
+// The model never sees or writes a number: it gets the lot's title and the NAMES of the facts it may cite as slots;
+// code fills the slots and owns every number, including the game estimate if an answer cites {estimate}. The clock
+// price is never a slot. Each streamed sentence is guarded (intent, slots, numerals, length)
 // and handed to the caller as soon as it completes. Groq first (lowest measured TTFT from Fly iad, P0c), then Qwen (a
 // different vendor), then a code template: the clock never waits for a model.
 import { checkNumerals } from './guard/numerals.ts';
+import { checkSaleWords } from './guard/sale.ts';
 import { INTENTS, isIntent, badSlots, fillSlots, takeSentences, wordCount, INTRO_LIMITS, FROZEN_LIMITS,
   type Intent, type Slot, type Limits } from './guard/schema.ts';
 
@@ -35,7 +37,7 @@ const INTENT_ALIASES: Record<string, string> = { rules: 'question', rule: 'quest
   offer: 'haggle', deal: 'haggle', bargain: 'haggle', complaint: 'dispute', goodbye: 'leave', bye: 'leave', smalltalk: 'chatter',
   noise: 'unclear' };
 
-export interface GuardEvent { kind: 'llm-fallback' | 'numeral-guard' | 'schema-guard' | 'llm-error'; detail: Record<string, unknown> }
+export interface GuardEvent { kind: 'llm-fallback' | 'numeral-guard' | 'sale-guard' | 'schema-guard' | 'llm-error' | 'llm-budget'; detail: Record<string, unknown> }
 
 export interface AskResult {
   intent: Intent | 'intro';
@@ -138,7 +140,10 @@ export function templateLine(intent: Intent, input: AskInput): string {
 export class LlmAuctioneer implements Auctioneer {
   private providers: Provider[];
   private totalMs: number;
-  constructor(providers: Provider[], totalMs = 4000) { this.providers = providers; this.totalMs = totalMs; }
+  /** Model calls this call may make (one instance per call). Past it, the code templates answer: a television or a
+   *  talker on the line can trigger an answer every few seconds, and the clock never needed the model anyway. */
+  private budget: number;
+  constructor(providers: Provider[], totalMs = 4000, maxAsks = 20) { this.providers = providers; this.totalMs = totalMs; this.budget = maxAsks; }
 
   async ask(input: AskInput, onIntent: (i: Intent | 'intro') => boolean, onSentence: (s: string) => void): Promise<AskResult> {
     const limits: Limits = input.mode === 'intro' ? INTRO_LIMITS : FROZEN_LIMITS;
@@ -151,7 +156,9 @@ export class LlmAuctioneer implements Auctioneer {
       res.sentences.push(s); onSentence(s);
     };
 
-    for (const p of this.providers) {
+    const providers = this.budget-- > 0 ? this.providers : [];
+    if (!providers.length && this.providers.length) events.push({ kind: 'llm-budget', detail: { mode: input.mode } });
+    for (const p of providers) {
       let raw = ''; let body = ''; let intent: Intent | 'intro' | null = null;
       let speak = true; let words = 0; let rejected = false;
       /** Returns false to stop the stream. */
@@ -180,6 +187,8 @@ export class LlmAuctioneer implements Auctioneer {
           if (!s) continue;
           const nv = checkNumerals(s);
           if (!nv.ok) { events.push({ kind: 'numeral-guard', detail: { provider: p.name, hit: nv.hit } }); rejected = true; return false; }
+          const sv = checkSaleWords(s);
+          if (!sv.ok) { events.push({ kind: 'sale-guard', detail: { provider: p.name, hit: sv.hit } }); rejected = true; return false; }
           const bad = badSlots(s, input.slots);
           words += wordCount(s);
           if (bad.length || words > limits.words) {
