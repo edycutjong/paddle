@@ -117,6 +117,12 @@ test('a socket replaced by a reconnect closes late: the resumed call is not susp
   const b = await open();
   b.send(JSON.stringify({ type: 'setup', callSid: sid, connectionType: 'reconnect', customParameters: { mode: 'public' } }));
   await new Promise(res => setTimeout(res, 50));
+  a.send(JSON.stringify({ type: 'dtmf', digit: '1' })); // a late message on the replaced socket
+  await new Promise(res => setTimeout(res, 50));
+  assert.ok(!live.get(sid)!.log.rows.some(r => r.k === 'in-dtmf'), 'the replaced socket no longer drives the call');
+  b.send(JSON.stringify({ type: 'dtmf', digit: '2' }));
+  await new Promise(res => setTimeout(res, 50));
+  assert.ok(live.get(sid)!.log.rows.some(r => r.k === 'in-dtmf'), 'the current socket does');
   a.close(); // the old socket's close arrives after the reconnect
   await new Promise(res => setTimeout(res, 100));
   const l = live.get(sid)!;

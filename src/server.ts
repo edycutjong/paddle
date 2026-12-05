@@ -177,7 +177,14 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
   function onSocket(ws: WebSocket) {
     let l: Live | null = null;
     const opened = stamp();
+    // Setup or a message that throws must not take the process, and every other live call on it, down.
     ws.on('message', raw => {
+      try { onRaw(raw); } catch (e) {
+        l?.log.add('session-error', { error: String((e as Error)?.stack || e).slice(0, 400) });
+        console.error(JSON.stringify({ k: 'session-error', callSid: l?.log.callSid ?? null, error: String(e).slice(0, 200) }));
+      }
+    });
+    function onRaw(raw: WebSocket.RawData) {
       let m: Record<string, unknown>;
       try { m = JSON.parse(raw.toString()); } catch { return; }
       if (m.type === 'setup') {
@@ -209,7 +216,13 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         if (!reconnect && !l.recordingSid) void record(callSid, l);
         return;
       }
-      if (l?.session) l.session.onMessage(m);
+      // Only the call's current socket drives it: a socket a reconnect replaced may still deliver a late message.
+      if (!l?.session || l.out.ws !== ws) return;
+      l.session.onMessage(m);
+    }
+    ws.on('error', e => {
+      l?.log.add('ws-error', { error: String(e).slice(0, 200) });
+      console.error(JSON.stringify({ k: 'ws-error', callSid: l?.log.callSid ?? null, error: String(e).slice(0, 200) }));
     });
     ws.on('close', (code, reason) => {
       if (!l) return;
