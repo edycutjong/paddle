@@ -12,7 +12,9 @@ export function stamp(): { t: number; wall: number } {
   return { t: Math.round(t * 1000) / 1000, wall: Math.round((performance.timeOrigin + t) * 1000) / 1000 };
 }
 
-const PHONE = /\+?\d[\d\s().-]{7,}\d/g;
+/** A phone number: 10–15 digits, optionally led by + and separated by spaces, dots, dashes or brackets. ISO dates
+ *  (8 digits) and prices stay readable (P1b: the old 8+-character rule redacted every catalogue day). */
+const PHONE = /\+?\(?\d(?:[\s().-]{0,2}\d){9,14}/g;
 
 /** Redact anything that looks like a phone number; keep Voice SDK client identities (client:...). */
 export function scrub<T>(v: T): T {
