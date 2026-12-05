@@ -8,6 +8,8 @@
 import { norm } from './words.ts';
 
 export const BID_WORD = 'mine';
+/** The rules, in the one wording every caller hears (greeting, rules questions, and any model attempt at explaining them). */
+export const RULES_LINE = 'Shout mine, or press any key, and you buy at the last price you heard.';
 /** P1b real calls: a question's next partial came up to 500 ms after a bare "Mine." partial ("Mine." → "Mine. What",
  *  F03), so the spec's 250 ms confirmation could sell on a question. 600 ms delays only the hammer line: the price
  *  was fixed at the interrupt. */

@@ -12,7 +12,7 @@ const { values: a } = parseArgs({ options: { runs: { type: 'string', default: '3
   out: { type: 'string' } } });
 const providers = providersFromEnv().filter(p => p.name.startsWith(a.provider!));
 if (!providers.length) throw new Error(`no ${a.provider} key in the environment`);
-const llm = new LlmAuctioneer(providers);
+const llm = new LlmAuctioneer(providers, 4000, Infinity); // the per-call model budget is for live calls, not a 30-ask eval
 const slots: Partial<Record<Slot, string>> = { title: 'Pocket watch', maker: 'Robert Roskell', date: '1820 to 21',
   medium: 'gold', estimate: 'three hundred to five hundred' };
 const base: Omit<AskInput, 'callerText'> = { mode: 'frozen', title: 'Pocket watch', category: 'pocket watch', slots };

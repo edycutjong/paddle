@@ -8,7 +8,7 @@
 // price can be recomputed from the log and checked against the dual-channel recording.
 import { clockPhrase, priceWords, paddleWords, norm } from './words.ts';
 import { resolve, noInterruptPrice, type Heard } from './heard.ts';
-import { checkBid, isFiller, isYes, isRulesQuestion, CONFIRM_MS } from './bid.ts';
+import { checkBid, isFiller, isYes, isRulesQuestion, CONFIRM_MS, RULES_LINE } from './bid.ts';
 import type { RoundPlan } from './catalogue.ts';
 import type { Auctioneer, AskInput } from './llm.ts';
 import type { Intent, Slot } from './guard/schema.ts';
@@ -115,7 +115,7 @@ export const LINES = {
   leaveAsk: 'Leaving the saleroom? Say yes to go, or stay for the clock. ',
   stay: (x: number) => `Then we carry on. Still at ${pw(x)}, who will take it? `,
   failover: "The line's a little crackly: press any key to bid. ",
-  rules: 'Shout mine, or press any key, and you buy at the last price you heard. ',
+  rules: RULES_LINE + ' ',
   lineBack: (x: number) => `Sorry, the line dropped. Still at ${pw(x)}, who will take it? `,
   close: (paddle: number, won: number, time: boolean) =>
     `${time ? "We're out of time. " : ''}That's the saleroom for today, paddle ${paddleWords(paddle)}. ` +

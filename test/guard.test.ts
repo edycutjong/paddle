@@ -101,3 +101,38 @@ test('one deadline for the whole ask: a slow first provider leaves the failover 
     assert.equal(r.sentences.length, 1, 'the template still answers');
   } finally { globalThis.fetch = realFetch; }
 });
+
+/** A provider that streams one fixed reply (OpenAI-compatible SSE). */
+function sse(reply: string): typeof fetch {
+  return (async () => new Response(new ReadableStream({ start(c) {
+    c.enqueue(new TextEncoder().encode(`data: ${JSON.stringify({ choices: [{ delta: { content: reply } }] })}\n\ndata: [DONE]\n\n`)); c.close();
+  } }), { status: 200 })) as typeof fetch;
+}
+
+test('a factual answer must come from the card: no slot → the template answers from the card; rules → the code line', async () => {
+  const { LlmAuctioneer } = await import('../src/llm.ts');
+  const { RULES_LINE } = await import('../src/bid.ts');
+  const realFetch = globalThis.fetch;
+  const ask = async (reply: string, callerText: string) => {
+    globalThis.fetch = sse(reply);
+    const said: string[] = [];
+    const r = await new LlmAuctioneer([{ name: 'p', url: 'http://x', key: 'k', body: {}, ttftMs: 2000 }], 3000)
+      .ask({ mode: 'frozen', title: 'Pocket watch', category: 'watch', slots: { medium: 'gold', date: '1820 to 21' }, callerText }, () => true, s => said.push(s));
+    return { said, r };
+  };
+  try {
+    let x = await ask('question\nIt is made of various materials.', "What's it made of?"); // real call, no slot
+    assert.deepEqual(x.said, ['The card says gold.']);
+    assert.ok(x.r.events.some(e => e.kind === 'grounding-guard'));
+    x = await ask('question\nIt is made of {medium}.', "What's it made of?");
+    assert.deepEqual(x.said, ['It is made of gold.']);
+    x = await ask('question\nThe card does not record who owned it.', 'Did a queen own it?');
+    assert.deepEqual(x.said, ['The card does not record who owned it.']);
+    x = await ask('question\nIt was owned by a queen.', 'Did a queen own it?');
+    assert.notDeepEqual(x.said, ['It was owned by a queen.'], 'an invented fact never reaches the caller');
+    x = await ask('question\nPress the button to confirm the last bid you heard.', 'Same eye?'); // real call
+    assert.deepEqual(x.said, [RULES_LINE]);
+    x = await ask('chatter\nA fine day for a sale of a different kind.', 'Lovely weather');
+    assert.equal(x.said.length, 1, 'chatter keeps its voice');
+  } finally { globalThis.fetch = realFetch; }
+});

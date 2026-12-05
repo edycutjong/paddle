@@ -6,6 +6,7 @@
 // different vendor), then a code template: the clock never waits for a model.
 import { checkNumerals } from './guard/numerals.ts';
 import { checkSaleWords } from './guard/sale.ts';
+import { RULES_LINE } from './bid.ts';
 import { INTENTS, isIntent, badSlots, fillSlots, takeSentences, wordCount, INTRO_LIMITS, FROZEN_LIMITS,
   type Intent, type Slot, type Limits } from './guard/schema.ts';
 
@@ -37,7 +38,7 @@ const INTENT_ALIASES: Record<string, string> = { rules: 'question', rule: 'quest
   offer: 'haggle', deal: 'haggle', bargain: 'haggle', complaint: 'dispute', goodbye: 'leave', bye: 'leave', smalltalk: 'chatter',
   noise: 'unclear' };
 
-export interface GuardEvent { kind: 'llm-fallback' | 'numeral-guard' | 'sale-guard' | 'schema-guard' | 'llm-error' | 'llm-budget'; detail: Record<string, unknown> }
+export interface GuardEvent { kind: 'llm-fallback' | 'numeral-guard' | 'sale-guard' | 'grounding-guard' | 'schema-guard' | 'llm-error' | 'llm-budget'; detail: Record<string, unknown> }
 
 export interface AskResult {
   intent: Intent | 'intro';
@@ -126,7 +127,7 @@ export function templateLine(intent: Intent, input: AskInput): string {
   const q = (input.callerText || '').toLowerCase();
   switch (intent) {
     case 'question':
-      if (/\b(rule|how do i|how does|what do i|bid|buy|win)\b/.test(q)) return 'Shout mine, or press any key, and you buy at the last price you heard.';
+      if (/\b(rule|how do i|how does|what do i|bid|buy|win|mine)\b/.test(q)) return RULES_LINE;
       if (/\b(who|maker|made it|artist)\b/.test(q) && /\b(old|when|year|date|age)\b/.test(q) && s.maker && s.date) return `The card names ${s.maker}, ${s.date}.`;
       if (/\b(old|when|year|date|age|made in)\b/.test(q) && s.date) return `The card dates it ${s.date}.`;
       if (/\b(who|maker|made it|artist)\b/.test(q)) return s.maker ? `The card names ${s.maker}.` : 'The catalogue does not record the maker.';
@@ -141,6 +142,11 @@ export function templateLine(intent: Intent, input: AskInput): string {
     case 'unclear': return '';
   }
 }
+
+/** A model sentence that explains how to bid. */
+const RULES_TALK = /\b(mine|any key|press|keypad|button)\b/i;
+/** A grounded "the card does not say" answer. */
+const NOT_RECORDED = /\b(not recorded|doesn'?t record|does not record|isn'?t recorded|no record|not on the card|card (doesn'?t|does not) say)\b/i;
 
 export class LlmAuctioneer implements Auctioneer {
   private providers: Provider[];
@@ -199,6 +205,15 @@ export class LlmAuctioneer implements Auctioneer {
           if (!nv.ok) { events.push({ kind: 'numeral-guard', detail: { provider: p.name, hit: nv.hit } }); rejected = true; return false; }
           const sv = checkSaleWords(s);
           if (!sv.ok) { events.push({ kind: 'sale-guard', detail: { provider: p.name, hit: sv.hit } }); rejected = true; return false; }
+          if (intent === 'question') {
+            // The rules have one wording, and it is code's (real calls: "press the button to confirm the last bid").
+            if (RULES_TALK.test(s)) { events.push({ kind: 'grounding-guard', detail: { provider: p.name, reason: 'rules' } }); deliver(RULES_LINE); return false; }
+            // A fact must come from the card: cite a slot or say the card does not record it (real calls: "It is made
+            // of various materials", no slot). Otherwise the intent's template answers from the card.
+            if (!/\{[a-z]+\}/.test(s) && !NOT_RECORDED.test(s)) {
+              events.push({ kind: 'grounding-guard', detail: { provider: p.name, reason: 'no-slot' } }); rejected = true; return false;
+            }
+          }
           const bad = badSlots(s, input.slots);
           words += wordCount(s);
           if (bad.length || words > limits.words) {
