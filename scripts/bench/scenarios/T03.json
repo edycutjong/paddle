@@ -1,0 +1,33 @@
+{
+ "name": "T03",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "nth": 2,
+   "after": 1750,
+   "do": "mine",
+   "note": "item 4: bid fired 1750 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "nth": 2,
+   "after": 1900,
+   "do": "mine",
+   "note": "item 4: bid fired 1900 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "nth": 2,
+   "after": 2050,
+   "do": "mine",
+   "note": "item 4: bid fired 2050 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price"
+  }
+ ],
+ "maxMs": 200000
+}

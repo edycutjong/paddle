@@ -1,0 +1,149 @@
+{
+ "scenario": {
+  "name": "F03",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1300,
+    "do": "shout-mine",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1600,
+    "do": "mine2",
+    "nth": 6,
+    "note": "bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 1300,
+    "do": "how-old",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 950,
+    "do": "mine",
+    "nth": 5,
+    "note": "bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 900,
+    "do": "mine-mean",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 1100,
+    "do": "mine",
+    "nth": 6,
+    "note": "bid trial"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA54d68b46ea865431f2f6fdb72d324434",
+ "fired": [
+  {
+   "step": 0,
+   "note": "non-bid trial",
+   "do": "shout-mine",
+   "triggerWall": 1796433307623.999,
+   "targetWall": 1796433308923.999,
+   "firedWall": 1796433308927,
+   "lateMs": 3
+  },
+  {
+   "step": 1,
+   "note": "bid trial",
+   "do": "mine2",
+   "triggerWall": 1796433322003.754,
+   "targetWall": 1796433323603.754,
+   "firedWall": 1796433323608,
+   "lateMs": 4
+  },
+  {
+   "step": 2,
+   "note": "non-bid trial",
+   "do": "how-old",
+   "triggerWall": 1796433343924.319,
+   "targetWall": 1796433345224.319,
+   "firedWall": 1796433345227,
+   "lateMs": 3
+  },
+  {
+   "step": 3,
+   "note": "bid trial",
+   "do": "mine",
+   "triggerWall": 1796433352784.362,
+   "targetWall": 1796433353734.362,
+   "firedWall": 1796433353740,
+   "lateMs": 6
+  },
+  {
+   "step": 4,
+   "note": "non-bid trial",
+   "do": "mine-mean",
+   "triggerWall": 1796433366063.631,
+   "targetWall": 1796433366963.631,
+   "firedWall": 1796433366969,
+   "lateMs": 5
+  }
+ ],
+ "stepsFired": 5,
+ "stepsTotal": 6,
+ "browserLog": [
+  [
+   1705.4000000059605,
+   "accept"
+  ],
+  [
+   33170.60000000894,
+   "clip",
+   "shout-mine",
+   33170.60000000894
+  ],
+  [
+   47852,
+   "clip",
+   "mine2",
+   47852
+  ],
+  [
+   69470.80000001192,
+   "clip",
+   "how-old",
+   69470.80000001192
+  ],
+  [
+   77983.5,
+   "clip",
+   "mine",
+   77983.5
+  ],
+  [
+   91212.5,
+   "clip",
+   "mine-mean",
+   91212.40000000596
+  ],
+  [
+   104902.30000001192,
+   "disconnect"
+  ]
+ ]
+}

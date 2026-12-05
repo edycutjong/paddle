@@ -1,0 +1,3169 @@
+{
+ "callSid": "CA02e24dc3fed9519f209a709c008151c5",
+ "rows": [
+  {
+   "t": 165173.468,
+   "wall": 1796434541511.291,
+   "k": "http-voice",
+   "from": "client:paddle-bench",
+   "callStatus": "ringing",
+   "direction": "inbound",
+   "profile": "baseline",
+   "mode": "public"
+  },
+  {
+   "t": 165174.969,
+   "wall": 1796434541512.793,
+   "k": "caller",
+   "paddle": 835,
+   "calls": 22,
+   "lotsWon": 42,
+   "returning": true
+  },
+  {
+   "t": 165215.765,
+   "wall": 1796434541553.588,
+   "k": "ws-open",
+   "at": 165212.147
+  },
+  {
+   "t": 165215.923,
+   "wall": 1796434541553.746,
+   "k": "in-setup",
+   "msg": {
+    "type": "setup",
+    "sessionId": "VX4a3eebd1cf93410c3f0074980c9868e2",
+    "callSid": "CA02e24dc3fed9519f209a709c008151c5",
+    "parentCallSid": "",
+    "from": "client:paddle-bench",
+    "to": "",
+    "forwardedFrom": "",
+    "callerName": "",
+    "direction": "inbound",
+    "callType": "CLIENT",
+    "callStatus": "RINGING",
+    "accountSid": "AC[account]",
+    "applicationSid": "AP[app]",
+    "customParameters": {
+     "mode": "public",
+     "profile": "baseline",
+     "catalogue": "demo"
+    },
+    "connectionType": "initial"
+   }
+  },
+  {
+   "t": 165217.428,
+   "wall": 1796434541555.251,
+   "k": "plan",
+   "day": "2026-12-04",
+   "demo": true,
+   "paddle": 835,
+   "rounds": [
+    {
+     "lotNo": 1,
+     "id": 199408,
+     "ladder": [
+      300,
+      260,
+      220,
+      180,
+      140,
+      100
+     ],
+     "room": 100,
+     "teaching": false,
+     "est": [
+      300,
+      500
+     ]
+    },
+    {
+     "lotNo": 2,
+     "id": 187197,
+     "ladder": [
+      300,
+      280,
+      260,
+      240,
+      220,
+      200,
+      180,
+      160,
+      140,
+      120,
+      100
+     ],
+     "room": 100,
+     "teaching": false,
+     "est": [
+      300,
+      500
+     ]
+    },
+    {
+     "lotNo": 3,
+     "id": 505645,
+     "ladder": [
+      500,
+      460,
+      420,
+      380,
+      340,
+      300,
+      260,
+      220,
+      180,
+      140,
+      100
+     ],
+     "room": 180,
+     "teaching": false,
+     "est": [
+      300,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "t": 165217.851,
+   "wall": 1796434541555.674,
+   "k": "recording-requested"
+  },
+  {
+   "t": 165221.354,
+   "wall": 1796434541559.177,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "configUpdated",
+    "value": {
+     "session": {
+      "ttsLanguage": "en-US",
+      "transcriptionLanguage": "en-US",
+      "interruptible": "any",
+      "preemptible": "false",
+      "reportInputDuringAgentSpeech": "any",
+      "dtmfDetection": "true",
+      "echoPromptFiltering": "false",
+      "partialPrompts": "true",
+      "speechTimeout": "1000",
+      "turnDetection": "true",
+      "includeInPrompt": "turn-state",
+      "ignoreBackchannel": "false",
+      "interruptSensitivity": "high",
+      "profanityFilter": "true",
+      "backgroundNoiseReduction": "false",
+      "eotThreshold": "0.8",
+      "turnMinSilence": "300"
+     }
+    }
+   }
+  },
+  {
+   "t": 165221.555,
+   "wall": 1796434541559.378,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "configUpdated",
+    "value": {
+     "language": [
+      {
+       "code": "en-US",
+       "ttsProvider": "elevenlabs",
+       "voice": "UgBBYS2sOqTuMpoF3BR0",
+       "byottsConnector": "",
+       "ttsTextNormalization": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": 165252.567,
+   "wall": 1796434541590.391,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "configUpdated",
+    "value": {
+     "language": [
+      {
+       "code": "en-US",
+       "transcriptionProvider": "deepgram",
+       "speechModel": "nova-3-general",
+       "hints": "mine,bid,sold,yes",
+       "asrSmartFormat": "true"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": 165525.797,
+   "wall": 1796434541863.62,
+   "k": "recording-start",
+   "ok": true,
+   "sid": "REc9df3058d996b1c6b12bf8c677ed44fe",
+   "attempts": [
+    {
+     "atMs": 0,
+     "status": 201
+    }
+   ]
+  },
+  {
+   "t": 166261.211,
+   "wall": 1796434542599.034,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 167475.72,
+   "wall": 1796434543813.543,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Telephone saleroom."
+   }
+  },
+  {
+   "t": 170276.339,
+   "wall": 1796434546614.162,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Shout MINE, or press any key, to buy at the price you hear."
+   }
+  },
+  {
+   "t": 174795.614,
+   "wall": 1796434551133.437,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " I'm the auctioneer, an AI, and this call is recorded so every hammer price can be checked."
+   }
+  },
+  {
+   "t": 178895.647,
+   "wall": 1796434555233.471,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Welcome back, paddle eight thirty five: you own forty two lots."
+   }
+  },
+  {
+   "t": 178895.866,
+   "wall": 1796434555233.689,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 178895.945,
+   "wall": 1796434555233.768,
+   "k": "greeting-done",
+   "src": "agent-speaking-off"
+  },
+  {
+   "t": 178896.002,
+   "wall": 1796434555233.825,
+   "k": "round-start",
+   "round": 0,
+   "lotNo": 1,
+   "objectId": 199408,
+   "ladder": [
+    300,
+    260,
+    220,
+    180,
+    140,
+    100
+   ],
+   "roomPrice": 100,
+   "teaching": false
+  },
+  {
+   "t": 178896.166,
+   "wall": 1796434555233.989,
+   "k": "out-text",
+   "round": 0,
+   "seq": 0,
+   "price": null,
+   "text": "Lot one. Pocket watch, by Robert Roskell, 1820 to 21. ",
+   "kind": "card",
+   "interruptible": true
+  },
+  {
+   "t": 179171.633,
+   "wall": 1796434555509.456,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 179331.013,
+   "wall": 1796434555668.836,
+   "k": "out-text",
+   "round": 0,
+   "seq": 1,
+   "price": null,
+   "text": "Picture a sleek gold pocket watch, once whispered secrets into the ears of night travelers. ",
+   "kind": "colour",
+   "interruptible": true
+  },
+  {
+   "t": 179331.278,
+   "wall": 1796434555669.101,
+   "k": "out-text",
+   "round": 0,
+   "seq": 2,
+   "price": null,
+   "text": "Game value, three hundred to five hundred. ",
+   "kind": "estimate",
+   "interruptible": true
+  },
+  {
+   "t": 183335.254,
+   "wall": 1796434559673.077,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Lot one. Pocket watch, by Robert Roskell, 1820 to 21."
+   }
+  },
+  {
+   "t": 187656.024,
+   "wall": 1796434563993.847,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Picture a sleek gold pocket watch, once whispered secrets into the ears of night travelers."
+   }
+  },
+  {
+   "t": 189517.607,
+   "wall": 1796434565855.43,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Game value, three hundred to five hundred."
+   }
+  },
+  {
+   "t": 189517.806,
+   "wall": 1796434565855.629,
+   "k": "phrase-played",
+   "seq": 2,
+   "kind": "estimate",
+   "sinceSendMs": 10186.4
+  },
+  {
+   "t": 189517.88,
+   "wall": 1796434565855.703,
+   "k": "clock-start",
+   "round": 0,
+   "start": 300
+  },
+  {
+   "t": 189518.043,
+   "wall": 1796434565855.866,
+   "k": "out-text",
+   "round": 0,
+   "seq": 3,
+   "price": 300,
+   "text": "Now at three hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 189518.249,
+   "wall": 1796434565856.072,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 189737.553,
+   "wall": 1796434566075.376,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 191696.421,
+   "wall": 1796434568034.244,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at three hundred, who will take it?"
+   }
+  },
+  {
+   "t": 191696.692,
+   "wall": 1796434568034.515,
+   "k": "phrase-played",
+   "seq": 3,
+   "kind": "clock",
+   "sinceSendMs": 2178.5
+  },
+  {
+   "t": 191696.864,
+   "wall": 1796434568034.687,
+   "k": "out-text",
+   "round": 0,
+   "seq": 4,
+   "price": 260,
+   "text": "Now at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 191697.088,
+   "wall": 1796434568034.911,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 191919.075,
+   "wall": 1796434568256.898,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 193750.284,
+   "wall": 1796434570088.107,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 193750.601,
+   "wall": 1796434570088.424,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 193752.876,
+   "wall": 1796434570090.699,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two sixty, who will take it"
+   }
+  },
+  {
+   "t": 193752.954,
+   "wall": 1796434570090.777,
+   "k": "phrase-played",
+   "seq": 4,
+   "kind": "clock",
+   "sinceSendMs": 2055.9
+  },
+  {
+   "t": 193753.108,
+   "wall": 1796434570090.932,
+   "k": "out-text",
+   "round": 0,
+   "seq": 5,
+   "price": 220,
+   "text": "Now at two twenty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 193753.323,
+   "wall": 1796434570091.146,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at two sixty, who will take it",
+    "durationUntilInterruptMs": 1833
+   }
+  },
+  {
+   "t": 193753.527,
+   "wall": 1796434570091.35,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "Now at two sixty, who will take it",
+   "durMs": 1833,
+   "heardPrice": 260,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 220,
+   "from": "clock"
+  },
+  {
+   "t": 193754.246,
+   "wall": 1796434570092.069,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Han.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 193755.716,
+   "wall": 1796434570093.539,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 193755.823,
+   "wall": 1796434570093.646,
+   "k": "interrupt-ignored",
+   "state": "frozen"
+  },
+  {
+   "t": 194650.858,
+   "wall": 1796434570988.681,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 194651.183,
+   "wall": 1796434570989.006,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Hun.",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 195986.323,
+   "wall": 1796434572324.146,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 195986.652,
+   "wall": 1796434572324.475,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 196205.555,
+   "wall": 1796434572543.379,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout my",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 196406.244,
+   "wall": 1796434572744.068,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout mine",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 196497.436,
+   "wall": 1796434572835.259,
+   "k": "out-text",
+   "round": 0,
+   "seq": 6,
+   "price": null,
+   "text": "Let's keep the clock moving. ",
+   "kind": "answer",
+   "interruptible": true
+  },
+  {
+   "t": 196497.684,
+   "wall": 1796434572835.507,
+   "k": "ev-schema-guard",
+   "where": "answer",
+   "provider": "groq/gpt-oss-20b",
+   "reason": "intent",
+   "tag": "unclar"
+  },
+  {
+   "t": 196498.379,
+   "wall": 1796434572836.202,
+   "k": "ev-llm-error",
+   "where": "answer",
+   "provider": "qwen/qwen3.8-flash",
+   "error": "ttft-timeout"
+  },
+  {
+   "t": 196498.745,
+   "wall": 1796434572836.568,
+   "k": "ev-llm-fallback",
+   "where": "answer",
+   "intent": "chatter"
+  },
+  {
+   "t": 196499.122,
+   "wall": 1796434572836.945,
+   "k": "answer",
+   "intent": "chatter",
+   "provider": null,
+   "ttftMs": 340,
+   "firstSentenceMs": 1846,
+   "sentences": 1
+  },
+  {
+   "t": 196499.303,
+   "wall": 1796434572837.127,
+   "k": "out-text",
+   "round": 0,
+   "seq": 7,
+   "price": 260,
+   "text": "Still at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 196500.849,
+   "wall": 1796434572838.672,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 196500.991,
+   "wall": 1796434572838.814,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "",
+   "durMs": 0,
+   "heardPrice": 260,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 260,
+   "from": "clock"
+  },
+  {
+   "t": 196502.204,
+   "wall": 1796434572840.027,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 196502.266,
+   "wall": 1796434572840.089,
+   "k": "interrupt-ignored",
+   "state": "frozen"
+  },
+  {
+   "t": 196586.038,
+   "wall": 1796434572923.861,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout mine?",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 197450.386,
+   "wall": 1796434573788.209,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 197450.643,
+   "wall": 1796434573788.466,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout mine?",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 197814.043,
+   "wall": 1796434574151.866,
+   "k": "out-text",
+   "round": 0,
+   "seq": 8,
+   "price": null,
+   "text": "If you wish to buy at the last price you heard, press any key to buy at that bid. ",
+   "kind": "answer",
+   "interruptible": true
+  },
+  {
+   "t": 197814.234,
+   "wall": 1796434574152.057,
+   "k": "answer",
+   "intent": "question",
+   "provider": "groq/gpt-oss-20b",
+   "ttftMs": 338,
+   "firstSentenceMs": 363,
+   "sentences": 1
+  },
+  {
+   "t": 197814.372,
+   "wall": 1796434574152.195,
+   "k": "out-text",
+   "round": 0,
+   "seq": 9,
+   "price": 260,
+   "text": "Still at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 198091.193,
+   "wall": 1796434574429.016,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 201656.117,
+   "wall": 1796434577993.94,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "If you wish to buy at the last price you heard, press any key to buy at that bid."
+   }
+  },
+  {
+   "t": 203516.32,
+   "wall": 1796434579854.143,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Still at two sixty, who will take it?"
+   }
+  },
+  {
+   "t": 203516.599,
+   "wall": 1796434579854.422,
+   "k": "phrase-played",
+   "seq": 9,
+   "kind": "clock",
+   "sinceSendMs": 5702
+  },
+  {
+   "t": 203516.783,
+   "wall": 1796434579854.606,
+   "k": "out-text",
+   "round": 0,
+   "seq": 10,
+   "price": 220,
+   "text": "Now at two twenty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 203516.933,
+   "wall": 1796434579854.756,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 203746.068,
+   "wall": 1796434580083.891,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 205596.034,
+   "wall": 1796434581933.857,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two twenty, who will take it?"
+   }
+  },
+  {
+   "t": 205596.218,
+   "wall": 1796434581934.041,
+   "k": "phrase-played",
+   "seq": 10,
+   "kind": "clock",
+   "sinceSendMs": 2079.4
+  },
+  {
+   "t": 205596.376,
+   "wall": 1796434581934.199,
+   "k": "out-text",
+   "round": 0,
+   "seq": 11,
+   "price": 180,
+   "text": "Now at one eighty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 205596.651,
+   "wall": 1796434581934.474,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 205809.588,
+   "wall": 1796434582147.411,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 207336.28,
+   "wall": 1796434583674.103,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at one eighty, who will take it?"
+   }
+  },
+  {
+   "t": 207336.538,
+   "wall": 1796434583674.362,
+   "k": "phrase-played",
+   "seq": 11,
+   "kind": "clock",
+   "sinceSendMs": 1740
+  },
+  {
+   "t": 207336.708,
+   "wall": 1796434583674.531,
+   "k": "out-text",
+   "round": 0,
+   "seq": 12,
+   "price": 140,
+   "text": "Now at one forty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 207336.923,
+   "wall": 1796434583674.746,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 207545.749,
+   "wall": 1796434583883.572,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 208943.159,
+   "wall": 1796434585280.982,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 208943.334,
+   "wall": 1796434585281.157,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 208945.398,
+   "wall": 1796434585283.221,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at one forty, who will take it"
+   }
+  },
+  {
+   "t": 208945.484,
+   "wall": 1796434585283.307,
+   "k": "phrase-played",
+   "seq": 12,
+   "kind": "clock",
+   "sinceSendMs": 1608.6
+  },
+  {
+   "t": 208945.672,
+   "wall": 1796434585283.495,
+   "k": "out-text",
+   "round": 0,
+   "seq": 13,
+   "price": 100,
+   "text": "Now at one hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 208945.901,
+   "wall": 1796434585283.724,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at one forty, who will take it",
+    "durationUntilInterruptMs": 1400
+   }
+  },
+  {
+   "t": 208946.15,
+   "wall": 1796434585283.973,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "Now at one forty, who will take it",
+   "durMs": 1400,
+   "heardPrice": 140,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 100,
+   "from": "clock"
+  },
+  {
+   "t": 208946.812,
+   "wall": 1796434585284.635,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 208948.127,
+   "wall": 1796434585285.95,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 208948.194,
+   "wall": 1796434585286.017,
+   "k": "interrupt-ignored",
+   "state": "frozen"
+  },
+  {
+   "t": 209547.886,
+   "wall": 1796434585885.709,
+   "k": "out-text",
+   "round": 0,
+   "seq": 14,
+   "price": null,
+   "text": "Sold, at one forty, to paddle eight thirty five. ",
+   "kind": "hammer",
+   "interruptible": false
+  },
+  {
+   "t": 209548.165,
+   "wall": 1796434585885.988,
+   "k": "round-outcome",
+   "lotNo": 1,
+   "objectId": 199408,
+   "day": "2026-12-04",
+   "teaching": false,
+   "outcome": "sold_caller",
+   "hammerPrice": 140,
+   "roomPrice": 100,
+   "heardText": "Now at one forty, who will take it",
+   "durationUntilInterruptMs": 1400,
+   "rule": "A2",
+   "ambiguous": false,
+   "bidChannel": "voice",
+   "bidText": "Mine.",
+   "sentPrice": 100,
+   "tRoundStart": 178895.994062,
+   "tInterrupt": 208946.140854,
+   "tBid": 208946.872596,
+   "tSold": 209548.160754
+  },
+  {
+   "t": 209780.524,
+   "wall": 1796434586118.347,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 209991.712,
+   "wall": 1796434586329.535,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 209991.898,
+   "wall": 1796434586329.722,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine.",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 209991.954,
+   "wall": 1796434586329.777,
+   "k": "prompt-ignored",
+   "state": "hammer"
+  },
+  {
+   "t": 212116.269,
+   "wall": 1796434588454.093,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Sold, at one forty, to paddle eight thirty five."
+   }
+  },
+  {
+   "t": 212116.511,
+   "wall": 1796434588454.334,
+   "k": "phrase-played",
+   "seq": 14,
+   "kind": "hammer",
+   "sinceSendMs": 2568.4
+  },
+  {
+   "t": 212116.702,
+   "wall": 1796434588454.525,
+   "k": "out-play",
+   "source": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+  },
+  {
+   "t": 212116.944,
+   "wall": 1796434588454.767,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 212162.106,
+   "wall": 1796434588499.929,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "mediaPlaying",
+    "value": "on"
+   }
+  },
+  {
+   "t": 213336.131,
+   "wall": 1796434589673.954,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+   }
+  },
+  {
+   "t": 213336.333,
+   "wall": 1796434589674.156,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "mediaPlaying",
+    "value": "off"
+   }
+  },
+  {
+   "t": 213517.609,
+   "wall": 1796434589855.432,
+   "k": "round-start",
+   "round": 1,
+   "lotNo": 2,
+   "objectId": 187197,
+   "ladder": [
+    300,
+    280,
+    260,
+    240,
+    220,
+    200,
+    180,
+    160,
+    140,
+    120,
+    100
+   ],
+   "roomPrice": 100,
+   "teaching": false
+  },
+  {
+   "t": 213517.967,
+   "wall": 1796434589855.79,
+   "k": "out-text",
+   "round": 1,
+   "seq": 15,
+   "price": null,
+   "text": "Lot two. Pocket watch, by Roches, 19th century. ",
+   "kind": "card",
+   "interruptible": true
+  },
+  {
+   "t": 213776.493,
+   "wall": 1796434590114.317,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 214084.449,
+   "wall": 1796434590422.272,
+   "k": "out-text",
+   "round": 1,
+   "seq": 16,
+   "price": null,
+   "text": "Picture a gold, enamel pocket watch, once used to keep time on a secret rendezvous. ",
+   "kind": "colour",
+   "interruptible": true
+  },
+  {
+   "t": 214084.715,
+   "wall": 1796434590422.538,
+   "k": "out-text",
+   "round": 1,
+   "seq": 17,
+   "price": null,
+   "text": "Game value, three hundred to five hundred. ",
+   "kind": "estimate",
+   "interruptible": true
+  },
+  {
+   "t": 217215.935,
+   "wall": 1796434593553.758,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Lot two. Pocket watch, by Roches, 19th century."
+   }
+  },
+  {
+   "t": 221355.701,
+   "wall": 1796434597693.525,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Picture a gold, enamel pocket watch, once used to keep time on a secret rendezvous."
+   }
+  },
+  {
+   "t": 223356.186,
+   "wall": 1796434599694.009,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Game value, three hundred to five hundred."
+   }
+  },
+  {
+   "t": 223356.39,
+   "wall": 1796434599694.213,
+   "k": "phrase-played",
+   "seq": 17,
+   "kind": "estimate",
+   "sinceSendMs": 9271.6
+  },
+  {
+   "t": 223356.517,
+   "wall": 1796434599694.34,
+   "k": "clock-start",
+   "round": 1,
+   "start": 300
+  },
+  {
+   "t": 223356.665,
+   "wall": 1796434599694.488,
+   "k": "out-text",
+   "round": 1,
+   "seq": 18,
+   "price": 300,
+   "text": "Now at three hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 223356.87,
+   "wall": 1796434599694.693,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 223590.06,
+   "wall": 1796434599927.883,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 225536.124,
+   "wall": 1796434601873.947,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at three hundred, who will take it?"
+   }
+  },
+  {
+   "t": 225536.343,
+   "wall": 1796434601874.166,
+   "k": "phrase-played",
+   "seq": 18,
+   "kind": "clock",
+   "sinceSendMs": 2179.5
+  },
+  {
+   "t": 225536.589,
+   "wall": 1796434601874.412,
+   "k": "out-text",
+   "round": 1,
+   "seq": 19,
+   "price": 280,
+   "text": "Now at two eighty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 225536.797,
+   "wall": 1796434601874.62,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 225775.93,
+   "wall": 1796434602113.753,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 227258.08,
+   "wall": 1796434603595.903,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 227258.575,
+   "wall": 1796434603596.398,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 227260.786,
+   "wall": 1796434603598.61,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two eighty, who will take"
+   }
+  },
+  {
+   "t": 227261.332,
+   "wall": 1796434603599.155,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at two eighty, who will take",
+    "durationUntilInterruptMs": 1485
+   }
+  },
+  {
+   "t": 227261.517,
+   "wall": 1796434603599.34,
+   "k": "ev-interrupt",
+   "round": 1,
+   "utterance": "Now at two eighty, who will take",
+   "durMs": 1485,
+   "heardPrice": 280,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 280,
+   "from": "clock"
+  },
+  {
+   "t": 227262.163,
+   "wall": 1796434603599.986,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Never mind.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 227796.586,
+   "wall": 1796434604134.409,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 227796.765,
+   "wall": 1796434604134.588,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Never mind.",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 228107.163,
+   "wall": 1796434604444.986,
+   "k": "answer",
+   "intent": "leave",
+   "provider": "groq/gpt-oss-20b",
+   "ttftMs": 310,
+   "firstSentenceMs": null,
+   "sentences": 0
+  },
+  {
+   "t": 228108.754,
+   "wall": 1796434604446.578,
+   "k": "out-text",
+   "round": 1,
+   "seq": 20,
+   "price": null,
+   "text": "Leaving the saleroom? Say yes to go, or stay for the clock. ",
+   "kind": "leave-ask",
+   "interruptible": true
+  },
+  {
+   "t": 228306.149,
+   "wall": 1796434604643.972,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 229376.49,
+   "wall": 1796434605714.313,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Leaving the saleroom?"
+   }
+  },
+  {
+   "t": 231156.494,
+   "wall": 1796434607494.317,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Say yes to go, or stay for the clock."
+   }
+  },
+  {
+   "t": 231156.677,
+   "wall": 1796434607494.5,
+   "k": "phrase-played",
+   "seq": 20,
+   "kind": "leave-ask",
+   "sinceSendMs": 3047.8
+  },
+  {
+   "t": 231156.799,
+   "wall": 1796434607494.622,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 232357.561,
+   "wall": 1796434608695.384,
+   "k": "no-bid",
+   "why": "quiet",
+   "price": 280
+  },
+  {
+   "t": 232357.933,
+   "wall": 1796434608695.757,
+   "k": "out-text",
+   "round": 1,
+   "seq": 21,
+   "price": 280,
+   "text": "No bid heard. Shout the word, or press any key. Still at two eighty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 232545.726,
+   "wall": 1796434608883.549,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 233375.525,
+   "wall": 1796434609713.348,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "No bid heard."
+   }
+  },
+  {
+   "t": 234956.478,
+   "wall": 1796434611294.301,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Shout the word, or press any key."
+   }
+  },
+  {
+   "t": 236817.277,
+   "wall": 1796434613155.1,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Still at two eighty, who will take it?"
+   }
+  },
+  {
+   "t": 236817.546,
+   "wall": 1796434613155.369,
+   "k": "phrase-played",
+   "seq": 21,
+   "kind": "clock",
+   "sinceSendMs": 4459.6
+  },
+  {
+   "t": 236817.701,
+   "wall": 1796434613155.525,
+   "k": "out-text",
+   "round": 1,
+   "seq": 22,
+   "price": 260,
+   "text": "Now at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 236817.89,
+   "wall": 1796434613155.713,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 237026.212,
+   "wall": 1796434613364.036,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 238857.461,
+   "wall": 1796434615195.284,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 238857.739,
+   "wall": 1796434615195.562,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 238859.855,
+   "wall": 1796434615197.678,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two sixty, who will take it"
+   }
+  },
+  {
+   "t": 238860.079,
+   "wall": 1796434615197.902,
+   "k": "phrase-played",
+   "seq": 22,
+   "kind": "clock",
+   "sinceSendMs": 2042.3
+  },
+  {
+   "t": 238860.223,
+   "wall": 1796434615198.046,
+   "k": "out-text",
+   "round": 1,
+   "seq": 23,
+   "price": 240,
+   "text": "Now at two forty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 238860.472,
+   "wall": 1796434615198.295,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at two sixty, who will take it",
+    "durationUntilInterruptMs": 1834
+   }
+  },
+  {
+   "t": 238860.621,
+   "wall": 1796434615198.444,
+   "k": "ev-interrupt",
+   "round": 1,
+   "utterance": "Now at two sixty, who will take it",
+   "durMs": 1834,
+   "heardPrice": 260,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 240,
+   "from": "clock"
+  },
+  {
+   "t": 238861.19,
+   "wall": 1796434615199.014,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 238862.682,
+   "wall": 1796434615200.505,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 238862.737,
+   "wall": 1796434615200.56,
+   "k": "interrupt-ignored",
+   "state": "frozen"
+  },
+  {
+   "t": 239237.923,
+   "wall": 1796434615575.746,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine. What",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 239415.493,
+   "wall": 1796434615753.316,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine. What does",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 239639.328,
+   "wall": 1796434615977.151,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine, what does the",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 239846.6,
+   "wall": 1796434616184.423,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine. What does that mean?",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 240994.224,
+   "wall": 1796434617332.047,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 240994.469,
+   "wall": 1796434617332.293,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine. What does that mean?",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 240995.026,
+   "wall": 1796434617332.849,
+   "k": "out-text",
+   "round": 1,
+   "seq": 24,
+   "price": 260,
+   "text": "Then we carry on. Still at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 241195.496,
+   "wall": 1796434617533.319,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 242236.146,
+   "wall": 1796434618573.969,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Then we carry on."
+   }
+  },
+  {
+   "t": 244016.289,
+   "wall": 1796434620354.112,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Still at two sixty, who will take it?"
+   }
+  },
+  {
+   "t": 244016.578,
+   "wall": 1796434620354.401,
+   "k": "phrase-played",
+   "seq": 24,
+   "kind": "clock",
+   "sinceSendMs": 3021.5
+  },
+  {
+   "t": 244016.769,
+   "wall": 1796434620354.592,
+   "k": "out-text",
+   "round": 1,
+   "seq": 25,
+   "price": 240,
+   "text": "Now at two forty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 244017.043,
+   "wall": 1796434620354.866,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 244225.355,
+   "wall": 1796434620563.178,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 245756.234,
+   "wall": 1796434622094.057,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two forty, who will take it?"
+   }
+  },
+  {
+   "t": 245756.488,
+   "wall": 1796434622094.311,
+   "k": "phrase-played",
+   "seq": 25,
+   "kind": "clock",
+   "sinceSendMs": 1739.6
+  },
+  {
+   "t": 245756.638,
+   "wall": 1796434622094.461,
+   "k": "out-text",
+   "round": 1,
+   "seq": 26,
+   "price": 220,
+   "text": "Now at two twenty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 245756.825,
+   "wall": 1796434622094.648,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 245980.384,
+   "wall": 1796434622318.207,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 247105.19,
+   "wall": 1796434623443.013,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 247105.585,
+   "wall": 1796434623443.408,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 247109.565,
+   "wall": 1796434623447.388,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two twenty, who"
+   }
+  },
+  {
+   "t": 247109.641,
+   "wall": 1796434623447.465,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at two twenty, who",
+    "durationUntilInterruptMs": 1127
+   }
+  },
+  {
+   "t": 247109.778,
+   "wall": 1796434623447.601,
+   "k": "ev-interrupt",
+   "round": 1,
+   "utterance": "Now at two twenty, who",
+   "durMs": 1127,
+   "heardPrice": 220,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 220,
+   "from": "clock"
+  },
+  {
+   "t": 247110.44,
+   "wall": 1796434623448.263,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "It's mine.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 247711.232,
+   "wall": 1796434624049.055,
+   "k": "out-text",
+   "round": 1,
+   "seq": 27,
+   "price": null,
+   "text": "Sold, at two twenty, to paddle eight thirty five. ",
+   "kind": "hammer",
+   "interruptible": false
+  },
+  {
+   "t": 247711.589,
+   "wall": 1796434624049.412,
+   "k": "round-outcome",
+   "lotNo": 2,
+   "objectId": 187197,
+   "day": "2026-12-04",
+   "teaching": false,
+   "outcome": "sold_caller",
+   "hammerPrice": 220,
+   "roomPrice": 100,
+   "heardText": "Now at two twenty, who",
+   "durationUntilInterruptMs": 1127,
+   "rule": "A2",
+   "ambiguous": false,
+   "bidChannel": "voice",
+   "bidText": "It's mine.",
+   "sentPrice": 220,
+   "tRoundStart": 213517.588308,
+   "tInterrupt": 247109.772412,
+   "tBid": 247110.483565,
+   "tSold": 247711.584482
+  },
+  {
+   "t": 247714.822,
+   "wall": 1796434624052.645,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 247714.984,
+   "wall": 1796434624052.807,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "It's mine.",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 247715.045,
+   "wall": 1796434624052.868,
+   "k": "prompt-ignored",
+   "state": "hammer"
+  },
+  {
+   "t": 248023.609,
+   "wall": 1796434624361.432,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 250256.156,
+   "wall": 1796434626593.979,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Sold, at two twenty, to paddle eight thirty five."
+   }
+  },
+  {
+   "t": 250256.36,
+   "wall": 1796434626594.183,
+   "k": "phrase-played",
+   "seq": 27,
+   "kind": "hammer",
+   "sinceSendMs": 2544.9
+  },
+  {
+   "t": 250256.629,
+   "wall": 1796434626594.452,
+   "k": "out-play",
+   "source": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+  },
+  {
+   "t": 250256.772,
+   "wall": 1796434626594.595,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 250270.913,
+   "wall": 1796434626608.736,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "mediaPlaying",
+    "value": "on"
+   }
+  },
+  {
+   "t": 251435.836,
+   "wall": 1796434627773.659,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+   }
+  },
+  {
+   "t": 251436.123,
+   "wall": 1796434627773.946,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "mediaPlaying",
+    "value": "off"
+   }
+  },
+  {
+   "t": 251656.902,
+   "wall": 1796434627994.725,
+   "k": "round-start",
+   "round": 2,
+   "lotNo": 3,
+   "objectId": 505645,
+   "ladder": [
+    500,
+    460,
+    420,
+    380,
+    340,
+    300,
+    260,
+    220,
+    180,
+    140,
+    100
+   ],
+   "roomPrice": 180,
+   "teaching": false
+  },
+  {
+   "t": 251657.261,
+   "wall": 1796434627995.084,
+   "k": "out-text",
+   "round": 2,
+   "seq": 28,
+   "price": null,
+   "text": "Lot three. Music Box, Switzerland, circa 1810. ",
+   "kind": "card",
+   "interruptible": true
+  },
+  {
+   "t": 251922.988,
+   "wall": 1796434628260.811,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 251982.183,
+   "wall": 1796434628320.006,
+   "k": "out-text",
+   "round": 2,
+   "seq": 29,
+   "price": null,
+   "text": "Picture a delicate various materials music box, once cradling lullabies in a quiet nursery. ",
+   "kind": "colour",
+   "interruptible": true
+  },
+  {
+   "t": 251982.504,
+   "wall": 1796434628320.327,
+   "k": "out-text",
+   "round": 2,
+   "seq": 30,
+   "price": null,
+   "text": "Game value, three hundred to five hundred. ",
+   "kind": "estimate",
+   "interruptible": true
+  },
+  {
+   "t": 255215.971,
+   "wall": 1796434631553.794,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Lot three. Music Box, Switzerland, circa 1810."
+   }
+  },
+  {
+   "t": 260296.489,
+   "wall": 1796434636634.312,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Picture a delicate various materials music box, once cradling lullabies in a quiet nursery."
+   }
+  },
+  {
+   "t": 262255.317,
+   "wall": 1796434638593.141,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Game value, three hundred to five hundred."
+   }
+  },
+  {
+   "t": 262255.608,
+   "wall": 1796434638593.431,
+   "k": "phrase-played",
+   "seq": 30,
+   "kind": "estimate",
+   "sinceSendMs": 10273
+  },
+  {
+   "t": 262255.71,
+   "wall": 1796434638593.533,
+   "k": "clock-start",
+   "round": 2,
+   "start": 500
+  },
+  {
+   "t": 262255.885,
+   "wall": 1796434638593.708,
+   "k": "out-text",
+   "round": 2,
+   "seq": 31,
+   "price": 500,
+   "text": "Now at five hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 262256.093,
+   "wall": 1796434638593.916,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 262488.945,
+   "wall": 1796434638826.768,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 264256.322,
+   "wall": 1796434640594.145,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at five hundred, who will take it?"
+   }
+  },
+  {
+   "t": 264256.565,
+   "wall": 1796434640594.389,
+   "k": "phrase-played",
+   "seq": 31,
+   "kind": "clock",
+   "sinceSendMs": 2000.6
+  },
+  {
+   "t": 264256.715,
+   "wall": 1796434640594.538,
+   "k": "out-text",
+   "round": 2,
+   "seq": 32,
+   "price": 460,
+   "text": "Now at four sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 264256.967,
+   "wall": 1796434640594.79,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 264487.075,
+   "wall": 1796434640824.898,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 265918.482,
+   "wall": 1796434642256.305,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 265918.66,
+   "wall": 1796434642256.483,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 265922.319,
+   "wall": 1796434642260.142,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at four sixty, who will take"
+   }
+  },
+  {
+   "t": 265922.461,
+   "wall": 1796434642260.284,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at four sixty, who will take",
+    "durationUntilInterruptMs": 1434
+   }
+  },
+  {
+   "t": 265922.599,
+   "wall": 1796434642260.422,
+   "k": "ev-interrupt",
+   "round": 2,
+   "utterance": "Now at four sixty, who will take",
+   "durMs": 1434,
+   "heardPrice": 460,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 460,
+   "from": "clock"
+  },
+  {
+   "t": 265923.258,
+   "wall": 1796434642261.081,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Uh-huh.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 266338.76,
+   "wall": 1796434642676.583,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 266338.933,
+   "wall": 1796434642676.756,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Uh-huh.",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 266339.148,
+   "wall": 1796434642676.971,
+   "k": "no-bid",
+   "why": "filler",
+   "price": 460
+  },
+  {
+   "t": 266339.328,
+   "wall": 1796434642677.151,
+   "k": "out-text",
+   "round": 2,
+   "seq": 33,
+   "price": 460,
+   "text": "No bid heard. Still at four sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 266542.714,
+   "wall": 1796434642880.538,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 267436.076,
+   "wall": 1796434643773.899,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "No bid heard."
+   }
+  },
+  {
+   "t": 269356.23,
+   "wall": 1796434645694.054,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Still at four sixty, who will take it?"
+   }
+  },
+  {
+   "t": 269356.497,
+   "wall": 1796434645694.32,
+   "k": "phrase-played",
+   "seq": 33,
+   "kind": "clock",
+   "sinceSendMs": 3017
+  },
+  {
+   "t": 269356.669,
+   "wall": 1796434645694.492,
+   "k": "out-text",
+   "round": 2,
+   "seq": 34,
+   "price": 420,
+   "text": "Now at four twenty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 269356.838,
+   "wall": 1796434645694.661,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 269571.63,
+   "wall": 1796434645909.453,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 271074.963,
+   "wall": 1796434647412.786,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 271075.287,
+   "wall": 1796434647413.11,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 271077.649,
+   "wall": 1796434647415.472,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at four twenty, who will take"
+   }
+  },
+  {
+   "t": 271077.783,
+   "wall": 1796434647415.606,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at four twenty, who will take",
+    "durationUntilInterruptMs": 1506
+   }
+  },
+  {
+   "t": 271077.944,
+   "wall": 1796434647415.767,
+   "k": "ev-interrupt",
+   "round": 2,
+   "utterance": "Now at four twenty, who will take",
+   "durMs": 1506,
+   "heardPrice": 420,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 420,
+   "from": "clock"
+  },
+  {
+   "t": 271078.591,
+   "wall": 1796434647416.414,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 271285.214,
+   "wall": 1796434647623.037,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shop",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 271568.575,
+   "wall": 1796434647906.398,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 271742.817,
+   "wall": 1796434648080.64,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout mine?",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 272832.263,
+   "wall": 1796434649170.086,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 272832.513,
+   "wall": 1796434649170.337,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Do I shout mine?",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 273179.491,
+   "wall": 1796434649517.314,
+   "k": "out-text",
+   "round": 2,
+   "seq": 35,
+   "price": null,
+   "text": "Shout \u201cmine\u201d and press any key to buy at the last price you heard. ",
+   "kind": "answer",
+   "interruptible": true
+  },
+  {
+   "t": 273179.679,
+   "wall": 1796434649517.503,
+   "k": "answer",
+   "intent": "question",
+   "provider": "groq/gpt-oss-20b",
+   "ttftMs": 326,
+   "firstSentenceMs": 347,
+   "sentences": 1
+  },
+  {
+   "t": 273179.802,
+   "wall": 1796434649517.625,
+   "k": "out-text",
+   "round": 2,
+   "seq": 36,
+   "price": 420,
+   "text": "Still at four twenty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 273425.054,
+   "wall": 1796434649762.877,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 276396.608,
+   "wall": 1796434652734.431,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Shout \u201cmine\u201d and press any key to buy at the last price you heard."
+   }
+  },
+  {
+   "t": 278115.853,
+   "wall": 1796434654453.676,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Still at four twenty, who will take it?"
+   }
+  },
+  {
+   "t": 278116.211,
+   "wall": 1796434654454.034,
+   "k": "phrase-played",
+   "seq": 36,
+   "kind": "clock",
+   "sinceSendMs": 4936.3
+  },
+  {
+   "t": 278116.451,
+   "wall": 1796434654454.274,
+   "k": "out-text",
+   "round": 2,
+   "seq": 37,
+   "price": 380,
+   "text": "Now at three eighty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 278116.692,
+   "wall": 1796434654454.515,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 278330.573,
+   "wall": 1796434654668.397,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 279865.923,
+   "wall": 1796434656203.746,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at three eighty, who will take it?"
+   }
+  },
+  {
+   "t": 279866.124,
+   "wall": 1796434656203.948,
+   "k": "phrase-played",
+   "seq": 37,
+   "kind": "clock",
+   "sinceSendMs": 1749.5
+  },
+  {
+   "t": 279866.289,
+   "wall": 1796434656204.112,
+   "k": "out-text",
+   "round": 2,
+   "seq": 38,
+   "price": 340,
+   "text": "Now at three forty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 279866.589,
+   "wall": 1796434656204.412,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 280101.273,
+   "wall": 1796434656439.096,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 281675.542,
+   "wall": 1796434658013.365,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at three forty, who will take it?"
+   }
+  },
+  {
+   "t": 281675.715,
+   "wall": 1796434658013.538,
+   "k": "phrase-played",
+   "seq": 38,
+   "kind": "clock",
+   "sinceSendMs": 1809.2
+  },
+  {
+   "t": 281675.86,
+   "wall": 1796434658013.683,
+   "k": "out-text",
+   "round": 2,
+   "seq": 39,
+   "price": 300,
+   "text": "Now at three hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 281676.023,
+   "wall": 1796434658013.846,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 281892.974,
+   "wall": 1796434658230.797,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 281963.306,
+   "wall": 1796434658301.129,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 281963.573,
+   "wall": 1796434658301.396,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 281965.734,
+   "wall": 1796434658303.557,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 72
+   }
+  },
+  {
+   "t": 281965.93,
+   "wall": 1796434658303.754,
+   "k": "ev-interrupt",
+   "round": 2,
+   "utterance": "",
+   "durMs": 72,
+   "heardPrice": 340,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 300,
+   "from": "clock"
+  },
+  {
+   "t": 281966.598,
+   "wall": 1796434658304.422,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 282567.691,
+   "wall": 1796434658905.514,
+   "k": "out-text",
+   "round": 2,
+   "seq": 40,
+   "price": null,
+   "text": "Sold, at three forty, to paddle eight thirty five. ",
+   "kind": "hammer",
+   "interruptible": false
+  },
+  {
+   "t": 282568.07,
+   "wall": 1796434658905.893,
+   "k": "round-outcome",
+   "lotNo": 3,
+   "objectId": 505645,
+   "day": "2026-12-04",
+   "teaching": false,
+   "outcome": "sold_caller",
+   "hammerPrice": 340,
+   "roomPrice": 180,
+   "heardText": "",
+   "durationUntilInterruptMs": 72,
+   "rule": "A2",
+   "ambiguous": false,
+   "bidChannel": "voice",
+   "bidText": "Mine.",
+   "sentPrice": 300,
+   "tRoundStart": 251656.887001,
+   "tInterrupt": 281965.922557,
+   "tBid": 281966.648409,
+   "tSold": 282568.064346
+  },
+  {
+   "t": 282797.523,
+   "wall": 1796434659135.346,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 282892.234,
+   "wall": 1796434659230.057,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 282892.472,
+   "wall": 1796434659230.295,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "Mine.",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 282892.516,
+   "wall": 1796434659230.339,
+   "k": "prompt-ignored",
+   "state": "hammer"
+  },
+  {
+   "t": 285135.918,
+   "wall": 1796434661473.741,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Sold, at three forty, to paddle eight thirty five."
+   }
+  },
+  {
+   "t": 285136.109,
+   "wall": 1796434661473.932,
+   "k": "phrase-played",
+   "seq": 40,
+   "kind": "hammer",
+   "sinceSendMs": 2568.1
+  },
+  {
+   "t": 285136.272,
+   "wall": 1796434661474.095,
+   "k": "out-play",
+   "source": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+  },
+  {
+   "t": 285136.527,
+   "wall": 1796434661474.35,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 285148.572,
+   "wall": 1796434661486.395,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "mediaPlaying",
+    "value": "on"
+   }
+  },
+  {
+   "t": 286315.961,
+   "wall": 1796434662653.784,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+   }
+  },
+  {
+   "t": 286316.381,
+   "wall": 1796434662654.204,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "mediaPlaying",
+    "value": "off"
+   }
+  },
+  {
+   "t": 286537.221,
+   "wall": 1796434662875.044,
+   "k": "out-text",
+   "round": 2,
+   "seq": 41,
+   "price": null,
+   "text": "That's the saleroom for today, paddle eight thirty five. You bought three lots today. Tomorrow's lots open at nine, Eastern. Goodbye. ",
+   "kind": "close",
+   "interruptible": false
+  },
+  {
+   "t": 286769.707,
+   "wall": 1796434663107.53,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 289416.189,
+   "wall": 1796434665754.012,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "That's the saleroom for today, paddle eight thirty five."
+   }
+  },
+  {
+   "t": 290915.664,
+   "wall": 1796434667253.487,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " You bought three lots today."
+   }
+  },
+  {
+   "t": 293615.758,
+   "wall": 1796434669953.581,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Tomorrow's lots open at nine, Eastern. Goodbye."
+   }
+  },
+  {
+   "t": 293615.912,
+   "wall": 1796434669953.735,
+   "k": "phrase-played",
+   "seq": 41,
+   "kind": "close",
+   "sinceSendMs": 7078.3
+  },
+  {
+   "t": 293616.061,
+   "wall": 1796434669953.885,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 294015.942,
+   "wall": 1796434670353.766,
+   "k": "out-end",
+   "reason": "complete",
+   "lots": 3,
+   "won": 3
+  },
+  {
+   "t": 295082.583,
+   "wall": 1796434671420.407,
+   "k": "connect-action",
+   "params": {
+    "ApiVersion": "2010-04-01",
+    "Called": "",
+    "CallStatus": "in-progress",
+    "HandoffData": "{\"lots\":3,\"won\":3,\"reason\":\"complete\"}",
+    "From": "client:paddle-bench",
+    "Direction": "inbound",
+    "AccountSid": "AC[account]",
+    "ApplicationSid": "AP[app]",
+    "SessionDuration": "129",
+    "Caller": "client:paddle-bench",
+    "SessionStatus": "ended",
+    "CallSid": "CA02e24dc3fed9519f209a709c008151c5",
+    "To": "",
+    "SessionId": "VX4a3eebd1cf93410c3f0074980c9868e2"
+   }
+  },
+  {
+   "t": 295131.293,
+   "wall": 1796434671469.117,
+   "k": "call-status",
+   "params": {
+    "ApiVersion": "2010-04-01",
+    "Called": "",
+    "CallStatus": "completed",
+    "Duration": "3",
+    "From": "client:paddle-bench",
+    "Direction": "inbound",
+    "CallDuration": "130",
+    "Timestamp": "Sat, 05 Dec 2026 01:37:51 +0000",
+    "AccountSid": "AC[account]",
+    "CallbackSource": "call-progress-events",
+    "ApplicationSid": "AP[app]",
+    "Caller": "client:paddle-bench",
+    "SequenceNumber": "0",
+    "CallSid": "CA02e24dc3fed9519f209a709c008151c5",
+    "To": ""
+   }
+  },
+  {
+   "t": 299482.679,
+   "wall": 1796434675820.502,
+   "k": "recording-status",
+   "params": {
+    "RecordingSource": "StartCallRecordingAPI",
+    "RecordingTrack": "both",
+    "RecordingSid": "REc9df3058d996b1c6b12bf8c677ed44fe",
+    "RecordingUrl": "https://api.twilio.com/2010-04-01/Accounts/AC[account]/Recordings/REc9df3058d996b1c6b12bf8c677ed44fe",
+    "RecordingStatus": "completed",
+    "RecordingChannels": "2",
+    "ErrorCode": "0",
+    "CallSid": "CA02e24dc3fed9519f209a709c008151c5",
+    "RecordingStartTime": "Sat, 05 Dec 2026 01:35:42 +0000",
+    "AccountSid": "AC[account]",
+    "RecordingDuration": "130"
+   }
+  },
+  {
+   "t": 300058.856,
+   "wall": 1796434676396.679,
+   "k": "ws-close",
+   "code": 1000,
+   "reason": "Closing websocket session"
+  }
+ ]
+}

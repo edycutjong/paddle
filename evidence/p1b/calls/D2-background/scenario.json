@@ -1,0 +1,50 @@
+{
+ "scenario": {
+  "name": "D2-background",
+  "params": {
+   "catalogue": "demo",
+   "cap": "120"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1200,
+    "do": "talk20",
+    "price": 300,
+    "note": "item 13d: 20 s of continuous background speech from the first clock phrase; the lot must still end in SOLD or a room sale (6 s frozen ceiling)"
+   }
+  ],
+  "maxMs": 150000
+ },
+ "sid": "CAfda95a106cba9065d449f9158d2526f8",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 13d: 20 s of continuous background speech from the first clock phrase; the lot must still end in SOLD or a room sale (6 s frozen ceiling)",
+   "do": "talk20",
+   "triggerWall": 1796435201508.557,
+   "targetWall": 1796435202708.557,
+   "firedWall": 1796435202716,
+   "lateMs": 7
+  }
+ ],
+ "stepsFired": 1,
+ "stepsTotal": 1,
+ "browserLog": [
+  [
+   1749,
+   "accept"
+  ],
+  [
+   26494.39999999106,
+   "clip",
+   "talk20",
+   26494.39999999106
+  ],
+  [
+   136399.39999999106,
+   "disconnect"
+  ]
+ ]
+}

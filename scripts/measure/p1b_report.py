@@ -86,21 +86,33 @@ def one(d):
         k = o['lotNo'] - 1
         rt = [r for r in texts if r['round'] == k]
         clock = [r for r in rt if r['kind'] == 'clock']
-        end = next((r for r in rt if r['kind'] in ('hammer', 'room')), None)
+        end = next((r for r in rt if r['kind'] in ('hammer', 'tie', 'room')), None)
         if not clock or not end: continue
         lo, hi = rec(clock[0]['t']) - .1, rec(end['t']) + .25
         prices = sorted({r['price'] for r in clock}, reverse=True)
         seq = [wd for wd in W if lo <= wd[1] <= hi]
-        toks = ' '.join(wd[0] for wd in seq).split()
+        toks, tend = [], []  # tokens, and the end time of the Whisper word each came from
+        for wd in seq:
+            for t in wd[0].split(): toks.append(t); tend.append(wd[2])
+        # Whisper completes a word an interrupt cut: real call T04's agent audio stopped 0.53 s into "Now at two twenty"
+        # (CR's tokensPlayed: "Now at two ") and Whisper still wrote "at $220,000.". Whisper alone cannot judge a price
+        # cut at its tail, so a price whose word ends within 150 ms of the end of its agent audio segment is a BOUNDARY
+        # price: the plain truth keeps it (P0c's definition), and only an A2+tie sale is adjudicated without it.
+        def near_end(i):
+            seg = next((a for a in A if a[0] - .05 <= tend[i] <= a[1] + .05), None)
+            return seg is not None and seg[1] - tend[i] < .15
         heard = []  # (index, price) of every complete sent price in the window, by spoken words or digits
         for p in prices:
             # Whisper writes a price as words ("one eighty"), digits ("180") or dollars ("$1.80" -> "1 80")
             forms = [price_words(p).split(), [str(p)]]
             if p >= 100 and p % 100: forms.append([str(p // 100), f'{p % 100:02d}'])
             for i in range(len(toks)):
-                if any(toks[i:i + len(f)] == f for f in forms): heard.append((i, p))
+                f = next((f for f in forms if toks[i:i + len(f)] == f), None)
+                if f: heard.append((i, p, near_end(i + len(f) - 1)))
         heard.sort()
         truth = heard[-1][1] if heard else None
+        full = [h for h in heard if not h[2]]  # prices the audio carried on after
+        truth_full = full[-1][1] if full else None
         row = dict(call=sc['sid'][-6:], lot=o['lotNo'], outcome=o['outcome'], hammer=o['hammerPrice'], room=o['roomPrice'], rule=o['rule'],
                    ambiguous=o['ambiguous'], channel=o['bidChannel'], heard_text=o['heardText'], sent_price=o['sentPrice'], truth=truth,
                    whisper=' '.join(toks)[-140:])
@@ -109,13 +121,19 @@ def one(d):
             row['error_steps'] = round((o['hammerPrice'] - truth) / step) if step else None
             row['exact'] = o['hammerPrice'] == truth
             # A2+tie: the caller interrupted while the NEXT price was half-spoken; the rule gives them that lower price.
-            # Correct when the hammer is the price right after the last complete one, and Whisper caught its first word.
-            if o['rule'] == 'A2+tie' and truth in prices and prices.index(truth) + 1 < len(prices):
-                nxt = prices[prices.index(truth) + 1]
-                last_full = max(i for i, p in heard if p == truth)
-                w1 = price_words(nxt).split()[0]
-                row['tie_ok'] = o['hammerPrice'] == nxt and any(toks[j] == 'at' and toks[j + 1] == w1 for j in range(last_full + 1, len(toks) - 1))
-            row['correct'] = row['exact'] or row.get('tie_ok', False)
+            # Genuine when the plain truth is a boundary price (audio cut at its tail), the last price the audio carried
+            # on after is one step above the hammer, and the cut phrase started that next price ("at" + its first word).
+            if o['rule'] == 'A2+tie':
+                if heard and heard[-1][2] and truth_full in prices and prices.index(truth_full) + 1 < len(prices) \
+                        and o['hammerPrice'] == prices[prices.index(truth_full) + 1]:
+                    nxt = o['hammerPrice']; w1 = price_words(nxt).split()[0]
+                    last_full = max(i for i, p, c in heard if p == truth_full and not c)
+                    row['tie_ok'] = any(toks[j] == 'at' and toks[j + 1] in (w1, str(nxt), str(nxt // 100)) for j in range(last_full + 1, len(toks) - 1))
+                    row['truth_full'] = truth_full
+                    row.pop('exact'); row.pop('error_steps', None)  # Whisper's completed word is not the truth here
+                elif o['hammerPrice'] == truth:
+                    row['tie_flag_on_exact'] = True  # pre-c8b5562: right price, wrong label ("Still at two" read as a tie)
+            row['correct'] = row.get('exact', False) or row.get('tie_ok', False)
         sales.append(row)
     steps = []
     for f in sc['fired']:
@@ -139,7 +157,7 @@ def one(d):
                 r['mine_capture_ms'] = round(fm['t'] - t_on) if fm else None
                 # bid -> SOLD: caller onset -> onset of the first agent audio after the hammer line was sent (what the
                 # caller hears as the sale: the gavel or "Sold"). Includes the bid matcher's confirmation wait.
-                hm = next((q for q in texts if q['kind'] == 'hammer' and t_on - 200 <= q['t'] <= t_on + 5000), None)
+                hm = next((q for q in texts if q['kind'] in ('hammer', 'tie') and t_on - 200 <= q['t'] <= t_on + 5000), None)
                 if hm:
                     ha = next((a for a in A if a[0] >= rec(hm['t']) - .05), None)
                     if ha: r['bid_to_sold_ms'] = round((ha[0] - onset) * 1000)
@@ -179,14 +197,16 @@ stop_all = [s['stop_ms'] for s in steps if 'stop_ms' in s]
 cap = [s['mine_capture_ms'] for s in steps if s.get('mine_capture_ms') is not None]
 bids_voice = [s for s in steps if s['clip'] in BID and s.get('onset_rec') is not None]
 gap = [s['turn_gap_ms'] for s in steps if 'turn_gap_ms' in s]
-exact = sum(s['exact'] for s in truthed)
+exact_rows = [s for s in truthed if 'exact' in s]  # genuine ties are judged by tie_ok instead
+exact = sum(s['exact'] for s in exact_rows)
 summary = dict(
     calls=len(calls), caller_sales=len(sales), sales_with_audio_truth=len(truthed),
-    heard_price_exact=dict(k=exact, n=len(truthed), wilson95=wilson(exact, len(truthed))),
+    heard_price_exact=dict(k=exact, n=len(exact_rows), wilson95=wilson(exact, len(exact_rows))),
     heard_price_correct=dict(k=sum(s['correct'] for s in truthed), n=len(truthed), wilson95=wilson(sum(s['correct'] for s in truthed), len(truthed)),
                              note='exact, or a genuine tie sold at the half-heard next price (rule A2+tie)'),
     tie_to_bidder=dict(k=sum(1 for s in truthed if s.get('tie_ok')), n=sum(1 for s in truthed if 'tie_ok' in s)),
-    heard_price_by_rule={r: dict(k=sum(s['exact'] for s in truthed if s['rule'] == r), n=sum(1 for s in truthed if s['rule'] == r)) for r in sorted({s['rule'] for s in truthed})},
+    tie_flag_on_exact_sale=sum(1 for s in truthed if s.get('tie_flag_on_exact')),
+    heard_price_by_rule={r: dict(k=sum(s['correct'] for s in truthed if s['rule'] == r), n=sum(1 for s in truthed if s['rule'] == r)) for r in sorted({s['rule'] for s in truthed})},
     overcharge=dict(k=sum(1 for s in truthed if s.get('error_steps', 0) and s['error_steps'] > 0), n=len(truthed)),
     max_abs_error_steps=max([abs(s['error_steps']) for s in truthed if s.get('error_steps') is not None], default=None),
     sent_ne_heard=dict(k=sum(1 for s in sales if s['sent_price'] is not None and s['sent_price'] != s['hammer']), n=len(sales)),

@@ -1,0 +1,205 @@
+{
+ "scenario": {
+  "name": "B-recovery",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1400,
+    "do": "dtmf:1",
+    "price": 220,
+    "note": "item 5 keypad"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 1100,
+    "do": "uh-huh",
+    "price": 260,
+    "note": "item 6 backchannel"
+   },
+   {
+    "lot": 2,
+    "on": "still",
+    "after": 1300,
+    "do": "haggle",
+    "note": "item 8 haggle"
+   },
+   {
+    "lot": 2,
+    "on": "still",
+    "after": 1300,
+    "do": "mine3",
+    "note": "bid after the haggle"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 1200,
+    "do": "say-mine",
+    "price": 420,
+    "note": "item 16"
+   },
+   {
+    "lot": 3,
+    "on": "still",
+    "after": 1200,
+    "do": "shout-mine",
+    "note": "item 16"
+   },
+   {
+    "lot": 3,
+    "on": "still",
+    "after": 1200,
+    "do": "mine-mean",
+    "note": "item 16"
+   },
+   {
+    "lot": 3,
+    "on": "still",
+    "after": 1300,
+    "do": "cough",
+    "note": "item 6 cough"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA7e4c489ae1f1234bb22486a95777db03",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 5 keypad",
+   "do": "dtmf:1",
+   "triggerWall": 1796432235204.589,
+   "targetWall": 1796432236604.589,
+   "firedWall": 1796432236614,
+   "lateMs": 9
+  },
+  {
+   "step": 1,
+   "note": "item 6 backchannel",
+   "do": "uh-huh",
+   "triggerWall": 1796432264704.753,
+   "targetWall": 1796432265804.753,
+   "firedWall": 1796432265806,
+   "lateMs": 1
+  },
+  {
+   "step": 2,
+   "note": "item 8 haggle",
+   "do": "haggle",
+   "triggerWall": 1796432267528.036,
+   "targetWall": 1796432268828.036,
+   "firedWall": 1796432268833,
+   "lateMs": 5
+  },
+  {
+   "step": 3,
+   "note": "bid after the haggle",
+   "do": "mine3",
+   "triggerWall": 1796432272187.989,
+   "targetWall": 1796432273487.989,
+   "firedWall": 1796432273490,
+   "lateMs": 2
+  },
+  {
+   "step": 4,
+   "note": "item 16",
+   "do": "say-mine",
+   "triggerWall": 1796432300924.885,
+   "targetWall": 1796432302124.885,
+   "firedWall": 1796432302127,
+   "lateMs": 2
+  },
+  {
+   "step": 5,
+   "note": "item 16",
+   "do": "shout-mine",
+   "triggerWall": 1796432304159.255,
+   "targetWall": 1796432305359.255,
+   "firedWall": 1796432305364,
+   "lateMs": 5
+  },
+  {
+   "step": 6,
+   "note": "item 16",
+   "do": "mine-mean",
+   "triggerWall": 1796432309589.392,
+   "targetWall": 1796432310789.392,
+   "firedWall": 1796432310793,
+   "lateMs": 4
+  },
+  {
+   "step": 7,
+   "note": "item 6 cough",
+   "do": "cough",
+   "triggerWall": 1796432313331.815,
+   "targetWall": 1796432314631.815,
+   "firedWall": 1796432314633,
+   "lateMs": 1
+  }
+ ],
+ "stepsFired": 8,
+ "stepsTotal": 8,
+ "browserLog": [
+  [
+   1692.7000000029802,
+   "accept"
+  ],
+  [
+   33398.10000000894,
+   "digit",
+   "1",
+   33398.10000000894
+  ],
+  [
+   62590.10000000894,
+   "clip",
+   "uh-huh",
+   62590.10000000894
+  ],
+  [
+   65617.60000000894,
+   "clip",
+   "haggle",
+   65617.60000000894
+  ],
+  [
+   70273.70000000298,
+   "clip",
+   "mine3",
+   70273.60000000894
+  ],
+  [
+   98909.90000000596,
+   "clip",
+   "say-mine",
+   98909.90000000596
+  ],
+  [
+   102148.20000000298,
+   "clip",
+   "shout-mine",
+   102148.20000000298
+  ],
+  [
+   107576.70000000298,
+   "clip",
+   "mine-mean",
+   107576.60000000894
+  ],
+  [
+   111416.79999999702,
+   "clip",
+   "cough",
+   111416.79999999702
+  ],
+  [
+   148094.40000000596,
+   "disconnect"
+  ]
+ ]
+}

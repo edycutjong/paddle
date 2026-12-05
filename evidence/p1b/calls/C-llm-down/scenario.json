@@ -1,0 +1,114 @@
+{
+ "scenario": {
+  "name": "C-llm-down",
+  "params": {
+   "catalogue": "demo",
+   "llm": "bad"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1200,
+    "do": "made-of",
+    "price": 260,
+    "note": "item 11 question with the model down"
+   },
+   {
+    "lot": 1,
+    "on": "still",
+    "after": 1200,
+    "do": "mine",
+    "note": "item 11 sale with the model down"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 700,
+    "do": "its-mine",
+    "price": 280
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 800,
+    "do": "mine2",
+    "price": 460
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA0e204318671085926dbe6f86ceb717a2",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 11 question with the model down",
+   "do": "made-of",
+   "triggerWall": 1796432893949.485,
+   "targetWall": 1796432895149.485,
+   "firedWall": 1796432895155,
+   "lateMs": 6
+  },
+  {
+   "step": 1,
+   "note": "item 11 sale with the model down",
+   "do": "mine",
+   "triggerWall": 1796432898275.842,
+   "targetWall": 1796432899475.842,
+   "firedWall": 1796432899478,
+   "lateMs": 2
+  },
+  {
+   "step": 2,
+   "do": "its-mine",
+   "triggerWall": 1796432912008.507,
+   "targetWall": 1796432912708.507,
+   "firedWall": 1796432912709,
+   "lateMs": 0
+  },
+  {
+   "step": 3,
+   "do": "mine2",
+   "triggerWall": 1796432925069.552,
+   "targetWall": 1796432925869.552,
+   "firedWall": 1796432925872,
+   "lateMs": 2
+  }
+ ],
+ "stepsFired": 4,
+ "stepsTotal": 4,
+ "browserLog": [
+  [
+   1734.7000000029802,
+   "accept"
+  ],
+  [
+   24227.40000000596,
+   "clip",
+   "made-of",
+   24227.40000000596
+  ],
+  [
+   28550.70000000298,
+   "clip",
+   "mine",
+   28550.70000000298
+  ],
+  [
+   41781.70000000298,
+   "clip",
+   "its-mine",
+   41781.70000000298
+  ],
+  [
+   54944.5,
+   "clip",
+   "mine2",
+   54944.5
+  ],
+  [
+   68592.29999999702,
+   "disconnect"
+  ]
+ ]
+}

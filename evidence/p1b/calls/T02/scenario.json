@@ -1,0 +1,95 @@
+{
+ "scenario": {
+  "name": "T02",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "nth": 3,
+    "after": 60,
+    "do": "mine",
+    "note": "item 4: bid fired 60 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "nth": 3,
+    "after": 180,
+    "do": "mine",
+    "note": "item 4: bid fired 180 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "nth": 3,
+    "after": 300,
+    "do": "mine",
+    "note": "item 4: bid fired 300 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price"
+   }
+  ],
+  "maxMs": 200000
+ },
+ "sid": "CA90080a341149ccbf88f5f0e70890c94d",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 4: bid fired 60 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+   "do": "mine",
+   "triggerWall": 1796435451499.366,
+   "targetWall": 1796435451559.366,
+   "firedWall": 1796435451662,
+   "lateMs": 103
+  },
+  {
+   "step": 1,
+   "note": "item 4: bid fired 180 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+   "do": "mine",
+   "triggerWall": 1796435473839.625,
+   "targetWall": 1796435474019.625,
+   "firedWall": 1796435474024,
+   "lateMs": 4
+  },
+  {
+   "step": 2,
+   "note": "item 4: bid fired 300 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+   "do": "mine",
+   "triggerWall": 1796435495359.894,
+   "targetWall": 1796435495659.894,
+   "firedWall": 1796435495850,
+   "lateMs": 190
+  }
+ ],
+ "stepsFired": 3,
+ "stepsTotal": 3,
+ "browserLog": [
+  [
+   1703.800000011921,
+   "accept"
+  ],
+  [
+   30226.70000000298,
+   "clip",
+   "mine",
+   30226.70000000298
+  ],
+  [
+   52588.90000000596,
+   "clip",
+   "mine",
+   52588.80000001192
+  ],
+  [
+   74414.70000000298,
+   "clip",
+   "mine",
+   74414.70000000298
+  ],
+  [
+   88480,
+   "disconnect"
+  ]
+ ]
+}

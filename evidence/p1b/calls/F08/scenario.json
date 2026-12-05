@@ -1,0 +1,164 @@
+{
+ "scenario": {
+  "name": "F08",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1100,
+    "do": "hmm",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 950,
+    "do": "mine3",
+    "nth": 6,
+    "note": "bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 900,
+    "do": "mind",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 950,
+    "do": "its-mine",
+    "nth": 4,
+    "note": "bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 1300,
+    "do": "cough",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 450,
+    "do": "mine2",
+    "nth": 4,
+    "note": "bid trial"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA041762c5e29f109df57a8eed6287c8ef",
+ "fired": [
+  {
+   "step": 0,
+   "note": "non-bid trial",
+   "do": "hmm",
+   "triggerWall": 1796433919846.317,
+   "targetWall": 1796433920946.317,
+   "firedWall": 1796433920948,
+   "lateMs": 2
+  },
+  {
+   "step": 1,
+   "note": "bid trial",
+   "do": "mine3",
+   "triggerWall": 1796433927666.939,
+   "targetWall": 1796433928616.939,
+   "firedWall": 1796433928618,
+   "lateMs": 1
+  },
+  {
+   "step": 2,
+   "note": "non-bid trial",
+   "do": "mind",
+   "triggerWall": 1796433949086.789,
+   "targetWall": 1796433949986.789,
+   "firedWall": 1796433949987,
+   "lateMs": 0
+  },
+  {
+   "step": 3,
+   "note": "bid trial",
+   "do": "its-mine",
+   "triggerWall": 1796433958706.705,
+   "targetWall": 1796433959656.705,
+   "firedWall": 1796433959657,
+   "lateMs": 0
+  },
+  {
+   "step": 4,
+   "note": "non-bid trial",
+   "do": "cough",
+   "triggerWall": 1796433980326.42,
+   "targetWall": 1796433981626.42,
+   "firedWall": 1796433981628,
+   "lateMs": 2
+  },
+  {
+   "step": 5,
+   "note": "bid trial",
+   "do": "mine2",
+   "triggerWall": 1796433984526.276,
+   "targetWall": 1796433984976.276,
+   "firedWall": 1796433984978,
+   "lateMs": 2
+  }
+ ],
+ "stepsFired": 6,
+ "stepsTotal": 6,
+ "browserLog": [
+  [
+   1711,
+   "accept"
+  ],
+  [
+   29756,
+   "clip",
+   "hmm",
+   29756
+  ],
+  [
+   37426.70000000298,
+   "clip",
+   "mine3",
+   37426.70000000298
+  ],
+  [
+   58795,
+   "clip",
+   "mind",
+   58795
+  ],
+  [
+   68465.59999999404,
+   "clip",
+   "its-mine",
+   68465.59999999404
+  ],
+  [
+   90435.79999999702,
+   "clip",
+   "cough",
+   90435.79999999702
+  ],
+  [
+   93785.90000000596,
+   "clip",
+   "mine2",
+   93785.90000000596
+  ],
+  [
+   107276.09999999404,
+   "disconnect"
+  ]
+ ]
+}

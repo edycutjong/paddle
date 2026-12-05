@@ -1,0 +1,5387 @@
+{
+ "summary": {
+  "calls": 28,
+  "caller_sales": 65,
+  "sales_with_audio_truth": 65,
+  "heard_price_exact": {
+   "k": 64,
+   "n": 64,
+   "wilson95": [
+    0.943,
+    1.0
+   ]
+  },
+  "heard_price_correct": {
+   "k": 65,
+   "n": 65,
+   "wilson95": [
+    0.944,
+    1.0
+   ],
+   "note": "exact, or a genuine tie sold at the half-heard next price (rule A2+tie)"
+  },
+  "tie_to_bidder": {
+   "k": 1,
+   "n": 1
+  },
+  "tie_flag_on_exact_sale": 2,
+  "heard_price_by_rule": {
+   "A2": {
+    "k": 62,
+    "n": 62
+   },
+   "A2+tie": {
+    "k": 3,
+    "n": 3
+   }
+  },
+  "overcharge": {
+   "k": 0,
+   "n": 65
+  },
+  "max_abs_error_steps": 0,
+  "sent_ne_heard": {
+   "k": 25,
+   "n": 65
+  },
+  "false_sold": {
+   "k": 3,
+   "n": 71
+  },
+  "stop_latency_bid_ms": {
+   "n": 55,
+   "p50": 510.0,
+   "p90": 742.0,
+   "p95": 812.0,
+   "min": 20,
+   "max": 890
+  },
+  "stop_latency_all_clips_ms": {
+   "n": 117,
+   "p50": 530.0,
+   "p90": 750.0,
+   "p95": 840.0,
+   "min": 20,
+   "max": 1480
+  },
+  "mine_capture_ms": {
+   "n": 61,
+   "p50": 689.0,
+   "p90": 817.0,
+   "p95": 901.0,
+   "min": 461,
+   "max": 1854
+  },
+  "mine_capture_within_1200": {
+   "k": 59,
+   "n": 62
+  },
+  "question_turn_gap_ms": {
+   "n": 13,
+   "p50": 1290.0,
+   "p90": 2092.0,
+   "p95": 2238.0,
+   "min": 960,
+   "max": 2280
+  },
+  "bid_to_sold_ms": {
+   "n": 61,
+   "p50": 1290.0,
+   "p90": 1700.0,
+   "p95": 1790.0,
+   "min": 1010,
+   "max": 6790
+  },
+  "llm_ttft_ms": {
+   "n": 52,
+   "p50": 287.0,
+   "p90": 387.6,
+   "p95": 451.9,
+   "min": 122,
+   "max": 633
+  },
+  "llm_answers": [
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 215,
+    "firstSentenceMs": 225
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 187,
+    "firstSentenceMs": 196
+   },
+   {
+    "intent": "haggle",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 464,
+    "firstSentenceMs": 492
+   },
+   {
+    "intent": "unclear",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 187,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "unclear",
+    "provider": null,
+    "ttftMs": 335,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 210,
+    "firstSentenceMs": 316
+   },
+   {
+    "intent": "question",
+    "provider": null,
+    "ttftMs": null,
+    "firstSentenceMs": 1552
+   },
+   {
+    "intent": "unclear",
+    "provider": null,
+    "ttftMs": null,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "chatter",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 347,
+    "firstSentenceMs": 365
+   },
+   {
+    "intent": "unclear",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 442,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "unclear",
+    "provider": null,
+    "ttftMs": 336,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "chatter",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 633,
+    "firstSentenceMs": 635
+   },
+   {
+    "intent": "haggle",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 269,
+    "firstSentenceMs": 292
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 171,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 182,
+    "firstSentenceMs": 202
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 239,
+    "firstSentenceMs": 242
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 410,
+    "firstSentenceMs": 413
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 338,
+    "firstSentenceMs": 347
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 212,
+    "firstSentenceMs": 234
+   },
+   {
+    "intent": "unclear",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 190,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 290,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 516,
+    "firstSentenceMs": 517
+   },
+   {
+    "intent": "unclear",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 342,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 186,
+    "firstSentenceMs": 205
+   },
+   {
+    "intent": "chatter",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 180,
+    "firstSentenceMs": 199
+   },
+   {
+    "intent": "chatter",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 122,
+    "firstSentenceMs": 158
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 316,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 303,
+    "firstSentenceMs": 304
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 285,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 277,
+    "firstSentenceMs": 287
+   },
+   {
+    "intent": "question",
+    "provider": null,
+    "ttftMs": 357,
+    "firstSentenceMs": 390
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 160,
+    "firstSentenceMs": 254
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 340,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "haggle",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 290,
+    "firstSentenceMs": 291
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 180,
+    "firstSentenceMs": 202
+   },
+   {
+    "intent": "chatter",
+    "provider": null,
+    "ttftMs": 340,
+    "firstSentenceMs": 1846
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 338,
+    "firstSentenceMs": 363
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 310,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 326,
+    "firstSentenceMs": 347
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 262,
+    "firstSentenceMs": 279
+   },
+   {
+    "intent": "unclear",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 208,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 224,
+    "firstSentenceMs": 244
+   },
+   {
+    "intent": "unclear",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 161,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 391,
+    "firstSentenceMs": 419
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 289,
+    "firstSentenceMs": 317
+   },
+   {
+    "intent": "haggle",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 225,
+    "firstSentenceMs": 321
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 355,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 160,
+    "firstSentenceMs": 183
+   },
+   {
+    "intent": "unclear",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 163,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 298,
+    "firstSentenceMs": 308
+   },
+   {
+    "intent": "question",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 232,
+    "firstSentenceMs": 249
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 302,
+    "firstSentenceMs": null
+   },
+   {
+    "intent": "haggle",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 273,
+    "firstSentenceMs": 326
+   },
+   {
+    "intent": "leave",
+    "provider": "groq/gpt-oss-20b",
+    "ttftMs": 292,
+    "firstSentenceMs": null
+   }
+  ],
+  "pace_fallbacks": 22,
+  "voice": "synthetic (macOS say voices Samantha/Daniel/Karen) over the Voice JS SDK path; no PSTN hop; no human voice"
+ },
+ "calls": [
+  {
+   "call": "CA04cb38c67c0918e2ec022d4722e69d1e",
+   "name": "A-core",
+   "release": 7,
+   "offset_fit": {
+    "offset_s": -168.6372,
+    "n": 25
+   },
+   "sales": [
+    {
+     "call": "e69d1e",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 180,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "",
+     "sent_price": 140,
+     "truth": 180,
+     "whisper": "now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 7
+    },
+    {
+     "call": "e69d1e",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 240,
+     "room": 100,
+     "rule": "A2+tie",
+     "ambiguous": true,
+     "channel": "voice",
+     "heard_text": "Still at two",
+     "sent_price": 240,
+     "truth": 240,
+     "whisper": "will take it now at 280 who will take it now at 260 who will take it now at 240 who will take it it dates from 19th century still at 240 you",
+     "error_steps": 0,
+     "exact": true,
+     "tie_flag_on_exact": true,
+     "correct": true,
+     "release": 7
+    },
+    {
+     "call": "e69d1e",
+     "lot": 3,
+     "outcome": "sold_room",
+     "hammer": 180,
+     "room": 180,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 180,
+     "whisper": "340 who will take it now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it nothing",
+     "release": 7
+    }
+   ],
+   "steps": [
+    {
+     "call": "e69d1e",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 3 clean sale",
+     "fired_late_ms": 3,
+     "onset_rec": 32.49,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 80,
+     "first_partial_ms": 509,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 509,
+     "bid_to_sold_ms": 1070,
+     "interrupt_after_onset_ms": 509,
+     "heard_price": 180,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 7
+    },
+    {
+     "call": "e69d1e",
+     "step": 1,
+     "lot": 2,
+     "clip": "how-old",
+     "note": "item 7 question",
+     "fired_late_ms": 3,
+     "onset_rec": 55.22,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 190,
+     "first_partial_ms": 576,
+     "first_partial": "How old",
+     "turn_gap_ms": 960,
+     "interrupt_after_onset_ms": 575,
+     "heard_price": 240,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "e69d1e",
+     "step": 2,
+     "lot": 2,
+     "clip": "mine2",
+     "note": "item 7b mine during the answer",
+     "fired_late_ms": 1,
+     "onset_rec": 57.25,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 840,
+     "first_partial_ms": 1629,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 1629,
+     "bid_to_sold_ms": 6590,
+     "interrupt_after_onset_ms": 1628,
+     "heard_price": 240,
+     "rule": "A2+tie",
+     "sale_after": true,
+     "release": 7
+    }
+   ],
+   "events": {
+    "ev-interrupt": 3
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 2
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 215,
+     "firstSentenceMs": 225
+    }
+   ]
+  },
+  {
+   "call": "CA3c67ff9ea8640fb8a9795223efc519eb",
+   "name": "A-core",
+   "release": 5,
+   "offset_fit": {
+    "offset_s": -17.9811,
+    "n": 14
+   },
+   "sales": [
+    {
+     "call": "c519eb",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at",
+     "sent_price": 180,
+     "truth": 220,
+     "whisper": "ory of henry l phillips 1944 game value 600 800 now at 300 who will take it now at 260 who will take it now at 220 who will take it now sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 5
+    },
+    {
+     "call": "c519eb",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 240,
+     "room": 100,
+     "rule": "A2+tie",
+     "ambiguous": true,
+     "channel": "voice",
+     "heard_text": "Still at two ",
+     "sent_price": 240,
+     "truth": 240,
+     "whisper": "will take it now at 280 who will take it now at 260 who will take it now at 240 who will take it it dates from 19th century still at 240 you",
+     "error_steps": 0,
+     "exact": true,
+     "tie_flag_on_exact": true,
+     "correct": true,
+     "release": 5
+    },
+    {
+     "call": "c519eb",
+     "lot": 3,
+     "outcome": "sold_room",
+     "hammer": 180,
+     "room": 180,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 180,
+     "whisper": "340 who will take it now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it nothing",
+     "release": 5
+    }
+   ],
+   "steps": [
+    {
+     "call": "c519eb",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 3 clean sale",
+     "fired_late_ms": 5,
+     "onset_rec": 33.56,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 420,
+     "first_partial_ms": 488,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 488,
+     "bid_to_sold_ms": 1040,
+     "interrupt_after_onset_ms": 487,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 5
+    },
+    {
+     "call": "c519eb",
+     "step": 1,
+     "lot": 2,
+     "clip": "how-old",
+     "note": "item 7 question",
+     "fired_late_ms": 4,
+     "onset_rec": 62.3,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 560,
+     "first_partial_ms": 612,
+     "first_partial": "How old",
+     "turn_gap_ms": 1260,
+     "interrupt_after_onset_ms": 612,
+     "heard_price": 240,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 5
+    },
+    {
+     "call": "c519eb",
+     "step": 2,
+     "lot": 2,
+     "clip": "mine2",
+     "note": "item 7b mine during the answer",
+     "fired_late_ms": 2,
+     "onset_rec": 64.61,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 860,
+     "first_partial_ms": 1854,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 1854,
+     "bid_to_sold_ms": 6790,
+     "interrupt_after_onset_ms": 1853,
+     "heard_price": 240,
+     "rule": "A2+tie",
+     "sale_after": true,
+     "release": 5
+    }
+   ],
+   "events": {
+    "ev-interrupt": 3
+   },
+   "pace_fallbacks": 11,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 2
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 187,
+     "firstSentenceMs": 196
+    }
+   ]
+  },
+  {
+   "call": "CA7e4c489ae1f1234bb22486a95777db03",
+   "name": "B-recovery",
+   "release": 7,
+   "offset_fit": {
+    "offset_s": -8.3936,
+    "n": 28
+   },
+   "sales": [
+    {
+     "call": "77db03",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "dtmf",
+     "heard_text": "Now at two twenty, who will take",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "now at 300 who will take it now at 260 who will take it now at 220 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "I\u2019m afraid the clock dictates",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 280 who will take it now at 260 who will no bid heard shout the i m afraid the clock dictates the price",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "lot": 3,
+     "outcome": "sold_room",
+     "hammer": 180,
+     "room": 180,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 180,
+     "whisper": "340 who will take it now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it nothing",
+     "release": 7
+    }
+   ],
+   "steps": [
+    {
+     "call": "77db03",
+     "step": 0,
+     "lot": 1,
+     "clip": "dtmf:1",
+     "note": "item 5 keypad",
+     "fired_late_ms": 9,
+     "onset_rec": null,
+     "sale_after": true,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "step": 1,
+     "lot": 2,
+     "clip": "uh-huh",
+     "note": "item 6 backchannel",
+     "fired_late_ms": 1,
+     "onset_rec": 60.71,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 750,
+     "first_partial_ms": 767,
+     "first_partial": "Uh-huh.",
+     "interrupt_after_onset_ms": 766,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "step": 2,
+     "lot": 2,
+     "clip": "haggle",
+     "note": "item 8 haggle",
+     "fired_late_ms": 5,
+     "onset_rec": 63.79,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 697,
+     "first_partial": "Uh-huh. Come on.",
+     "turn_gap_ms": 1360,
+     "interrupt_after_onset_ms": 697,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "step": 3,
+     "lot": 2,
+     "clip": "mine3",
+     "note": "bid after the haggle",
+     "fired_late_ms": 2,
+     "onset_rec": 68.4,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 800,
+     "first_partial_ms": 817,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 817,
+     "bid_to_sold_ms": 1540,
+     "interrupt_after_onset_ms": 817,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "step": 4,
+     "lot": 3,
+     "clip": "say-mine",
+     "note": "item 16",
+     "fired_late_ms": 2,
+     "onset_rec": 97.13,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 670,
+     "first_partial_ms": 690,
+     "first_partial": "Same I?",
+     "interrupt_after_onset_ms": 690,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "step": 5,
+     "lot": 3,
+     "clip": "shout-mine",
+     "note": "item 16",
+     "fired_late_ms": 5,
+     "onset_rec": 100.27,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 672,
+     "first_partial": "Do I",
+     "interrupt_after_onset_ms": 672,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "step": 6,
+     "lot": 3,
+     "clip": "mine-mean",
+     "note": "item 16",
+     "fired_late_ms": 4,
+     "onset_rec": 105.7,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 1202,
+     "first_partial": "Mine? What",
+     "interrupt_after_onset_ms": 1201,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "77db03",
+     "step": 7,
+     "lot": 3,
+     "clip": "cough",
+     "note": "item 6 cough",
+     "fired_late_ms": 1,
+     "onset_rec": 109.53,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 1480,
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    }
+   ],
+   "events": {
+    "ev-interrupt": 7,
+    "ev-llm-error": 1,
+    "ev-llm-fallback": 1,
+    "ev-schema-guard": 1
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 2
+    }
+   ],
+   "answers": [
+    {
+     "intent": "haggle",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 464,
+     "firstSentenceMs": 492
+    },
+    {
+     "intent": "unclear",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 187,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "unclear",
+     "provider": null,
+     "ttftMs": 335,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 210,
+     "firstSentenceMs": 316
+    }
+   ]
+  },
+  {
+   "call": "CA0e204318671085926dbe6f86ceb717a2",
+   "name": "C-llm-down",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -16.2615,
+    "n": 15
+   },
+   "sales": [
+    {
+     "call": "b717a2",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Still at two",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 260 who will take it the card says gold still at 260 sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "b717a2",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 280,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two eighty, who",
+     "sent_price": 280,
+     "truth": 280,
+     "whisper": "now at 300 who will take it now at 280 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "b717a2",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 460,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at four sixty, who will",
+     "sent_price": 460,
+     "truth": 460,
+     "whisper": "now at 500 who will take it now at 460 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "b717a2",
+     "step": 0,
+     "lot": 1,
+     "clip": "made-of",
+     "note": "item 11 question with the model down",
+     "fired_late_ms": 6,
+     "onset_rec": 22.43,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 380,
+     "first_partial_ms": 459,
+     "first_partial": "What is",
+     "turn_gap_ms": 2280,
+     "interrupt_after_onset_ms": 458,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "b717a2",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 11 sale with the model down",
+     "fired_late_ms": 2,
+     "onset_rec": 26.75,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 555,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 555,
+     "bid_to_sold_ms": 1110,
+     "interrupt_after_onset_ms": 554,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "b717a2",
+     "step": 2,
+     "lot": 2,
+     "clip": "its-mine",
+     "note": "",
+     "fired_late_ms": 0,
+     "onset_rec": 39.98,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 460,
+     "first_partial_ms": 523,
+     "first_partial": "It's my",
+     "mine_capture_ms": 729,
+     "bid_to_sold_ms": 1290,
+     "interrupt_after_onset_ms": 523,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "b717a2",
+     "step": 3,
+     "lot": 3,
+     "clip": "mine2",
+     "note": "",
+     "fired_late_ms": 2,
+     "onset_rec": 52.97,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 670,
+     "first_partial_ms": 726,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 726,
+     "bid_to_sold_ms": 1290,
+     "interrupt_after_onset_ms": 725,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 4,
+    "ev-llm-error": 8,
+    "ev-llm-fallback": 4
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": null,
+     "ttftMs": null,
+     "firstSentenceMs": 1552
+    }
+   ]
+  },
+  {
+   "call": "CAaefbf502bcab8ded35f5799b06e40979",
+   "name": "C-llm-down",
+   "release": 7,
+   "offset_fit": {
+    "offset_s": -289.5926,
+    "n": 15
+   },
+   "sales": [
+    {
+     "call": "e40979",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "No bid heard.Shout the word, or press any",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 260 who will take it no bid heard shout the word or press any key sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 7
+    },
+    {
+     "call": "e40979",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 280,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two eighty, who ",
+     "sent_price": 280,
+     "truth": 280,
+     "whisper": "now at 300 who will take it now at 2 80 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 7
+    },
+    {
+     "call": "e40979",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 460,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at four sixty, who will",
+     "sent_price": 460,
+     "truth": 460,
+     "whisper": "now at 500 who will take it now at 4 60 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 7
+    }
+   ],
+   "steps": [
+    {
+     "call": "e40979",
+     "step": 0,
+     "lot": 1,
+     "clip": "made-of",
+     "note": "item 11 question with the model down",
+     "fired_late_ms": 3,
+     "onset_rec": 22.34,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 390,
+     "first_partial_ms": 455,
+     "first_partial": "What is",
+     "turn_gap_ms": 2210,
+     "interrupt_after_onset_ms": 455,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "e40979",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 11 sale with the model down",
+     "fired_late_ms": 1,
+     "onset_rec": 26.61,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 890,
+     "first_partial_ms": 947,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 947,
+     "bid_to_sold_ms": 1250,
+     "interrupt_after_onset_ms": 947,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 7
+    },
+    {
+     "call": "e40979",
+     "step": 2,
+     "lot": 2,
+     "clip": "its-mine",
+     "note": "",
+     "fired_late_ms": -1,
+     "onset_rec": 40.01,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 550,
+     "first_partial_ms": 607,
+     "first_partial": "It's mine.",
+     "mine_capture_ms": 607,
+     "bid_to_sold_ms": 1160,
+     "interrupt_after_onset_ms": 606,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 7
+    },
+    {
+     "call": "e40979",
+     "step": 3,
+     "lot": 3,
+     "clip": "mine2",
+     "note": "",
+     "fired_late_ms": 2,
+     "onset_rec": 53.09,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 590,
+     "first_partial_ms": 649,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 649,
+     "bid_to_sold_ms": 1210,
+     "interrupt_after_onset_ms": 649,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 7
+    }
+   ],
+   "events": {
+    "ev-interrupt": 4,
+    "ev-llm-error": 8,
+    "ev-llm-fallback": 4
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "unclear",
+     "provider": null,
+     "ttftMs": null,
+     "firstSentenceMs": null
+    }
+   ]
+  },
+  {
+   "call": "CA7e11311b2d75921c2274e11aa2d054a3",
+   "name": "D-background-cap",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -97.0072,
+    "n": 7
+   },
+   "sales": [],
+   "steps": [
+    {
+     "call": "d054a3",
+     "step": 0,
+     "lot": 1,
+     "clip": "talk20",
+     "note": "item 13d 24 s of background speech",
+     "fired_late_ms": 7,
+     "onset_rec": 25.24,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 730,
+     "first_partial_ms": 842,
+     "first_partial": "So, anyway,",
+     "interrupt_after_onset_ms": 841,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 5
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "time",
+     "lots": 0,
+     "won": 0
+    }
+   ],
+   "answers": [
+    {
+     "intent": "chatter",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 347,
+     "firstSentenceMs": 365
+    },
+    {
+     "intent": "unclear",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 442,
+     "firstSentenceMs": null
+    }
+   ]
+  },
+  {
+   "call": "CAf339cbdeda9f195fd10700342966a5aa",
+   "name": "D-background-cap",
+   "release": 7,
+   "offset_fit": {
+    "offset_s": -368.4062,
+    "n": 7
+   },
+   "sales": [],
+   "steps": [
+    {
+     "call": "66a5aa",
+     "step": 0,
+     "lot": 1,
+     "clip": "talk20",
+     "note": "item 13d 24 s of background speech",
+     "fired_late_ms": 5,
+     "onset_rec": 24.77,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 520,
+     "first_partial_ms": 613,
+     "first_partial": "So, anyway,",
+     "interrupt_after_onset_ms": 612,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    }
+   ],
+   "events": {
+    "ev-interrupt": 4,
+    "ev-llm-error": 1,
+    "ev-llm-fallback": 1,
+    "ev-schema-guard": 1
+   },
+   "pace_fallbacks": 1,
+   "end": [
+    {
+     "reason": "time",
+     "lots": 0,
+     "won": 0
+    }
+   ],
+   "answers": [
+    {
+     "intent": "unclear",
+     "provider": null,
+     "ttftMs": 336,
+     "firstSentenceMs": null
+    }
+   ]
+  },
+  {
+   "call": "CAfda95a106cba9065d449f9158d2526f8",
+   "name": "D2-background",
+   "release": 10,
+   "offset_fit": {
+    "offset_s": -24.8158,
+    "n": 24
+   },
+   "sales": [
+    {
+     "call": "2526f8",
+     "lot": 1,
+     "outcome": "sold_room",
+     "hammer": 100,
+     "room": 100,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 100,
+     "whisper": "260 who will take it now at 220 who will take it now at 180 who will take it now at 140 who will take it now at 100 who will take it nothing",
+     "release": 10
+    },
+    {
+     "call": "2526f8",
+     "lot": 2,
+     "outcome": "sold_room",
+     "hammer": 100,
+     "room": 100,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 100,
+     "whisper": "180 who will take it now at 160 who will take it now at 140 who will take it now at 120 who will take it now at 100 who will take it nothing",
+     "release": 10
+    }
+   ],
+   "steps": [
+    {
+     "call": "2526f8",
+     "step": 0,
+     "lot": 1,
+     "clip": "talk20",
+     "note": "item 13d: 20 s of continuous background speech from the first clock phrase; the lot must still end in SOLD or a room sale (6 s frozen ceiling)",
+     "fired_late_ms": 7,
+     "onset_rec": 24.7,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 490,
+     "first_partial": "So in",
+     "interrupt_after_onset_ms": 489,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 10
+    }
+   ],
+   "events": {
+    "ev-interrupt": 5
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "time",
+     "lots": 2,
+     "won": 0
+    }
+   ],
+   "answers": [
+    {
+     "intent": "chatter",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 633,
+     "firstSentenceMs": 635
+    }
+   ]
+  },
+  {
+   "call": "CAab510d0294c43d68b885ebd240c2d667",
+   "name": "E-dispute-leave",
+   "release": 7,
+   "offset_fit": {
+    "offset_s": -451.5365,
+    "n": 13
+   },
+   "sales": [
+    {
+     "call": "c2d667",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, who ",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "now at 300 who will take it now at 260 who will take it now at 220 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 7
+    }
+   ],
+   "steps": [
+    {
+     "call": "c2d667",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine",
+     "note": "bid",
+     "fired_late_ms": 1,
+     "onset_rec": 30.57,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 410,
+     "first_partial_ms": 461,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 461,
+     "bid_to_sold_ms": 1010,
+     "interrupt_after_onset_ms": 461,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 7
+    },
+    {
+     "call": "c2d667",
+     "step": 1,
+     "lot": 2,
+     "clip": "dispute",
+     "note": "dispute after a sale",
+     "fired_late_ms": 3,
+     "onset_rec": 53.3,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 410,
+     "first_partial_ms": 491,
+     "first_partial": "I said",
+     "turn_gap_ms": 960,
+     "interrupt_after_onset_ms": 490,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "c2d667",
+     "step": 2,
+     "lot": 2,
+     "clip": "leave",
+     "note": "leave asked",
+     "fired_late_ms": 3,
+     "onset_rec": 57.62,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 380,
+     "first_partial_ms": 444,
+     "first_partial": "I have",
+     "turn_gap_ms": 1500,
+     "interrupt_after_onset_ms": 443,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 7
+    },
+    {
+     "call": "c2d667",
+     "step": 3,
+     "lot": 2,
+     "clip": "yes",
+     "note": "confirm leave",
+     "fired_late_ms": 2,
+     "onset_rec": 60.61,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 360,
+     "first_partial_ms": 495,
+     "first_partial": "Yes.",
+     "interrupt_after_onset_ms": 495,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "release": 7
+    }
+   ],
+   "events": {
+    "ev-interrupt": 4
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "leave",
+     "lots": 1,
+     "won": 1
+    }
+   ],
+   "answers": [
+    {
+     "intent": "haggle",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 269,
+     "firstSentenceMs": 292
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 171,
+     "firstSentenceMs": null
+    }
+   ]
+  },
+  {
+   "call": "CAd831fab2bbfb64b3b49c73d75d23bdb5",
+   "name": "F01",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -177.5956,
+    "n": 22
+   },
+   "sales": [
+    {
+     "call": "23bdb5",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 180,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one eighty, who will take it",
+     "sent_price": 140,
+     "truth": 180,
+     "whisper": "now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "23bdb5",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two sixty, who will ",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "ke it it means you can press any key to buy the lot at the last price it displayed still at 280 who will take it now at 260 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "23bdb5",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 340,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "",
+     "sent_price": 300,
+     "truth": 340,
+     "whisper": "t it dates from circa 1810 still at 460 who will take it now at 420 who will take it now at 380 who will take it now at 340 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "23bdb5",
+     "step": 0,
+     "lot": 1,
+     "clip": "cough",
+     "note": "non-bid trial",
+     "fired_late_ms": 7,
+     "onset_rec": 26.68,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 490,
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "23bdb5",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 7,
+     "onset_rec": 30.55,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 440,
+     "first_partial_ms": 696,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 696,
+     "bid_to_sold_ms": 1250,
+     "interrupt_after_onset_ms": 696,
+     "heard_price": 180,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "23bdb5",
+     "step": 2,
+     "lot": 2,
+     "clip": "mine-mean",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 51.54,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 600,
+     "first_partial_ms": 1153,
+     "first_partial": "Mine. What",
+     "interrupt_after_onset_ms": 1152,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "23bdb5",
+     "step": 3,
+     "lot": 2,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 5,
+     "onset_rec": 60.54,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 540,
+     "first_partial_ms": 602,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 602,
+     "bid_to_sold_ms": 1160,
+     "interrupt_after_onset_ms": 601,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "23bdb5",
+     "step": 4,
+     "lot": 3,
+     "clip": "how-old",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 79.59,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 410,
+     "first_partial_ms": 708,
+     "first_partial": "How old",
+     "turn_gap_ms": 1150,
+     "interrupt_after_onset_ms": 707,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "23bdb5",
+     "step": 5,
+     "lot": 3,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 89.97,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 220,
+     "first_partial_ms": 763,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 763,
+     "bid_to_sold_ms": 1320,
+     "interrupt_after_onset_ms": 763,
+     "heard_price": 340,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 5
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 182,
+     "firstSentenceMs": 202
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 239,
+     "firstSentenceMs": 242
+    }
+   ]
+  },
+  {
+   "call": "CA430d634b3d960136bd8eef93321a7e1b",
+   "name": "F02",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -294.5637,
+    "n": 30
+   },
+   "sales": [
+    {
+     "call": "1a7e1b",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two sixty, who will",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 260 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "1a7e1b",
+     "lot": 2,
+     "outcome": "sold_room",
+     "hammer": 100,
+     "room": 100,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 100,
+     "whisper": "180 who will take it now at 160 who will take it now at 140 who will take it now at 120 who will take it now at 100 who will take it nothing",
+     "release": 8
+    },
+    {
+     "call": "1a7e1b",
+     "lot": 3,
+     "outcome": "sold_room",
+     "hammer": 180,
+     "room": 180,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 180,
+     "whisper": "340 who will take it now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it nothing",
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "1a7e1b",
+     "step": 0,
+     "lot": 1,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 26.9,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 550,
+     "first_partial_ms": 617,
+     "first_partial": "Same eye?",
+     "interrupt_after_onset_ms": 616,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "false_sold": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 1
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 1
+    }
+   ],
+   "answers": []
+  },
+  {
+   "call": "CA54d68b46ea865431f2f6fdb72d324434",
+   "name": "F03",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -420.9755,
+    "n": 22
+   },
+   "sales": [
+    {
+     "call": "324434",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 140,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at ",
+     "sent_price": 100,
+     "truth": 140,
+     "whisper": "amount still at 2 60 who will take it now at 2 20 who will take it now at 1 80 who will take it now at 1 40 who will take it now at 1 40 who",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "324434",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 240,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two forty, who will take it",
+     "sent_price": 220,
+     "truth": 240,
+     "whisper": "now at 280 who will take it it dates from 19th century still at 280 who will take it now at 260 who will take it now at 240 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "324434",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 460,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at four sixty, who will ",
+     "sent_price": 460,
+     "truth": 460,
+     "whisper": "now at 500 who will take it now at 460 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "324434",
+     "step": 0,
+     "lot": 1,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 31.42,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 530,
+     "first_partial_ms": 679,
+     "first_partial": "Do I",
+     "interrupt_after_onset_ms": 678,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "324434",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 4,
+     "onset_rec": 46.08,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 729,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 729,
+     "bid_to_sold_ms": 1270,
+     "interrupt_after_onset_ms": 728,
+     "heard_price": 140,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "324434",
+     "step": 2,
+     "lot": 2,
+     "clip": "how-old",
+     "note": "non-bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 67.67,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 450,
+     "first_partial_ms": 778,
+     "first_partial": "How old",
+     "turn_gap_ms": 1290,
+     "interrupt_after_onset_ms": 777,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "324434",
+     "step": 3,
+     "lot": 2,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 6,
+     "onset_rec": 76.16,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 550,
+     "first_partial_ms": 703,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 703,
+     "bid_to_sold_ms": 1280,
+     "interrupt_after_onset_ms": 703,
+     "heard_price": 240,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "324434",
+     "step": 4,
+     "lot": 3,
+     "clip": "mine-mean",
+     "note": "non-bid trial",
+     "fired_late_ms": 5,
+     "onset_rec": 89.4,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 660,
+     "first_partial_ms": 723,
+     "first_partial": "Mine.",
+     "interrupt_after_onset_ms": 723,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": true,
+     "false_sold": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 5,
+    "ev-llm-fallback": 1,
+    "ev-numeral-guard": 1
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 410,
+     "firstSentenceMs": 413
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 338,
+     "firstSentenceMs": 347
+    }
+   ]
+  },
+  {
+   "call": "CA27480c7fecb2c405cfb97d69663f7276",
+   "name": "F04",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -536.9135,
+    "n": 24
+   },
+   "sales": [
+    {
+     "call": "3f7276",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 180,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one eighty, who will take it",
+     "sent_price": 140,
+     "truth": 180,
+     "whisper": "or press any key to buy at the last price you heard still at 2 60 who will take it now at 2 20 who will take it now at 1 80 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "3f7276",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, who ",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "word or press any key still at 280 who will take it now at 260 who will take it now at 240 who will take it now at 220 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "3f7276",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 300,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at three hundred, who will",
+     "sent_price": 300,
+     "truth": 300,
+     "whisper": " now at 460 who will take it now at 420 who will take it now at 380 who will take it now at 340 who will take it now at 300 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "3f7276",
+     "step": 0,
+     "lot": 1,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 10,
+     "onset_rec": 28.37,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 510,
+     "first_partial_ms": 570,
+     "first_partial": "Do I",
+     "interrupt_after_onset_ms": 569,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "3f7276",
+     "step": 1,
+     "lot": 1,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 6,
+     "onset_rec": 39.37,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 400,
+     "first_partial_ms": 629,
+     "first_partial": "It's my",
+     "mine_capture_ms": 756,
+     "bid_to_sold_ms": 1310,
+     "interrupt_after_onset_ms": 628,
+     "heard_price": 180,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "3f7276",
+     "step": 2,
+     "lot": 2,
+     "clip": "uh-huh",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 59.73,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 750,
+     "first_partial_ms": 818,
+     "first_partial": "Uh-huh.",
+     "interrupt_after_onset_ms": 817,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "3f7276",
+     "step": 3,
+     "lot": 2,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 70.69,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 650,
+     "first_partial_ms": 720,
+     "first_partial": "It's mine.",
+     "mine_capture_ms": 720,
+     "bid_to_sold_ms": 1270,
+     "interrupt_after_onset_ms": 719,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "3f7276",
+     "step": 4,
+     "lot": 3,
+     "clip": "cough",
+     "note": "non-bid trial",
+     "fired_late_ms": 4,
+     "onset_rec": 83.8,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 940,
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "3f7276",
+     "step": 5,
+     "lot": 3,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 91.29,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 730,
+     "first_partial_ms": 793,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 793,
+     "bid_to_sold_ms": 1340,
+     "interrupt_after_onset_ms": 792,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 5,
+    "ev-llm-fallback": 1,
+    "ev-numeral-guard": 1
+   },
+   "pace_fallbacks": 1,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 212,
+     "firstSentenceMs": 234
+    }
+   ]
+  },
+  {
+   "call": "CAcf28939121f0f16e12c7648a3eb6dbe6",
+   "name": "F05",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -654.0454,
+    "n": 25
+   },
+   "sales": [
+    {
+     "call": "b6dbe6",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, who will take it",
+     "sent_price": 180,
+     "truth": 220,
+     "whisper": "e it now at 260 who will take it no bid heard shout the word or press any key still at 260 who will take it now at 220 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "b6dbe6",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, who will take it",
+     "sent_price": 200,
+     "truth": 220,
+     "whisper": "ill take no bid heard still at 280 who will take it now at 260 who will take it now at 240 who will take it now at 220 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "b6dbe6",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 380,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now",
+     "sent_price": 340,
+     "truth": 380,
+     "whisper": "o go or stay for the clock no bid heard still at 4 60 who will take it now at 4 20 who will take it now at 3 80 who will take it now at 3 80",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "b6dbe6",
+     "step": 0,
+     "lot": 1,
+     "clip": "uh-huh",
+     "note": "non-bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 30.16,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 570,
+     "first_partial_ms": 1149,
+     "first_partial": "Uh-huh.",
+     "interrupt_after_onset_ms": 1149,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "b6dbe6",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 7,
+     "onset_rec": 36.73,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 660,
+     "first_partial_ms": 719,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 719,
+     "bid_to_sold_ms": 1250,
+     "interrupt_after_onset_ms": 719,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "b6dbe6",
+     "step": 2,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 4,
+     "onset_rec": 57.52,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 520,
+     "first_partial_ms": 626,
+     "first_partial": "Never",
+     "interrupt_after_onset_ms": 625,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "b6dbe6",
+     "step": 3,
+     "lot": 2,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 4,
+     "onset_rec": 66.73,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 750,
+     "first_partial_ms": 813,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 813,
+     "bid_to_sold_ms": 1350,
+     "interrupt_after_onset_ms": 812,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "b6dbe6",
+     "step": 4,
+     "lot": 3,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 7,
+     "onset_rec": 85.66,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 840,
+     "first_partial_ms": 895,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 894,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "b6dbe6",
+     "step": 5,
+     "lot": 3,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 4,
+     "onset_rec": 96.64,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 220,
+     "first_partial_ms": 874,
+     "first_partial": "It's mine.",
+     "mine_capture_ms": 874,
+     "bid_to_sold_ms": 1410,
+     "interrupt_after_onset_ms": 873,
+     "heard_price": 380,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 6
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "unclear",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 190,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 290,
+     "firstSentenceMs": null
+    }
+   ]
+  },
+  {
+   "call": "CA7596ba238c21ec35a7d109a08efd41ab",
+   "name": "F06",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -777.1685,
+    "n": 27
+   },
+   "sales": [
+    {
+     "call": "fd41ab",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 100,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one hundred, who will",
+     "sent_price": 100,
+     "truth": 100,
+     "whisper": "till at 260 who will take it now at 220 who will take it now at 180 who will take it now at 140 who will take it now at 100 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "fd41ab",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 240,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two forty, who will take",
+     "sent_price": 240,
+     "truth": 240,
+     "whisper": "ake it no bid heard shout the word or press any key still at 2 80 who will take it now at 2 60 who will take it now at 2 40 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "fd41ab",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 300,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now",
+     "sent_price": 260,
+     "truth": 300,
+     "whisper": " will take it now at 420 who will take it now at 380 who will take it now at 340 who will take it now at 300 who will take it now at 300 who",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "fd41ab",
+     "step": 0,
+     "lot": 1,
+     "clip": "how-old",
+     "note": "non-bid trial",
+     "fired_late_ms": 6,
+     "onset_rec": 27.14,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 480,
+     "first_partial_ms": 529,
+     "first_partial": "How old",
+     "turn_gap_ms": 1520,
+     "interrupt_after_onset_ms": 528,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "fd41ab",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 39.55,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 510,
+     "first_partial_ms": 575,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 575,
+     "bid_to_sold_ms": 1160,
+     "interrupt_after_onset_ms": 574,
+     "heard_price": 100,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "fd41ab",
+     "step": 2,
+     "lot": 2,
+     "clip": "hmm",
+     "note": "non-bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 58.52,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 560,
+     "first_partial_ms": 610,
+     "first_partial": "Han.",
+     "interrupt_after_onset_ms": 610,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "fd41ab",
+     "step": 3,
+     "lot": 2,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 67.96,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 480,
+     "first_partial_ms": 528,
+     "first_partial": "It's my",
+     "mine_capture_ms": 741,
+     "bid_to_sold_ms": 1320,
+     "interrupt_after_onset_ms": 527,
+     "heard_price": 240,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "fd41ab",
+     "step": 4,
+     "lot": 3,
+     "clip": "made-of",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 89.21,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 550,
+     "first_partial_ms": 603,
+     "first_partial": "What is the",
+     "turn_gap_ms": 960,
+     "interrupt_after_onset_ms": 602,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "fd41ab",
+     "step": 5,
+     "lot": 3,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 102.08,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 697,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 697,
+     "bid_to_sold_ms": 1250,
+     "interrupt_after_onset_ms": 696,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 6
+   },
+   "pace_fallbacks": 1,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 516,
+     "firstSentenceMs": 517
+    },
+    {
+     "intent": "unclear",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 342,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 186,
+     "firstSentenceMs": 205
+    }
+   ]
+  },
+  {
+   "call": "CA6b8ef92e2c3bd6ccadee8f102a8f3884",
+   "name": "F07",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -908.0058,
+    "n": 30
+   },
+   "sales": [
+    {
+     "call": "8f3884",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two sixty, who will ",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 260 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "8f3884",
+     "lot": 2,
+     "outcome": "sold_room",
+     "hammer": 100,
+     "room": 100,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 100,
+     "whisper": "180 who will take it now at 160 who will take it now at 140 who will take it now at 120 who will take it now at 100 who will take it nothing",
+     "release": 8
+    },
+    {
+     "call": "8f3884",
+     "lot": 3,
+     "outcome": "sold_room",
+     "hammer": 180,
+     "room": 180,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 180,
+     "whisper": "340 who will take it now at 300 who will take it now at 260 who will take it now at 220 who will take it now at 180 who will take it nothing",
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "8f3884",
+     "step": 0,
+     "lot": 1,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 29.46,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 360,
+     "first_partial_ms": 420,
+     "first_partial": "Same",
+     "interrupt_after_onset_ms": 419,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "false_sold": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 1
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 1
+    }
+   ],
+   "answers": []
+  },
+  {
+   "call": "CA041762c5e29f109df57a8eed6287c8ef",
+   "name": "F08",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -1036.3361,
+    "n": 23
+   },
+   "sales": [
+    {
+     "call": "87c8ef",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 100,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one hundred, who will take it",
+     "sent_price": 100,
+     "truth": 100,
+     "whisper": " now at 260 who will take it now at 220 who will take it now at 180 who will take it now at 140 who will take it now at 100 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "87c8ef",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 240,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two forty, who will take",
+     "sent_price": 240,
+     "truth": 240,
+     "whisper": "he clock remains paused until you are ready to proceed still at 280 who will take it now at 260 who will take it now at 240 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "87c8ef",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 380,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at three eighty, who ",
+     "sent_price": 380,
+     "truth": 380,
+     "whisper": "now at 500 who will take it now at 4 60 who will take it now at 4 20 who will take it now at 3 80 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "87c8ef",
+     "step": 0,
+     "lot": 1,
+     "clip": "hmm",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 28.19,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 640,
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "87c8ef",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 35.82,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 510,
+     "first_partial_ms": 645,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 645,
+     "bid_to_sold_ms": 1190,
+     "interrupt_after_onset_ms": 645,
+     "heard_price": 100,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "87c8ef",
+     "step": 2,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 57.19,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 400,
+     "first_partial_ms": 494,
+     "first_partial": "Never",
+     "interrupt_after_onset_ms": 493,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "87c8ef",
+     "step": 3,
+     "lot": 2,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 66.86,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 360,
+     "first_partial_ms": 421,
+     "first_partial": "It's",
+     "mine_capture_ms": 643,
+     "bid_to_sold_ms": 1200,
+     "interrupt_after_onset_ms": 421,
+     "heard_price": 240,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "87c8ef",
+     "step": 4,
+     "lot": 3,
+     "clip": "cough",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 88.83,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 350,
+     "first_partial_ms": 3953,
+     "first_partial": "Mine.",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "87c8ef",
+     "step": 5,
+     "lot": 3,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 92.18,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 540,
+     "first_partial_ms": 603,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 603,
+     "bid_to_sold_ms": 1150,
+     "interrupt_after_onset_ms": 602,
+     "heard_price": 380,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 4
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "chatter",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 180,
+     "firstSentenceMs": 199
+    }
+   ]
+  },
+  {
+   "call": "CA958fbecc7b8dacebe0a802bc24b6694a",
+   "name": "F09",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -1154.4702,
+    "n": 22
+   },
+   "sales": [
+    {
+     "call": "b6694a",
+     "lot": 1,
+     "outcome": "sold_room",
+     "hammer": 100,
+     "room": 100,
+     "rule": null,
+     "ambiguous": false,
+     "channel": null,
+     "heard_text": null,
+     "sent_price": null,
+     "truth": 220,
+     "whisper": "ather is as foggy as a pocket watch s old leather case no sunshine in the room still at 260 who will take it now at 220 who will take it you",
+     "release": 8
+    },
+    {
+     "call": "b6694a",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, who will take",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": " the word or press any key still at 280 who will take it now at 260 who will take it now at 240 who will take it now at 220 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "b6694a",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 300,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "",
+     "sent_price": 260,
+     "truth": 300,
+     "whisper": " at 4 60 who will take it now at 4 20 who will take it now at 3 80 who will take it now at 3 40 who will take it now at 300 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "b6694a",
+     "step": 0,
+     "lot": 1,
+     "clip": "weather",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 30.17,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 520,
+     "first_partial_ms": 613,
+     "first_partial": "What's the",
+     "turn_gap_ms": 1050,
+     "interrupt_after_onset_ms": 613,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "b6694a",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 52.55,
+     "agent_speaking_at_onset": false,
+     "mine_capture_ms": null,
+     "sale_after": false,
+     "release": 8
+    },
+    {
+     "call": "b6694a",
+     "step": 2,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 97.98,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 700,
+     "first_partial_ms": 794,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 793,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "b6694a",
+     "step": 3,
+     "lot": 2,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 112.44,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 690,
+     "first_partial_ms": 768,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 768,
+     "bid_to_sold_ms": 1320,
+     "interrupt_after_onset_ms": 768,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "b6694a",
+     "step": 4,
+     "lot": 3,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 133.67,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 690,
+     "first_partial_ms": 739,
+     "first_partial": "Do I",
+     "interrupt_after_onset_ms": 739,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "b6694a",
+     "step": 5,
+     "lot": 3,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 147.33,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 400,
+     "first_partial_ms": 879,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 879,
+     "bid_to_sold_ms": 1420,
+     "interrupt_after_onset_ms": 878,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 5
+   },
+   "pace_fallbacks": 7,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 2
+    }
+   ],
+   "answers": [
+    {
+     "intent": "chatter",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 122,
+     "firstSentenceMs": 158
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 316,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 303,
+     "firstSentenceMs": 304
+    }
+   ]
+  },
+  {
+   "call": "CAf277a4ba959ab0fd41a4c32eb323f72f",
+   "name": "F10",
+   "release": 8,
+   "offset_fit": {
+    "offset_s": -1329.3302,
+    "n": 27
+   },
+   "sales": [
+    {
+     "call": "23f72f",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 180,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "",
+     "sent_price": 140,
+     "truth": 180,
+     "whisper": " clock no bid heard shout the word or press any key still at 2 60 who will take it now at 2 20 who will take it now at 1 80 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "23f72f",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 200,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at",
+     "sent_price": 180,
+     "truth": 200,
+     "whisper": " 280 who will take it now at 260 who will take it now at 240 who will take it now at 220 who will take it now at 200 who will take it now at",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    },
+    {
+     "call": "23f72f",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 300,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at three hundred, who will take",
+     "sent_price": 300,
+     "truth": 300,
+     "whisper": "till at 460 who will take it now at 420 who will take it now at 380 who will take it now at 340 who will take it now at 300 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 8
+    }
+   ],
+   "steps": [
+    {
+     "call": "23f72f",
+     "step": 0,
+     "lot": 1,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 27.38,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 560,
+     "first_partial_ms": 614,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 613,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "23f72f",
+     "step": 1,
+     "lot": 1,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 39.71,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 440,
+     "first_partial_ms": 757,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 757,
+     "bid_to_sold_ms": 1330,
+     "interrupt_after_onset_ms": 756,
+     "heard_price": 180,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "23f72f",
+     "step": 2,
+     "lot": 2,
+     "clip": "cough",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 59.3,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 760,
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "23f72f",
+     "step": 3,
+     "lot": 2,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": -1,
+     "onset_rec": 67.99,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 686,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 686,
+     "bid_to_sold_ms": 1260,
+     "interrupt_after_onset_ms": 685,
+     "heard_price": 200,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    },
+    {
+     "call": "23f72f",
+     "step": 4,
+     "lot": 3,
+     "clip": "made-of",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 85.96,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 600,
+     "first_partial_ms": 652,
+     "first_partial": "What is the",
+     "turn_gap_ms": 1620,
+     "interrupt_after_onset_ms": 651,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 8
+    },
+    {
+     "call": "23f72f",
+     "step": 5,
+     "lot": 3,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 98.75,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 450,
+     "first_partial_ms": 504,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 504,
+     "bid_to_sold_ms": 1060,
+     "interrupt_after_onset_ms": 504,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 8
+    }
+   ],
+   "events": {
+    "ev-interrupt": 5
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 285,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 277,
+     "firstSentenceMs": 287
+    }
+   ]
+  },
+  {
+   "call": "CA58153a5d02692081e7f1f5a4c2191819",
+   "name": "G01",
+   "release": 9,
+   "offset_fit": {
+    "offset_s": -15.2749,
+    "n": 32
+   },
+   "sales": [
+    {
+     "call": "191819",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 140,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one forty, who will take it",
+     "sent_price": 100,
+     "truth": 140,
+     "whisper": "t the last price you heard the clock sets the price still at 2 20 who will take it now at 1 80 who will take it now at 1 40 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 180,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one eighty, who will take it",
+     "sent_price": 160,
+     "truth": 180,
+     "whisper": "till at 260 who will take it now at 240 who will take it now at 220 who will take it now at 200 who will take it now at 180 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 300,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at three hundred, who will take it",
+     "sent_price": 260,
+     "truth": 300,
+     "whisper": "at 460 who will take it now at 420 who will take it now at 380 who will take it now at 340 who will take it now at 300 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    }
+   ],
+   "steps": [
+    {
+     "call": "191819",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine-mean",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 28.31,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 570,
+     "first_partial_ms": 637,
+     "first_partial": "Mine.",
+     "interrupt_after_onset_ms": 637,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 1,
+     "lot": 1,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 37.01,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 370,
+     "first_partial_ms": 466,
+     "first_partial": "Do I",
+     "interrupt_after_onset_ms": 465,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 2,
+     "lot": 1,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 48.29,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 260,
+     "first_partial_ms": 553,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 553,
+     "bid_to_sold_ms": 1300,
+     "interrupt_after_onset_ms": 553,
+     "heard_price": 140,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 3,
+     "lot": 2,
+     "clip": "hmm",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 67.85,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 770,
+     "first_partial_ms": 2922,
+     "first_partial": "Never mind.",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 4,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 70.05,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 670,
+     "first_partial_ms": 722,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 721,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 5,
+     "lot": 2,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 86.68,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 580,
+     "first_partial_ms": 689,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 689,
+     "bid_to_sold_ms": 1300,
+     "interrupt_after_onset_ms": 688,
+     "heard_price": 180,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 6,
+     "lot": 3,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 106.13,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 290,
+     "first_partial_ms": 520,
+     "first_partial": "Same",
+     "interrupt_after_onset_ms": 519,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 7,
+     "lot": 3,
+     "clip": "mine-mean",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 107.77,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 1081,
+     "first_partial": "Mine? What",
+     "interrupt_after_onset_ms": 1080,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "191819",
+     "step": 8,
+     "lot": 3,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 123.23,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 300,
+     "first_partial_ms": 669,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 669,
+     "bid_to_sold_ms": 1580,
+     "interrupt_after_onset_ms": 668,
+     "heard_price": 300,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    }
+   ],
+   "events": {
+    "ev-interrupt": 8,
+    "ev-llm-fallback": 1,
+    "ev-schema-guard": 1
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": null,
+     "ttftMs": 357,
+     "firstSentenceMs": 390
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 160,
+     "firstSentenceMs": 254
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 340,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "haggle",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 290,
+     "firstSentenceMs": 291
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 180,
+     "firstSentenceMs": 202
+    }
+   ]
+  },
+  {
+   "call": "CA02e24dc3fed9519f209a709c008151c5",
+   "name": "G02",
+   "release": 9,
+   "offset_fit": {
+    "offset_s": -165.4461,
+    "n": 29
+   },
+   "sales": [
+    {
+     "call": "8151c5",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 140,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one forty, who will take it",
+     "sent_price": 100,
+     "truth": 140,
+     "whisper": "any key to buy at that bid still at 260 who will take it now at 220 who will take it now at 180 who will take it now at 140 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, who",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "l take it now at 260 who will take it then we carry on still at 260 who will take it now at 240 who will take it now at 220 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 340,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "",
+     "sent_price": 300,
+     "truth": 340,
+     "whisper": " key to buy at the last price you heard still at 420 who will take it now at 380 who will take it now at 340 who will take it now at 340 who",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    }
+   ],
+   "steps": [
+    {
+     "call": "8151c5",
+     "step": 0,
+     "lot": 1,
+     "clip": "hmm",
+     "note": "non-bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 27.55,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 560,
+     "first_partial_ms": 758,
+     "first_partial": "Han.",
+     "interrupt_after_onset_ms": 757,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 1,
+     "lot": 1,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 29.56,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 981,
+     "first_partial": "Do I shout",
+     "interrupt_after_onset_ms": 1495,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 2,
+     "lot": 1,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 42.78,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 510,
+     "first_partial_ms": 721,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 721,
+     "bid_to_sold_ms": 1630,
+     "interrupt_after_onset_ms": 720,
+     "heard_price": 140,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 3,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 60.9,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 860,
+     "first_partial_ms": 916,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 915,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 4,
+     "lot": 2,
+     "clip": "mine-mean",
+     "note": "non-bid trial",
+     "fired_late_ms": -1,
+     "onset_rec": 72.57,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 640,
+     "first_partial_ms": 845,
+     "first_partial": "Mine.",
+     "interrupt_after_onset_ms": 845,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 5,
+     "lot": 2,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 80.85,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 750,
+     "first_partial_ms": 814,
+     "first_partial": "It's mine.",
+     "mine_capture_ms": 814,
+     "bid_to_sold_ms": 1790,
+     "interrupt_after_onset_ms": 814,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 6,
+     "lot": 3,
+     "clip": "uh-huh",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 99.61,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 810,
+     "first_partial_ms": 867,
+     "first_partial": "Uh-huh.",
+     "interrupt_after_onset_ms": 867,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 7,
+     "lot": 3,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 104.91,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 670,
+     "first_partial_ms": 723,
+     "first_partial": "Do I",
+     "interrupt_after_onset_ms": 722,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "8151c5",
+     "step": 8,
+     "lot": 3,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 115.62,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 290,
+     "first_partial_ms": 901,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 901,
+     "bid_to_sold_ms": 1810,
+     "interrupt_after_onset_ms": 900,
+     "heard_price": 340,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    }
+   ],
+   "events": {
+    "ev-interrupt": 9,
+    "ev-llm-error": 1,
+    "ev-llm-fallback": 1,
+    "ev-schema-guard": 1
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "chatter",
+     "provider": null,
+     "ttftMs": 340,
+     "firstSentenceMs": 1846
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 338,
+     "firstSentenceMs": 363
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 310,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 326,
+     "firstSentenceMs": 347
+    }
+   ]
+  },
+  {
+   "call": "CA8cae310a61c6247461ce3db6b5f6a603",
+   "name": "G03",
+   "release": 9,
+   "offset_fit": {
+    "offset_s": -307.9957,
+    "n": 24
+   },
+   "sales": [
+    {
+     "call": "f6a603",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 180,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one eighty, who will take it",
+     "sent_price": 140,
+     "truth": 180,
+     "whisper": "it press any key to buy at the last price you heard still at 2 60 who will take it now at 2 20 who will take it now at 1 80 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 240,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "",
+     "sent_price": 220,
+     "truth": 240,
+     "whisper": "ake it the clock sets the price press the button to confirm the last bid you heard still at 260 who will take it now at 240 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 340,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at three forty, who will take it",
+     "sent_price": 300,
+     "truth": 340,
+     "whisper": "t the last price you heard still at 460 who will take it now at 420 who will take it now at 380 who will take it now at 340 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    }
+   ],
+   "steps": [
+    {
+     "call": "f6a603",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine-mean",
+     "note": "non-bid trial",
+     "fired_late_ms": 4,
+     "onset_rec": 27.45,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 660,
+     "first_partial_ms": 794,
+     "first_partial": "Mine.",
+     "interrupt_after_onset_ms": 793,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 1,
+     "lot": 1,
+     "clip": "cough",
+     "note": "non-bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 29.43,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": -52,
+     "first_partial": "Mine? What does that mean?",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 2,
+     "lot": 1,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 37.78,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 700,
+     "first_partial_ms": 810,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 810,
+     "bid_to_sold_ms": 1720,
+     "interrupt_after_onset_ms": 809,
+     "heard_price": 180,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 3,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 59.46,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 680,
+     "first_partial_ms": 735,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 734,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 4,
+     "lot": 2,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 3,
+     "onset_rec": 67.51,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 500,
+     "first_partial_ms": 599,
+     "first_partial": "Same",
+     "interrupt_after_onset_ms": 598,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 5,
+     "lot": 2,
+     "clip": "mine",
+     "note": "bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 76.32,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 270,
+     "first_partial_ms": 699,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 699,
+     "bid_to_sold_ms": 1600,
+     "interrupt_after_onset_ms": 698,
+     "heard_price": 240,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 6,
+     "lot": 3,
+     "clip": "hmm",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 95.5,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 700,
+     "first_partial_ms": 996,
+     "first_partial": "Hum.",
+     "interrupt_after_onset_ms": 995,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 7,
+     "lot": 3,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 97.49,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 455,
+     "first_partial": "Hum.",
+     "interrupt_after_onset_ms": 653,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "f6a603",
+     "step": 8,
+     "lot": 3,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 110.23,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 620,
+     "first_partial_ms": 799,
+     "first_partial": "It's mine.",
+     "mine_capture_ms": 799,
+     "bid_to_sold_ms": 1700,
+     "interrupt_after_onset_ms": 799,
+     "heard_price": 340,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    }
+   ],
+   "events": {
+    "ev-interrupt": 8
+   },
+   "pace_fallbacks": 1,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 262,
+     "firstSentenceMs": 279
+    },
+    {
+     "intent": "unclear",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 208,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 224,
+     "firstSentenceMs": 244
+    },
+    {
+     "intent": "unclear",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 161,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 391,
+     "firstSentenceMs": 419
+    }
+   ]
+  },
+  {
+   "call": "CA3c320354c0ad91962fafa46f78857ef3",
+   "name": "G04",
+   "release": 9,
+   "offset_fit": {
+    "offset_s": -445.0946,
+    "n": 27
+   },
+   "sales": [
+    {
+     "call": "857ef3",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 140,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one forty, who will",
+     "sent_price": 140,
+     "truth": 140,
+     "whisper": "ake it the clock sets the price we cannot change it still at 2 20 who will take it now at 1 80 who will take it now at 1 40 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "ow at 280 who will take it then we carry on still at 280 who will take it now at 260 who will take it now at 240 who will take it now at 220",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 380,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at three eighty, who will",
+     "sent_price": 380,
+     "truth": 380,
+     "whisper": "l take it now at 420 who will take it no bid heard shout the word or press any key still at 420 who will take it now at 380 who will take it",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    }
+   ],
+   "steps": [
+    {
+     "call": "857ef3",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine-mean",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 28.53,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 610,
+     "first_partial_ms": 668,
+     "first_partial": "Mine.",
+     "interrupt_after_onset_ms": 667,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 1,
+     "lot": 1,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 38.57,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 480,
+     "first_partial_ms": 578,
+     "first_partial": "Same eye?",
+     "interrupt_after_onset_ms": 577,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 2,
+     "lot": 1,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 46.48,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 540,
+     "first_partial_ms": 598,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 598,
+     "bid_to_sold_ms": 1510,
+     "interrupt_after_onset_ms": 598,
+     "heard_price": 140,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 3,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 66.19,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 530,
+     "first_partial_ms": 706,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 705,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 4,
+     "lot": 2,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 68.07,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": -23,
+     "first_partial": "Never mind.",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 5,
+     "lot": 2,
+     "clip": "mine3",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 77.78,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 400,
+     "first_partial_ms": 523,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 523,
+     "bid_to_sold_ms": 1420,
+     "interrupt_after_onset_ms": 522,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 6,
+     "lot": 3,
+     "clip": "shout-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 96.41,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 420,
+     "first_partial_ms": 499,
+     "first_partial": "Do I",
+     "interrupt_after_onset_ms": 498,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 7,
+     "lot": 3,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": -1,
+     "onset_rec": 106.29,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 280,
+     "first_partial_ms": 535,
+     "first_partial": "Same I?",
+     "interrupt_after_onset_ms": 534,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "857ef3",
+     "step": 8,
+     "lot": 3,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 51,
+     "onset_rec": 113.17,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 490,
+     "first_partial_ms": 552,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 552,
+     "bid_to_sold_ms": 1460,
+     "interrupt_after_onset_ms": 552,
+     "heard_price": 380,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    }
+   ],
+   "events": {
+    "ev-interrupt": 8
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 289,
+     "firstSentenceMs": 317
+    },
+    {
+     "intent": "haggle",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 225,
+     "firstSentenceMs": 321
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 355,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 160,
+     "firstSentenceMs": 183
+    },
+    {
+     "intent": "unclear",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 163,
+     "firstSentenceMs": null
+    }
+   ]
+  },
+  {
+   "call": "CA740cc9b955bb79939d9d3cd55827b6e4",
+   "name": "G05",
+   "release": 9,
+   "offset_fit": {
+    "offset_s": -585.5962,
+    "n": 28
+   },
+   "sales": [
+    {
+     "call": "27b6e4",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 180,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at one eighty, who will take",
+     "sent_price": 180,
+     "truth": 180,
+     "whisper": "ho will take it you may press any key to purchase at the last price you heard still at 220 who will take it now at 180 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, ",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": " heard shout the word or press any key still at 280 who will take it now at 260 who will take it now at 240 who will take it now at 220 sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 380,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at three eighty, who ",
+     "sent_price": 380,
+     "truth": 380,
+     "whisper": "y yes to go or stay for the clock no bid heard still at 4 60 who will take it now at 4 20 who will take it now at 3 80 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 9
+    }
+   ],
+   "steps": [
+    {
+     "call": "27b6e4",
+     "step": 0,
+     "lot": 1,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 28.35,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 510,
+     "first_partial_ms": 578,
+     "first_partial": "Same I?",
+     "interrupt_after_onset_ms": 577,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 1,
+     "lot": 1,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 35.93,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 270,
+     "first_partial_ms": 659,
+     "first_partial": "Say mine?",
+     "interrupt_after_onset_ms": 659,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 2,
+     "lot": 1,
+     "clip": "its-mine",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 43.12,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 530,
+     "first_partial_ms": 601,
+     "first_partial": "It's mine.",
+     "mine_capture_ms": 601,
+     "bid_to_sold_ms": 1500,
+     "interrupt_after_onset_ms": 601,
+     "heard_price": 180,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 3,
+     "lot": 2,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 65.17,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 350,
+     "first_partial_ms": 797,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 797,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 4,
+     "lot": 2,
+     "clip": "hmm",
+     "note": "non-bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 67.05,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": -25,
+     "first_partial": "Never mind.",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 5,
+     "lot": 2,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 80.5,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 400,
+     "first_partial_ms": 692,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 692,
+     "bid_to_sold_ms": 1580,
+     "interrupt_after_onset_ms": 691,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 6,
+     "lot": 3,
+     "clip": "say-mine",
+     "note": "non-bid trial",
+     "fired_late_ms": 2,
+     "onset_rec": 99.63,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 430,
+     "first_partial_ms": 584,
+     "first_partial": "Same I?",
+     "interrupt_after_onset_ms": 584,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 7,
+     "lot": 3,
+     "clip": "mind",
+     "note": "non-bid trial",
+     "fired_late_ms": 1,
+     "onset_rec": 101.59,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 630,
+     "first_partial_ms": 687,
+     "first_partial": "Never mind.",
+     "interrupt_after_onset_ms": 687,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": false,
+     "false_sold": false,
+     "release": 9
+    },
+    {
+     "call": "27b6e4",
+     "step": 8,
+     "lot": 3,
+     "clip": "mine2",
+     "note": "bid trial",
+     "fired_late_ms": 0,
+     "onset_rec": 113.68,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 540,
+     "first_partial_ms": 594,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 594,
+     "bid_to_sold_ms": 1490,
+     "interrupt_after_onset_ms": 594,
+     "heard_price": 380,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 9
+    }
+   ],
+   "events": {
+    "ev-interrupt": 8
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": [
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 298,
+     "firstSentenceMs": 308
+    },
+    {
+     "intent": "question",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 232,
+     "firstSentenceMs": 249
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 302,
+     "firstSentenceMs": null
+    },
+    {
+     "intent": "haggle",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 273,
+     "firstSentenceMs": 326
+    },
+    {
+     "intent": "leave",
+     "provider": "groq/gpt-oss-20b",
+     "ttftMs": 292,
+     "firstSentenceMs": null
+    }
+   ]
+  },
+  {
+   "call": "CA5cc4b7297ad83b5cb873d1f7e1aab8c1",
+   "name": "T01",
+   "release": 10,
+   "offset_fit": {
+    "offset_s": -171.6879,
+    "n": 17
+   },
+   "sales": [
+    {
+     "call": "aab8c1",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty, ",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "now at 300 who will take it now at 2 60 who will take it now at 2 20",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "aab8c1",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two sixty",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 2 80 who will take it now at 2 60",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "aab8c1",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 420,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at four twenty",
+     "sent_price": 420,
+     "truth": 420,
+     "whisper": "now at 500 who will take it now at 460 who will take it now at 420",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    }
+   ],
+   "steps": [
+    {
+     "call": "aab8c1",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 4: bid fired 0 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+     "fired_late_ms": 493,
+     "onset_rec": 31.16,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 340,
+     "first_partial_ms": 652,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 652,
+     "bid_to_sold_ms": 1240,
+     "interrupt_after_onset_ms": 651,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "aab8c1",
+     "step": 1,
+     "lot": 2,
+     "clip": "mine",
+     "note": "item 4: bid fired 120 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+     "fired_late_ms": 203,
+     "onset_rec": 51.41,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 530,
+     "first_partial_ms": 587,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 587,
+     "bid_to_sold_ms": 1270,
+     "interrupt_after_onset_ms": 587,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "aab8c1",
+     "step": 2,
+     "lot": 3,
+     "clip": "mine",
+     "note": "item 4: bid fired 240 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+     "fired_late_ms": 0,
+     "onset_rec": 72.63,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 630,
+     "first_partial_ms": 689,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 689,
+     "bid_to_sold_ms": 1240,
+     "interrupt_after_onset_ms": 688,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    }
+   ],
+   "events": {
+    "ev-interrupt": 3
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": []
+  },
+  {
+   "call": "CA90080a341149ccbf88f5f0e70890c94d",
+   "name": "T02",
+   "release": 10,
+   "offset_fit": {
+    "offset_s": -269.9048,
+    "n": 17
+   },
+   "sales": [
+    {
+     "call": "90c94d",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two twenty",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "now at 300 who will take it now at 260 who will take it now at 220 sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "90c94d",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two sixty",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 280 who will take it now at 260 sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "90c94d",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 420,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at four twenty, ",
+     "sent_price": 420,
+     "truth": 420,
+     "whisper": "now at 500 who will take it now at 460 who will take it now at 420",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    }
+   ],
+   "steps": [
+    {
+     "call": "90c94d",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 4: bid fired 60 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+     "fired_late_ms": 103,
+     "onset_rec": 28.54,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 600,
+     "first_partial_ms": 649,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 649,
+     "bid_to_sold_ms": 1540,
+     "interrupt_after_onset_ms": 649,
+     "heard_price": 220,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "90c94d",
+     "step": 1,
+     "lot": 2,
+     "clip": "mine",
+     "note": "item 4: bid fired 180 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+     "fired_late_ms": 4,
+     "onset_rec": 50.9,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 660,
+     "first_partial_ms": 722,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 722,
+     "bid_to_sold_ms": 1620,
+     "interrupt_after_onset_ms": 722,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "90c94d",
+     "step": 2,
+     "lot": 3,
+     "clip": "mine",
+     "note": "item 4: bid fired 300 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+     "fired_late_ms": 190,
+     "onset_rec": 72.72,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 430,
+     "first_partial_ms": 683,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 683,
+     "bid_to_sold_ms": 1710,
+     "interrupt_after_onset_ms": 683,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    }
+   ],
+   "events": {
+    "ev-interrupt": 3
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": []
+  },
+  {
+   "call": "CA75a8d7a3b72aee9b26fe1d86543e774a",
+   "name": "T03",
+   "release": 10,
+   "offset_fit": {
+    "offset_s": -386.7254,
+    "n": 16
+   },
+   "sales": [
+    {
+     "call": "3e774a",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "",
+     "sent_price": 220,
+     "truth": 260,
+     "whisper": "now at 300 who will take it now at 260 who will take it sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "3e774a",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 280,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now ",
+     "sent_price": 260,
+     "truth": 280,
+     "whisper": "now at 300 who will take it now at 280 who will take it now at 280 sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "3e774a",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 460,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now",
+     "sent_price": 420,
+     "truth": 460,
+     "whisper": "now at 500 who will take it now at 460 who will take it now at 460 who sold",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    }
+   ],
+   "steps": [
+    {
+     "call": "3e774a",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 4: bid fired 1750 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price",
+     "fired_late_ms": 5,
+     "onset_rec": 27.91,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 20,
+     "first_partial_ms": 665,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 665,
+     "bid_to_sold_ms": 1230,
+     "interrupt_after_onset_ms": 664,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "3e774a",
+     "step": 1,
+     "lot": 2,
+     "clip": "mine",
+     "note": "item 4: bid fired 1900 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price",
+     "fired_late_ms": 4,
+     "onset_rec": 47.44,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 473,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 473,
+     "bid_to_sold_ms": 1230,
+     "interrupt_after_onset_ms": 473,
+     "heard_price": 280,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "3e774a",
+     "step": 2,
+     "lot": 3,
+     "clip": "mine",
+     "note": "item 4: bid fired 2050 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price",
+     "fired_late_ms": 0,
+     "onset_rec": 67.57,
+     "agent_speaking_at_onset": false,
+     "first_partial_ms": 462,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 462,
+     "bid_to_sold_ms": 1210,
+     "interrupt_after_onset_ms": 462,
+     "heard_price": 460,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    }
+   ],
+   "events": {
+    "ev-interrupt": 3
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": []
+  },
+  {
+   "call": "CA6073104d07ccb83bf6caa13dd2f11d68",
+   "name": "T04",
+   "release": 10,
+   "offset_fit": {
+    "offset_s": -493.3759,
+    "n": 17
+   },
+   "sales": [
+    {
+     "call": "f11d68",
+     "lot": 1,
+     "outcome": "sold_caller",
+     "hammer": 220,
+     "room": 100,
+     "rule": "A2+tie",
+     "ambiguous": true,
+     "channel": "voice",
+     "heard_text": "Now at two ",
+     "sent_price": 220,
+     "truth": 220,
+     "whisper": "now at 300 who will take it now at 260 who will take it now at 220 000 you",
+     "tie_ok": true,
+     "truth_full": 260,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "f11d68",
+     "lot": 2,
+     "outcome": "sold_caller",
+     "hammer": 260,
+     "room": 100,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at two sixty",
+     "sent_price": 260,
+     "truth": 260,
+     "whisper": "now at 300 000 who will take it now at 280 000 who will take it now at 260 000",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    },
+    {
+     "call": "f11d68",
+     "lot": 3,
+     "outcome": "sold_caller",
+     "hammer": 420,
+     "room": 180,
+     "rule": "A2",
+     "ambiguous": false,
+     "channel": "voice",
+     "heard_text": "Now at four twenty",
+     "sent_price": 420,
+     "truth": 420,
+     "whisper": "now at 500 who will take it now at 460 who will take it now at 420",
+     "error_steps": 0,
+     "exact": true,
+     "correct": true,
+     "release": 10
+    }
+   ],
+   "steps": [
+    {
+     "call": "f11d68",
+     "step": 0,
+     "lot": 1,
+     "clip": "mine",
+     "note": "item 4: bid fired 2300 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)",
+     "fired_late_ms": 4,
+     "onset_rec": 30.25,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 490,
+     "first_partial_ms": 539,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 539,
+     "bid_to_sold_ms": 1150,
+     "interrupt_after_onset_ms": 538,
+     "heard_price": 220,
+     "rule": "A2+tie",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "f11d68",
+     "step": 1,
+     "lot": 2,
+     "clip": "mine",
+     "note": "item 4: bid fired 2400 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)",
+     "fired_late_ms": 0,
+     "onset_rec": 52.62,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 570,
+     "first_partial_ms": 645,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 645,
+     "bid_to_sold_ms": 1260,
+     "interrupt_after_onset_ms": 644,
+     "heard_price": 260,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    },
+    {
+     "call": "f11d68",
+     "step": 2,
+     "lot": 3,
+     "clip": "mine",
+     "note": "item 4: bid fired 2500 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)",
+     "fired_late_ms": 3,
+     "onset_rec": 74.35,
+     "agent_speaking_at_onset": true,
+     "stop_ms": 500,
+     "first_partial_ms": 577,
+     "first_partial": "Mine.",
+     "mine_capture_ms": 577,
+     "bid_to_sold_ms": 1260,
+     "interrupt_after_onset_ms": 576,
+     "heard_price": 420,
+     "rule": "A2",
+     "sale_after": true,
+     "release": 10
+    }
+   ],
+   "events": {
+    "ev-interrupt": 3
+   },
+   "pace_fallbacks": 0,
+   "end": [
+    {
+     "reason": "complete",
+     "lots": 3,
+     "won": 3
+    }
+   ],
+   "answers": []
+  }
+ ]
+}

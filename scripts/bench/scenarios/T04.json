@@ -1,0 +1,33 @@
+{
+ "name": "T04",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "nth": 2,
+   "after": 2300,
+   "do": "mine",
+   "note": "item 4: bid fired 2300 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "nth": 2,
+   "after": 2400,
+   "do": "mine",
+   "note": "item 4: bid fired 2400 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "nth": 2,
+   "after": 2500,
+   "do": "mine",
+   "note": "item 4: bid fired 2500 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)"
+  }
+ ],
+ "maxMs": 200000
+}

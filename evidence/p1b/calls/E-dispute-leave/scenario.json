@@ -1,0 +1,117 @@
+{
+ "scenario": {
+  "name": "E-dispute-leave",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 900,
+    "do": "mine",
+    "price": 220,
+    "note": "bid"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 1200,
+    "do": "dispute",
+    "price": 260,
+    "note": "dispute after a sale"
+   },
+   {
+    "lot": 2,
+    "on": "still",
+    "after": 1200,
+    "do": "leave",
+    "note": "leave asked"
+   },
+   {
+    "lot": 2,
+    "on": "kind",
+    "after": 800,
+    "do": "yes",
+    "kind": "leave-ask",
+    "note": "confirm leave"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CAab510d0294c43d68b885ebd240c2d667",
+ "fired": [
+  {
+   "step": 0,
+   "note": "bid",
+   "do": "mine",
+   "triggerWall": 1796432677785.884,
+   "targetWall": 1796432678685.884,
+   "firedWall": 1796432678687,
+   "lateMs": 1
+  },
+  {
+   "step": 1,
+   "note": "dispute after a sale",
+   "do": "dispute",
+   "triggerWall": 1796432700205.318,
+   "targetWall": 1796432701405.318,
+   "firedWall": 1796432701408,
+   "lateMs": 3
+  },
+  {
+   "step": 2,
+   "note": "leave asked",
+   "do": "leave",
+   "triggerWall": 1796432704527.153,
+   "targetWall": 1796432705727.153,
+   "firedWall": 1796432705730,
+   "lateMs": 3
+  },
+  {
+   "step": 3,
+   "note": "confirm leave",
+   "do": "yes",
+   "triggerWall": 1796432707922.216,
+   "targetWall": 1796432708722.216,
+   "firedWall": 1796432708724,
+   "lateMs": 2
+  }
+ ],
+ "stepsFired": 4,
+ "stepsTotal": 4,
+ "browserLog": [
+  [
+   1647.7000000029802,
+   "accept"
+  ],
+  [
+   32248,
+   "clip",
+   "mine",
+   32248
+  ],
+  [
+   54968.90000000596,
+   "clip",
+   "dispute",
+   54968.90000000596
+  ],
+  [
+   59291.20000000298,
+   "clip",
+   "leave",
+   59291.20000000298
+  ],
+  [
+   62285,
+   "clip",
+   "yes",
+   62285
+  ],
+  [
+   71868.79999999702,
+   "disconnect"
+  ]
+ ]
+}

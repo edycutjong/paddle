@@ -36,6 +36,14 @@ The audio itself stays out of git; Twilio keeps the recording and its SID is in 
 - **Heard-price truth.** For each caller sale, the last price sent in that lot that Whisper transcribed as a *complete*
   number (words, digits or "$2.80" form) before the hammer line. The server's hammer price is **exact** when it equals
   this. Error in clock steps = (hammer − truth) / step; **overcharge** = error > 0.
+- **Boundary prices and ties.** Whisper completes a word an interrupt cut off: on call T04 the agent audio stopped
+  0.53 s into "Now at two twenty" (CR's `tokensPlayed`: "Now at two ") and Whisper still wrote "at $220,000.". A
+  price whose Whisper word ends within 150 ms of the end of its agent audio segment is a *boundary* price. The plain
+  truth above keeps it. A sale the server flagged `A2+tie` is judged a **genuine tie** only when its truth is a
+  boundary price, the last price the audio carried on after is one clock step above the hammer, and the cut phrase
+  began that next price. Such a sale is **correct** (`tie_ok`) when the hammer is that half-heard next price, and it
+  is left out of the exact count. `A2+tie` on a sale at the plain truth is the pre-c8b5562 false-tie label (right
+  price, wrong flag) and is counted as exact. **Correct** = exact or `tie_ok`.
 - **Clock alignment.** Server time maps onto the recording by one constant offset per call, fitted between every
   `agentSpeaking:on` event and the nearest agent-channel audio onset (energy VAD), with pairs more than 400 ms off excluded.
 - **Stop latency.** Caller-clip onset (energy VAD, caller channel) → end of the agent audio segment playing at that onset.

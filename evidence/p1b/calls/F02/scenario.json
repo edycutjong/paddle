@@ -1,0 +1,89 @@
+{
+ "scenario": {
+  "name": "F02",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 900,
+    "do": "say-mine",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1100,
+    "do": "mine",
+    "nth": 5,
+    "note": "bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 1100,
+    "do": "mine-mean",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 950,
+    "do": "mine3",
+    "nth": 4,
+    "note": "bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 900,
+    "do": "shout-mine",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 450,
+    "do": "mine2",
+    "nth": 5,
+    "note": "bid trial"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA430d634b3d960136bd8eef93321a7e1b",
+ "fired": [
+  {
+   "step": 0,
+   "note": "non-bid trial",
+   "do": "say-mine",
+   "triggerWall": 1796433177026.812,
+   "targetWall": 1796433177926.812,
+   "firedWall": 1796433177928,
+   "lateMs": 1
+  }
+ ],
+ "stepsFired": 1,
+ "stepsTotal": 6,
+ "browserLog": [
+  [
+   1696.7000000029802,
+   "accept"
+  ],
+  [
+   28406.70000000298,
+   "clip",
+   "say-mine",
+   28406.70000000298
+  ],
+  [
+   114403.79999999702,
+   "disconnect"
+  ]
+ ]
+}

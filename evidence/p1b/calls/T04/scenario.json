@@ -1,0 +1,95 @@
+{
+ "scenario": {
+  "name": "T04",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "nth": 2,
+    "after": 2300,
+    "do": "mine",
+    "note": "item 4: bid fired 2300 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "nth": 2,
+    "after": 2400,
+    "do": "mine",
+    "note": "item 4: bid fired 2400 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "nth": 2,
+    "after": 2500,
+    "do": "mine",
+    "note": "item 4: bid fired 2500 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)"
+   }
+  ],
+  "maxMs": 200000
+ },
+ "sid": "CA6073104d07ccb83bf6caa13dd2f11d68",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 4: bid fired 2300 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)",
+   "do": "mine",
+   "triggerWall": 1796435674530.324,
+   "targetWall": 1796435676830.324,
+   "firedWall": 1796435676834,
+   "lateMs": 4
+  },
+  {
+   "step": 1,
+   "note": "item 4: bid fired 2400 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)",
+   "do": "mine",
+   "triggerWall": 1796435696829.985,
+   "targetWall": 1796435699229.985,
+   "firedWall": 1796435699230,
+   "lateMs": 0
+  },
+  {
+   "step": 2,
+   "note": "item 4: bid fired 2500 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window)",
+   "do": "mine",
+   "triggerWall": 1796435718449.741,
+   "targetWall": 1796435720949.741,
+   "firedWall": 1796435720953,
+   "lateMs": 3
+  }
+ ],
+ "stepsFired": 3,
+ "stepsTotal": 3,
+ "browserLog": [
+  [
+   1771.0999999940395,
+   "accept"
+  ],
+  [
+   32011.39999999106,
+   "clip",
+   "mine",
+   32011.39999999106
+  ],
+  [
+   54406.79999999702,
+   "clip",
+   "mine",
+   54406.79999999702
+  ],
+  [
+   76130.09999999404,
+   "clip",
+   "mine",
+   76130.09999999404
+  ],
+  [
+   89709.19999998808,
+   "disconnect"
+  ]
+ ]
+}

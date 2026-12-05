@@ -1,0 +1,95 @@
+{
+ "scenario": {
+  "name": "T03",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "nth": 2,
+    "after": 1750,
+    "do": "mine",
+    "note": "item 4: bid fired 1750 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "nth": 2,
+    "after": 1900,
+    "do": "mine",
+    "note": "item 4: bid fired 1900 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "nth": 2,
+    "after": 2050,
+    "do": "mine",
+    "note": "item 4: bid fired 2050 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price"
+   }
+  ],
+  "maxMs": 200000
+ },
+ "sid": "CA75a8d7a3b72aee9b26fe1d86543e774a",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 4: bid fired 1750 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price",
+   "do": "mine",
+   "triggerWall": 1796435566105.151,
+   "targetWall": 1796435567855.151,
+   "firedWall": 1796435567860,
+   "lateMs": 5
+  },
+  {
+   "step": 1,
+   "note": "item 4: bid fired 1900 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price",
+   "do": "mine",
+   "triggerWall": 1796435585485.01,
+   "targetWall": 1796435587385.01,
+   "firedWall": 1796435587389,
+   "lateMs": 4
+  },
+  {
+   "step": 2,
+   "note": "item 4: bid fired 2050 ms after clock phrase 2 was sent, so its interrupt lands while phrase 3 speaks its price",
+   "do": "mine",
+   "triggerWall": 1796435605464.62,
+   "targetWall": 1796435607514.62,
+   "firedWall": 1796435607515,
+   "lateMs": 0
+  }
+ ],
+ "stepsFired": 3,
+ "stepsTotal": 3,
+ "browserLog": [
+  [
+   1759.2999999970198,
+   "accept"
+  ],
+  [
+   29490.79999999702,
+   "clip",
+   "mine",
+   29490.79999999702
+  ],
+  [
+   49019.5,
+   "clip",
+   "mine",
+   49019.5
+  ],
+  [
+   69145,
+   "clip",
+   "mine",
+   69145
+  ],
+  [
+   82862.39999999106,
+   "disconnect"
+  ]
+ ]
+}

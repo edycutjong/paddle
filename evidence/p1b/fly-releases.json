@@ -1,5 +1,10 @@
 [
  {
+  "Version": 10,
+  "CreatedAt": "2026-12-05T01:45:46Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91Y0V2WRHMHF23FQ9NYPQQT"
+ },
+ {
   "Version": 9,
   "CreatedAt": "2026-12-05T01:32:49Z",
   "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91X8YKMS3TXRHDM7XD4B0VA"

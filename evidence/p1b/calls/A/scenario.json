@@ -1,0 +1,111 @@
+{
+ "scenario": {
+  "name": "A-core",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1300,
+    "do": "mine",
+    "price": 180,
+    "note": "item 3 clean sale"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 1200,
+    "do": "how-old",
+    "price": 240,
+    "note": "item 7 question"
+   },
+   {
+    "lot": 2,
+    "on": "kind",
+    "after": 500,
+    "do": "mine2",
+    "kind": "answer",
+    "note": "item 7b mine during the answer"
+   },
+   {
+    "lot": 3,
+    "on": "round",
+    "after": 0,
+    "do": "none",
+    "note": "item 9 silence -> room"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA3c67ff9ea8640fb8a9795223efc519eb",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 3 clean sale",
+   "do": "mine",
+   "triggerWall": 1796431723200.208,
+   "targetWall": 1796431724500.208,
+   "firedWall": 1796431724505,
+   "lateMs": 5
+  },
+  {
+   "step": 1,
+   "note": "item 7 question",
+   "do": "how-old",
+   "triggerWall": 1796431752042.361,
+   "targetWall": 1796431753242.361,
+   "firedWall": 1796431753246,
+   "lateMs": 4
+  },
+  {
+   "step": 2,
+   "note": "item 7b mine during the answer",
+   "do": "mine2",
+   "triggerWall": 1796431755055.554,
+   "targetWall": 1796431755555.554,
+   "firedWall": 1796431755558,
+   "lateMs": 2
+  },
+  {
+   "step": 3,
+   "note": "item 9 silence -> room",
+   "do": "none",
+   "triggerWall": 1796431763773.023,
+   "targetWall": 1796431763773.023,
+   "firedWall": 1796431763952,
+   "lateMs": 179
+  }
+ ],
+ "stepsFired": 4,
+ "stepsTotal": 4,
+ "browserLog": [
+  [
+   1802,
+   "accept"
+  ],
+  [
+   35457.70000000298,
+   "clip",
+   "mine",
+   35457.70000000298
+  ],
+  [
+   64198.40000000596,
+   "clip",
+   "how-old",
+   64198.40000000596
+  ],
+  [
+   66510.40000000596,
+   "clip",
+   "mine2",
+   66510.40000000596
+  ],
+  [
+   123075.5,
+   "disconnect"
+  ]
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "scenario": {
+  "name": "T01",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "nth": 3,
+    "after": 0,
+    "do": "mine",
+    "note": "item 4: bid fired 0 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "nth": 3,
+    "after": 120,
+    "do": "mine",
+    "note": "item 4: bid fired 120 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "nth": 3,
+    "after": 240,
+    "do": "mine",
+    "note": "item 4: bid fired 240 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price"
+   }
+  ],
+  "maxMs": 200000
+ },
+ "sid": "CA5cc4b7297ad83b5cb873d1f7e1aab8c1",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 4: bid fired 0 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+   "do": "mine",
+   "triggerWall": 1796435355582.056,
+   "targetWall": 1796435355582.056,
+   "firedWall": 1796435356075,
+   "lateMs": 493
+  },
+  {
+   "step": 1,
+   "note": "item 4: bid fired 120 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+   "do": "mine",
+   "triggerWall": 1796435376002.476,
+   "targetWall": 1796435376122.476,
+   "firedWall": 1796435376325,
+   "lateMs": 203
+  },
+  {
+   "step": 2,
+   "note": "item 4: bid fired 240 ms after the clock phrase was sent, aiming its interrupt at the half-spoken price",
+   "do": "mine",
+   "triggerWall": 1796435397302.726,
+   "targetWall": 1796435397542.726,
+   "firedWall": 1796435397543,
+   "lateMs": 0
+  }
+ ],
+ "stepsFired": 3,
+ "stepsTotal": 3,
+ "browserLog": [
+  [
+   1617.5,
+   "accept"
+  ],
+  [
+   32930.90000000596,
+   "clip",
+   "mine",
+   32930.90000000596
+  ],
+  [
+   53180.60000000894,
+   "clip",
+   "mine",
+   53180.60000000894
+  ],
+  [
+   74398.30000001192,
+   "clip",
+   "mine",
+   74398.30000001192
+  ],
+  [
+   87960.60000000894,
+   "disconnect"
+  ]
+ ]
+}

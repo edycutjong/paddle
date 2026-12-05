@@ -48,7 +48,9 @@ def wilson(k, n, z=1.96):
 
 steps, sales, answers = rows('report.csv'), rows('report-sales.csv'), rows('report-answers.csv')
 truthed = [s for s in sales if s['outcome'] == 'sold_caller' and s['truth'] not in ('', None)]
-exact = sum(s['exact'] == 'True' for s in truthed)
+exact_rows = [s for s in truthed if s.get('exact') in ('True', 'False')]  # a genuine tie is judged by tie_ok instead
+exact = sum(s['exact'] == 'True' for s in exact_rows)
+correct = sum(s.get('correct') == 'True' for s in truthed)
 nonbid = [s for s in steps if s.get('false_sold') in ('True', 'False')]
 S = {}
 
@@ -58,8 +60,12 @@ def dist(key, xs):
 
 
 S['calls'] = len({s['call'] for s in steps} | {s['call'] for s in sales})
-S['heard_exact_k'], S['heard_exact_n'] = exact, len(truthed)
-S['heard_exact_wilson95_lo'], S['heard_exact_wilson95_hi'] = wilson(exact, len(truthed))
+S['heard_exact_k'], S['heard_exact_n'] = exact, len(exact_rows)
+S['heard_exact_wilson95_lo'], S['heard_exact_wilson95_hi'] = wilson(exact, len(exact_rows))
+S['tie_to_bidder_k'] = sum(s.get('tie_ok') == 'True' for s in truthed)
+S['tie_to_bidder_n'] = sum(s.get('tie_ok') in ('True', 'False') for s in truthed)
+S['heard_correct_k'], S['heard_correct_n'] = correct, len(truthed)
+S['heard_correct_wilson95_lo'], S['heard_correct_wilson95_hi'] = wilson(correct, len(truthed))
 S['overcharge_k'] = sum(1 for s in truthed if (num(s.get('error_steps')) or 0) > 0)
 S['false_sold_k'], S['false_sold_n'] = sum(s['false_sold'] == 'True' for s in nonbid), len(nonbid)
 S['false_sold_wilson95_hi'] = wilson(S['false_sold_k'], len(nonbid))[1]

@@ -1,0 +1,2047 @@
+{
+ "callSid": "CA7e11311b2d75921c2274e11aa2d054a3",
+ "rows": [
+  {
+   "t": 96783.427,
+   "wall": 1796432953321.982,
+   "k": "http-voice",
+   "from": "client:paddle-bench",
+   "callStatus": "ringing",
+   "direction": "inbound",
+   "profile": "baseline",
+   "mode": "public"
+  },
+  {
+   "t": 96784.817,
+   "wall": 1796432953323.372,
+   "k": "caller",
+   "paddle": 835,
+   "calls": 10,
+   "lotsWon": 14,
+   "returning": true
+  },
+  {
+   "t": 96824.488,
+   "wall": 1796432953363.044,
+   "k": "ws-open",
+   "at": 96821.405
+  },
+  {
+   "t": 96824.615,
+   "wall": 1796432953363.17,
+   "k": "in-setup",
+   "msg": {
+    "type": "setup",
+    "sessionId": "VXc64b457690d550ff19391b3cbc1ccc73",
+    "callSid": "CA7e11311b2d75921c2274e11aa2d054a3",
+    "parentCallSid": "",
+    "from": "client:paddle-bench",
+    "to": "",
+    "forwardedFrom": "",
+    "callerName": "",
+    "direction": "inbound",
+    "callType": "CLIENT",
+    "callStatus": "RINGING",
+    "accountSid": "AC[account]",
+    "applicationSid": "AP[app]",
+    "customParameters": {
+     "mode": "public",
+     "cap": "60",
+     "profile": "baseline",
+     "catalogue": "demo"
+    },
+    "connectionType": "initial"
+   }
+  },
+  {
+   "t": 96825.779,
+   "wall": 1796432953364.334,
+   "k": "plan",
+   "day": "2026-12-04",
+   "demo": true,
+   "paddle": 835,
+   "rounds": [
+    {
+     "lotNo": 1,
+     "id": 199408,
+     "ladder": [
+      300,
+      260,
+      220,
+      180,
+      140,
+      100
+     ],
+     "room": 100,
+     "teaching": false,
+     "est": [
+      300,
+      500
+     ]
+    },
+    {
+     "lotNo": 2,
+     "id": 187197,
+     "ladder": [
+      300,
+      280,
+      260,
+      240,
+      220,
+      200,
+      180,
+      160,
+      140,
+      120,
+      100
+     ],
+     "room": 100,
+     "teaching": false,
+     "est": [
+      300,
+      500
+     ]
+    },
+    {
+     "lotNo": 3,
+     "id": 505645,
+     "ladder": [
+      500,
+      460,
+      420,
+      380,
+      340,
+      300,
+      260,
+      220,
+      180,
+      140,
+      100
+     ],
+     "room": 180,
+     "teaching": false,
+     "est": [
+      300,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "t": 96826.151,
+   "wall": 1796432953364.706,
+   "k": "recording-requested"
+  },
+  {
+   "t": 96828.52,
+   "wall": 1796432953367.075,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "configUpdated",
+    "value": {
+     "session": {
+      "ttsLanguage": "en-US",
+      "transcriptionLanguage": "en-US",
+      "interruptible": "any",
+      "preemptible": "false",
+      "reportInputDuringAgentSpeech": "any",
+      "dtmfDetection": "true",
+      "echoPromptFiltering": "false",
+      "partialPrompts": "true",
+      "speechTimeout": "1000",
+      "turnDetection": "true",
+      "includeInPrompt": "turn-state",
+      "ignoreBackchannel": "false",
+      "interruptSensitivity": "high",
+      "profanityFilter": "true",
+      "backgroundNoiseReduction": "false",
+      "eotThreshold": "0.8",
+      "turnMinSilence": "300"
+     }
+    }
+   }
+  },
+  {
+   "t": 96828.687,
+   "wall": 1796432953367.242,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "configUpdated",
+    "value": {
+     "language": [
+      {
+       "code": "en-US",
+       "ttsProvider": "elevenlabs",
+       "voice": "UgBBYS2sOqTuMpoF3BR0",
+       "byottsConnector": "",
+       "ttsTextNormalization": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": 96856.904,
+   "wall": 1796432953395.459,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "configUpdated",
+    "value": {
+     "language": [
+      {
+       "code": "en-US",
+       "transcriptionProvider": "deepgram",
+       "speechModel": "nova-3-general",
+       "hints": "mine,bid,sold,yes",
+       "asrSmartFormat": "true"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": 97079.662,
+   "wall": 1796432953618.217,
+   "k": "recording-start",
+   "ok": true,
+   "sid": "RE[number]d52cd1cde378744c610f0",
+   "attempts": [
+    {
+     "atMs": 0,
+     "status": 201
+    }
+   ]
+  },
+  {
+   "t": 97852.257,
+   "wall": 1796432954390.812,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 99067.525,
+   "wall": 1796432955606.08,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Telephone saleroom."
+   }
+  },
+  {
+   "t": 101867.351,
+   "wall": 1796432958405.906,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Shout MINE, or press any key, to buy at the price you hear."
+   }
+  },
+  {
+   "t": 106387.413,
+   "wall": 1796432962925.968,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " I'm the auctioneer, an AI, and this call is recorded so every hammer price can be checked."
+   }
+  },
+  {
+   "t": 110527.506,
+   "wall": 1796432967066.061,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Welcome back, paddle eight thirty five: you own fourteen lots."
+   }
+  },
+  {
+   "t": 110527.673,
+   "wall": 1796432967066.228,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 110527.887,
+   "wall": 1796432967066.442,
+   "k": "greeting-done",
+   "src": "agent-speaking-off"
+  },
+  {
+   "t": 110527.957,
+   "wall": 1796432967066.512,
+   "k": "round-start",
+   "round": 0,
+   "lotNo": 1,
+   "objectId": 199408,
+   "ladder": [
+    300,
+    260,
+    220,
+    180,
+    140,
+    100
+   ],
+   "roomPrice": 100,
+   "teaching": false
+  },
+  {
+   "t": 110528.15,
+   "wall": 1796432967066.704,
+   "k": "out-text",
+   "round": 0,
+   "seq": 0,
+   "price": null,
+   "text": "Lot one. Pocket watch, by Robert Roskell, 1820 to 21. ",
+   "kind": "card",
+   "interruptible": true
+  },
+  {
+   "t": 110795.544,
+   "wall": 1796432967334.099,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 111045.733,
+   "wall": 1796432967584.288,
+   "k": "out-text",
+   "round": 0,
+   "seq": 1,
+   "price": null,
+   "text": "Picture a sleek gold pocket watch, once used to keep time on clandestine midnight rendezvous. ",
+   "kind": "colour",
+   "interruptible": true
+  },
+  {
+   "t": 111046.057,
+   "wall": 1796432967584.612,
+   "k": "out-text",
+   "round": 0,
+   "seq": 2,
+   "price": null,
+   "text": "Game value, three hundred to five hundred. ",
+   "kind": "estimate",
+   "interruptible": true
+  },
+  {
+   "t": 114707.107,
+   "wall": 1796432971245.662,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Lot one. Pocket watch, by Robert Roskell, 1820 to 21."
+   }
+  },
+  {
+   "t": 119129.423,
+   "wall": 1796432975667.978,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Picture a sleek gold pocket watch, once used to keep time on clandestine midnight rendezvous."
+   }
+  },
+  {
+   "t": 121126.948,
+   "wall": 1796432977665.503,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Game value, three hundred to five hundred."
+   }
+  },
+  {
+   "t": 121127.18,
+   "wall": 1796432977665.735,
+   "k": "phrase-played",
+   "seq": 2,
+   "kind": "estimate",
+   "sinceSendMs": 10081
+  },
+  {
+   "t": 121127.269,
+   "wall": 1796432977665.824,
+   "k": "clock-start",
+   "round": 0,
+   "start": 300
+  },
+  {
+   "t": 121127.46,
+   "wall": 1796432977666.015,
+   "k": "out-text",
+   "round": 0,
+   "seq": 3,
+   "price": 300,
+   "text": "Now at three hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 121127.697,
+   "wall": 1796432977666.252,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 121353.893,
+   "wall": 1796432977892.448,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 123084.721,
+   "wall": 1796432979623.276,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 123085.078,
+   "wall": 1796432979623.633,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 123087.564,
+   "wall": 1796432979626.119,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at three hundred, who will take it"
+   }
+  },
+  {
+   "t": 123087.696,
+   "wall": 1796432979626.251,
+   "k": "phrase-played",
+   "seq": 3,
+   "kind": "clock",
+   "sinceSendMs": 1960.1
+  },
+  {
+   "t": 123087.852,
+   "wall": 1796432979626.407,
+   "k": "out-text",
+   "round": 0,
+   "seq": 4,
+   "price": 260,
+   "text": "Now at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 123088.023,
+   "wall": 1796432979626.578,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at three hundred, who will take it",
+    "durationUntilInterruptMs": 1733
+   }
+  },
+  {
+   "t": 123088.293,
+   "wall": 1796432979626.848,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "Now at three hundred, who will take it",
+   "durMs": 1733,
+   "heardPrice": 300,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 260,
+   "from": "clock"
+  },
+  {
+   "t": 123089.006,
+   "wall": 1796432979627.561,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway,",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 123090.069,
+   "wall": 1796432979628.624,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 123090.151,
+   "wall": 1796432979628.706,
+   "k": "interrupt-ignored",
+   "state": "frozen"
+  },
+  {
+   "t": 123283.922,
+   "wall": 1796432979822.477,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 123543.241,
+   "wall": 1796432980081.796,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So anyway, I",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 123770.19,
+   "wall": 1796432980308.745,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 123977.234,
+   "wall": 1796432980515.789,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him that",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 124180.097,
+   "wall": 1796432980718.652,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 124363.205,
+   "wall": 1796432980901.76,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 124567.261,
+   "wall": 1796432981105.816,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 125001.329,
+   "wall": 1796432981539.884,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 125505.313,
+   "wall": 1796432982043.868,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again, and he",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 125933.924,
+   "wall": 1796432982472.479,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again, and he said it",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 126110.807,
+   "wall": 1796432982649.362,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again, and he said it is",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 126383.249,
+   "wall": 1796432982921.804,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again, and he said it is always",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 126949.933,
+   "wall": 1796432983488.488,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again, and he said it is always late",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 126999.579,
+   "wall": 1796432983538.134,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 127228.828,
+   "wall": 1796432983767.383,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesday.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 127634.625,
+   "wall": 1796432984173.18,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 128075.849,
+   "wall": 1796432984614.404,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 128308.823,
+   "wall": 1796432984847.378,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 128511.347,
+   "wall": 1796432985049.902,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 128699.202,
+   "wall": 1796432985237.757,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 129089.454,
+   "wall": 1796432985628.009,
+   "k": "frozen-ceiling"
+  },
+  {
+   "t": 129089.777,
+   "wall": 1796432985628.332,
+   "k": "no-bid",
+   "why": "ceiling",
+   "price": 300
+  },
+  {
+   "t": 129090.131,
+   "wall": 1796432985628.686,
+   "k": "out-text",
+   "round": 0,
+   "seq": 5,
+   "price": 260,
+   "text": "No bid heard. Shout the word, or press any key. Now at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 129092.714,
+   "wall": 1796432985631.269,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 129093.106,
+   "wall": 1796432985631.662,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "",
+   "durMs": 0,
+   "heardPrice": 300,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 260,
+   "from": "clock"
+  },
+  {
+   "t": 129454.861,
+   "wall": 1796432985993.416,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 129650.292,
+   "wall": 1796432986188.847,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 129846.86,
+   "wall": 1796432986385.416,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because last",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 130388.412,
+   "wall": 1796432986926.967,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 130573.383,
+   "wall": 1796432987111.938,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 131030.356,
+   "wall": 1796432987568.911,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 131470.546,
+   "wall": 1796432988009.101,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 131658.312,
+   "wall": 1796432988196.867,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 132150.977,
+   "wall": 1796432988689.532,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 132312.86,
+   "wall": 1796432988851.415,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 132506.185,
+   "wall": 1796432989044.74,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 132919.893,
+   "wall": 1796432989458.449,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 133120.125,
+   "wall": 1796432989658.68,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before it was canceled,",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 133361.608,
+   "wall": 1796432989900.163,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled in time",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 133595.284,
+   "wall": 1796432990133.839,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 133803.814,
+   "wall": 1796432990342.369,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 134319.382,
+   "wall": 1796432990857.937,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And no",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 134534.782,
+   "wall": 1796432991073.337,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 134925.306,
+   "wall": 1796432991463.861,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 135094.048,
+   "wall": 1796432991632.603,
+   "k": "frozen-ceiling"
+  },
+  {
+   "t": 135094.215,
+   "wall": 1796432991632.77,
+   "k": "no-bid",
+   "why": "ceiling",
+   "price": 300
+  },
+  {
+   "t": 135094.515,
+   "wall": 1796432991633.07,
+   "k": "out-text",
+   "round": 0,
+   "seq": 6,
+   "price": 260,
+   "text": "No bid heard. Now at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 135097.075,
+   "wall": 1796432991635.63,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 135097.418,
+   "wall": 1796432991635.973,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "",
+   "durMs": 0,
+   "heardPrice": 300,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 260,
+   "from": "clock"
+  },
+  {
+   "t": 135100.98,
+   "wall": 1796432991639.535,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 135322.894,
+   "wall": 1796432991861.449,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us any",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 135562.766,
+   "wall": 1796432992101.321,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 136111.206,
+   "wall": 1796432992649.761,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 136294.513,
+   "wall": 1796432992833.068,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 136814.541,
+   "wall": 1796432993353.096,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 136953.092,
+   "wall": 1796432993491.647,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 137179.396,
+   "wall": 1796432993717.951,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 137565.525,
+   "wall": 1796432994104.08,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 137759.391,
+   "wall": 1796432994297.946,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 137996.535,
+   "wall": 1796432994535.09,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 138186.098,
+   "wall": 1796432994724.653,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 138464.857,
+   "wall": 1796432995003.412,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 138863.297,
+   "wall": 1796432995401.852,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 139102.908,
+   "wall": 1796432995641.463,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 139319.164,
+   "wall": 1796432995857.719,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 139690.537,
+   "wall": 1796432996229.092,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 140193.85,
+   "wall": 1796432996732.405,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and the",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 140455.458,
+   "wall": 1796432996994.013,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 140651.598,
+   "wall": 1796432997190.153,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 140844.882,
+   "wall": 1796432997383.437,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 141098.087,
+   "wall": 1796432997636.642,
+   "k": "frozen-ceiling"
+  },
+  {
+   "t": 141098.284,
+   "wall": 1796432997636.839,
+   "k": "no-bid",
+   "why": "ceiling",
+   "price": 300
+  },
+  {
+   "t": 141098.616,
+   "wall": 1796432997637.171,
+   "k": "out-text",
+   "round": 0,
+   "seq": 7,
+   "price": 260,
+   "text": "No bid heard. Now at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 141101.095,
+   "wall": 1796432997639.651,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 141101.345,
+   "wall": 1796432997639.9,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "",
+   "durMs": 0,
+   "heardPrice": 300,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 260,
+   "from": "clock"
+  },
+  {
+   "t": 141233.598,
+   "wall": 1796432997772.152,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man came along",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 141603.201,
+   "wall": 1796432998141.756,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 141891.973,
+   "wall": 1796432998430.528,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man came along selling",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 142621.403,
+   "wall": 1796432999159.958,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 142621.544,
+   "wall": 1796432999160.099,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man came along selling",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 142677.809,
+   "wall": 1796432999216.364,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 142677.998,
+   "wall": 1796432999216.553,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  },
+  {
+   "t": 142906.96,
+   "wall": 1796432999445.515,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 142986.554,
+   "wall": 1796432999525.109,
+   "k": "out-text",
+   "round": 0,
+   "seq": 8,
+   "price": null,
+   "text": "I hear your frustration, but the pocket watch remains unchanged. ",
+   "kind": "answer",
+   "interruptible": true
+  },
+  {
+   "t": 142986.805,
+   "wall": 1796432999525.36,
+   "k": "answer",
+   "intent": "chatter",
+   "provider": "groq/gpt-oss-20b",
+   "ttftMs": 347,
+   "firstSentenceMs": 365,
+   "sentences": 1
+  },
+  {
+   "t": 142986.995,
+   "wall": 1796432999525.55,
+   "k": "out-text",
+   "round": 0,
+   "seq": 9,
+   "price": 300,
+   "text": "Still at three hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 142989.058,
+   "wall": 1796432999527.613,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 142989.368,
+   "wall": 1796432999527.923,
+   "k": "ev-interrupt",
+   "round": 0,
+   "utterance": "",
+   "durMs": 0,
+   "heardPrice": 300,
+   "rule": "A2",
+   "ambiguous": false,
+   "sentPrice": 300,
+   "from": "clock"
+  },
+  {
+   "t": 142991.291,
+   "wall": 1796432999529.846,
+   "k": "in-interrupt",
+   "msg": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "",
+    "durationUntilInterruptMs": 0
+   }
+  },
+  {
+   "t": 142991.428,
+   "wall": 1796432999529.983,
+   "k": "interrupt-ignored",
+   "state": "frozen"
+  },
+  {
+   "t": 143146.514,
+   "wall": 1796432999685.069,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 143341.425,
+   "wall": 1796432999879.98,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 143758.345,
+   "wall": 1796433000296.9,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 144360.775,
+   "wall": 1796433000899.33,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 144636.463,
+   "wall": 1796433001175.018,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 145019.236,
+   "wall": 1796433001557.791,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 145455.274,
+   "wall": 1796433001993.829,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 145647.761,
+   "wall": 1796433002186.317,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All which I thought was rather enterprising of him. All things",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 146279.886,
+   "wall": 1796433002818.441,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things considered,",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "interim"
+   }
+  },
+  {
+   "t": 147848.218,
+   "wall": 1796433004386.773,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "clientSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 147848.431,
+   "wall": 1796433004386.986,
+   "k": "in-prompt",
+   "msg": {
+    "type": "prompt",
+    "voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things considered,",
+    "lang": "en-US",
+    "last": true,
+    "turnState": "end"
+   }
+  },
+  {
+   "t": 148291.423,
+   "wall": 1796433004829.978,
+   "k": "answer",
+   "intent": "unclear",
+   "provider": "groq/gpt-oss-20b",
+   "ttftMs": 442,
+   "firstSentenceMs": null,
+   "sentences": 0
+  },
+  {
+   "t": 148291.569,
+   "wall": 1796433004830.124,
+   "k": "no-bid",
+   "why": "unclear",
+   "price": 300
+  },
+  {
+   "t": 148291.814,
+   "wall": 1796433004830.369,
+   "k": "out-text",
+   "round": 0,
+   "seq": 10,
+   "price": 300,
+   "text": "No bid heard. Still at three hundred, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 148484.32,
+   "wall": 1796433005022.875,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 149368.732,
+   "wall": 1796433005907.287,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "No bid heard."
+   }
+  },
+  {
+   "t": 151047.514,
+   "wall": 1796433007586.069,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Still at three hundred, who will take it?"
+   }
+  },
+  {
+   "t": 151047.799,
+   "wall": 1796433007586.354,
+   "k": "phrase-played",
+   "seq": 10,
+   "kind": "clock",
+   "sinceSendMs": 2755.9
+  },
+  {
+   "t": 151048.012,
+   "wall": 1796433007586.567,
+   "k": "out-text",
+   "round": 0,
+   "seq": 11,
+   "price": 260,
+   "text": "Now at two sixty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 151048.341,
+   "wall": 1796433007586.896,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 151277.226,
+   "wall": 1796433007815.782,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 153227.177,
+   "wall": 1796433009765.732,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two sixty, who will take it?"
+   }
+  },
+  {
+   "t": 153227.366,
+   "wall": 1796433009765.921,
+   "k": "phrase-played",
+   "seq": 11,
+   "kind": "clock",
+   "sinceSendMs": 2179.2
+  },
+  {
+   "t": 153227.542,
+   "wall": 1796433009766.097,
+   "k": "out-text",
+   "round": 0,
+   "seq": 12,
+   "price": 220,
+   "text": "Now at two twenty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 153227.747,
+   "wall": 1796433009766.302,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 153462.311,
+   "wall": 1796433010000.866,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 155306.923,
+   "wall": 1796433011845.478,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at two twenty, who will take it?"
+   }
+  },
+  {
+   "t": 155307.109,
+   "wall": 1796433011845.664,
+   "k": "phrase-played",
+   "seq": 12,
+   "kind": "clock",
+   "sinceSendMs": 2079.4
+  },
+  {
+   "t": 155307.262,
+   "wall": 1796433011845.817,
+   "k": "out-text",
+   "round": 0,
+   "seq": 13,
+   "price": 180,
+   "text": "Now at one eighty, who will take it? ",
+   "kind": "clock",
+   "interruptible": true
+  },
+  {
+   "t": 155307.459,
+   "wall": 1796433011846.014,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 155537.273,
+   "wall": 1796433012075.828,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "on"
+   }
+  },
+  {
+   "t": 156825.791,
+   "wall": 1796433013364.346,
+   "k": "cap"
+  },
+  {
+   "t": 156826.017,
+   "wall": 1796433013364.572,
+   "k": "abandon",
+   "why": "cap"
+  },
+  {
+   "t": 156826.12,
+   "wall": 1796433013364.675,
+   "k": "round-outcome",
+   "lotNo": 1,
+   "objectId": 199408,
+   "day": "2026-12-04",
+   "teaching": false,
+   "outcome": "abandoned",
+   "hammerPrice": null,
+   "roomPrice": 100,
+   "heardText": null,
+   "durationUntilInterruptMs": null,
+   "rule": null,
+   "ambiguous": false,
+   "bidChannel": null,
+   "bidText": null,
+   "sentPrice": null,
+   "tRoundStart": 110527.946696,
+   "tInterrupt": null,
+   "tBid": null,
+   "tSold": null
+  },
+  {
+   "t": 156827.118,
+   "wall": 1796433013365.673,
+   "k": "out-text",
+   "round": 0,
+   "seq": 14,
+   "price": null,
+   "text": "We're out of time. That's the saleroom for today, paddle eight thirty five. Tomorrow's lots open at nine, Eastern. Goodbye. ",
+   "kind": "close",
+   "interruptible": false
+  },
+  {
+   "t": 157067.047,
+   "wall": 1796433013605.602,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "Now at one eighty, who will take it?"
+   }
+  },
+  {
+   "t": 158046.717,
+   "wall": 1796433014585.272,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": "We're out of time."
+   }
+  },
+  {
+   "t": 160926.803,
+   "wall": 1796433017465.359,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " That's the saleroom for today, paddle eight thirty five."
+   }
+  },
+  {
+   "t": 163807.208,
+   "wall": 1796433020345.763,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "tokensPlayed",
+    "value": " Tomorrow's lots open at nine, Eastern. Goodbye."
+   }
+  },
+  {
+   "t": 163807.382,
+   "wall": 1796433020345.937,
+   "k": "phrase-played",
+   "seq": 14,
+   "kind": "close",
+   "sinceSendMs": 6980.1
+  },
+  {
+   "t": 163807.503,
+   "wall": 1796433020346.058,
+   "k": "in-info",
+   "msg": {
+    "type": "info",
+    "name": "agentSpeaking",
+    "value": "off"
+   }
+  },
+  {
+   "t": 164208.231,
+   "wall": 1796433020746.786,
+   "k": "out-end",
+   "reason": "time",
+   "lots": 0,
+   "won": 0
+  },
+  {
+   "t": 165281.233,
+   "wall": 1796433021819.787,
+   "k": "connect-action",
+   "params": {
+    "ApiVersion": "2010-04-01",
+    "Called": "",
+    "CallStatus": "in-progress",
+    "HandoffData": "{\"lots\":0,\"won\":0,\"reason\":\"time\"}",
+    "From": "client:paddle-bench",
+    "Direction": "inbound",
+    "AccountSid": "AC[account]",
+    "ApplicationSid": "AP[app]",
+    "SessionDuration": "68",
+    "Caller": "client:paddle-bench",
+    "SessionStatus": "ended",
+    "CallSid": "CA7e11311b2d75921c2274e11aa2d054a3",
+    "To": "",
+    "SessionId": "VXc64b457690d550ff19391b3cbc1ccc73"
+   }
+  },
+  {
+   "t": 165334.534,
+   "wall": 1796433021873.089,
+   "k": "call-status",
+   "params": {
+    "ApiVersion": "2010-04-01",
+    "Called": "",
+    "CallStatus": "completed",
+    "Duration": "2",
+    "From": "client:paddle-bench",
+    "Direction": "inbound",
+    "CallDuration": "68",
+    "Timestamp": "Sat, 05 Dec 2026 01:10:21 +0000",
+    "AccountSid": "AC[account]",
+    "CallbackSource": "call-progress-events",
+    "ApplicationSid": "AP[app]",
+    "Caller": "client:paddle-bench",
+    "SequenceNumber": "0",
+    "CallSid": "CA7e11311b2d75921c2274e11aa2d054a3",
+    "To": ""
+   }
+  },
+  {
+   "t": 169496.542,
+   "wall": 1796433026035.097,
+   "k": "recording-status",
+   "params": {
+    "RecordingSource": "StartCallRecordingAPI",
+    "RecordingTrack": "both",
+    "RecordingSid": "RE[number]d52cd1cde378744c610f0",
+    "RecordingUrl": "https://api.twilio.com/2010-04-01/Accounts/AC[account]/Recordings/RE[number]d52cd1cde378744c610f0",
+    "RecordingStatus": "completed",
+    "RecordingChannels": "2",
+    "ErrorCode": "0",
+    "CallSid": "CA7e11311b2d75921c2274e11aa2d054a3",
+    "RecordingStartTime": "Sat, 05 Dec 2026 01:09:14 +0000",
+    "AccountSid": "AC[account]",
+    "RecordingDuration": "69"
+   }
+  },
+  {
+   "t": 170249.506,
+   "wall": 1796433026788.061,
+   "k": "ws-close",
+   "code": 1000,
+   "reason": "Closing websocket session"
+  }
+ ]
+}

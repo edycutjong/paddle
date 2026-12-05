@@ -1,0 +1,57 @@
+{
+ "scenario": {
+  "name": "D-background-cap",
+  "params": {
+   "catalogue": "demo",
+   "cap": "60"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1200,
+    "do": "talk20",
+    "price": 300,
+    "note": "item 13d 24 s of background speech"
+   },
+   {
+    "lot": 2,
+    "on": "round",
+    "after": 0,
+    "do": "none",
+    "note": "item 12 cap (bench cap 60 s)"
+   }
+  ],
+  "maxMs": 120000
+ },
+ "sid": "CAf339cbdeda9f195fd10700342966a5aa",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 13d 24 s of background speech",
+   "do": "talk20",
+   "triggerWall": 1796432588512.581,
+   "targetWall": 1796432589712.581,
+   "firedWall": 1796432589718,
+   "lateMs": 5
+  }
+ ],
+ "stepsFired": 1,
+ "stepsTotal": 2,
+ "browserLog": [
+  [
+   1674.300000011921,
+   "accept"
+  ],
+  [
+   26228.30000001192,
+   "clip",
+   "talk20",
+   26228.30000001192
+  ],
+  [
+   71245.70000000298,
+   "disconnect"
+  ]
+ ]
+}

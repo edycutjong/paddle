@@ -1,0 +1,164 @@
+{
+ "scenario": {
+  "name": "F09",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1100,
+    "do": "weather",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 1,
+    "on": "clock",
+    "after": 1300,
+    "do": "mine2",
+    "nth": 5,
+    "note": "bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 1100,
+    "do": "mind",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "after": 950,
+    "do": "mine3",
+    "nth": 6,
+    "note": "bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 900,
+    "do": "shout-mine",
+    "nth": 2,
+    "note": "non-bid trial"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "after": 1300,
+    "do": "mine3",
+    "nth": 6,
+    "note": "bid trial"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA958fbecc7b8dacebe0a802bc24b6694a",
+ "fired": [
+  {
+   "step": 0,
+   "note": "non-bid trial",
+   "do": "weather",
+   "triggerWall": 1796434039993.863,
+   "targetWall": 1796434041093.863,
+   "firedWall": 1796434041095,
+   "lateMs": 1
+  },
+  {
+   "step": 1,
+   "note": "bid trial",
+   "do": "mine2",
+   "triggerWall": 1796434062191.283,
+   "targetWall": 1796434063491.283,
+   "firedWall": 1796434063493,
+   "lateMs": 2
+  },
+  {
+   "step": 2,
+   "note": "non-bid trial",
+   "do": "mind",
+   "triggerWall": 1796434107974.482,
+   "targetWall": 1796434109074.482,
+   "firedWall": 1796434109076,
+   "lateMs": 2
+  },
+  {
+   "step": 3,
+   "note": "bid trial",
+   "do": "mine3",
+   "triggerWall": 1796434122574.923,
+   "targetWall": 1796434123524.923,
+   "firedWall": 1796434123526,
+   "lateMs": 1
+  },
+  {
+   "step": 4,
+   "note": "non-bid trial",
+   "do": "shout-mine",
+   "triggerWall": 1796434143874.532,
+   "targetWall": 1796434144774.532,
+   "firedWall": 1796434144776,
+   "lateMs": 1
+  },
+  {
+   "step": 5,
+   "note": "bid trial",
+   "do": "mine3",
+   "triggerWall": 1796434157133.615,
+   "targetWall": 1796434158433.615,
+   "firedWall": 1796434158435,
+   "lateMs": 1
+  }
+ ],
+ "stepsFired": 6,
+ "stepsTotal": 6,
+ "browserLog": [
+  [
+   1702.699999988079,
+   "accept"
+  ],
+  [
+   31768.89999999106,
+   "clip",
+   "weather",
+   31768.89999999106
+  ],
+  [
+   54166.29999999702,
+   "clip",
+   "mine2",
+   54166.29999999702
+  ],
+  [
+   99749.19999998808,
+   "clip",
+   "mind",
+   99749.19999998808
+  ],
+  [
+   114199.5,
+   "clip",
+   "mine3",
+   114199.5
+  ],
+  [
+   135449.29999999702,
+   "clip",
+   "shout-mine",
+   135449.29999999702
+  ],
+  [
+   149108.79999999702,
+   "clip",
+   "mine3",
+   149108.79999999702
+  ],
+  [
+   162942.19999998808,
+   "disconnect"
+  ]
+ ]
+}
