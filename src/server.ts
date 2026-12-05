@@ -191,7 +191,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         const reconnect = m.connectionType === 'reconnect';
         if (!l.session) {
           const params = (m.customParameters || {}) as Record<string, string>;
-          const out: Outbound = { send: msg => { const w = l!.out.ws; if (w && w.readyState === w.OPEN) w.send(JSON.stringify(msg)); } };
+          const out: Outbound = { send: msg => { const w = l!.out.ws; if (!w || w.readyState !== w.OPEN) return false; w.send(JSON.stringify(msg)); return true; } };
           if (params.mode === 'probe') l.session = new RelaySession(probePlan(), out, l.log);
           else if (reconnect) {
             // A reconnect for a call this process no longer holds (machine restart): one line, then a clean close.

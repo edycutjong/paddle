@@ -45,8 +45,13 @@ export interface SentRow {
   seq: number; price: number | null; text: string; t: number; kind: string; played?: boolean; playedAt?: number;
   /** Sent interruptible: an interrupt can cut it. An uncuttable phrase keeps playing through one. */
   cuttable?: boolean;
-  /** Cut by an interrupt before it played (CR drops queued audio): never part of what the caller heard. */
+  /** Cut by an interrupt before it played (CR drops queued audio), or never transmitted (no open socket): never part
+   *  of what the caller heard. */
   dropped?: boolean;
+  /** Estimated end of this phrase's audio, queue included (generous: 0.33 s/word against a measured 0.21). */
+  estEnd?: number;
+  /** false = the socket was not open, nothing left the process. */
+  delivered?: boolean;
 }
 
 export interface RoundOutcome {
@@ -80,6 +85,8 @@ interface Round {
   k: number; plan: RoundPlan; idx: number; sent: SentRow[]; tStart: number;
   frozenPrice: number | null; heard: HeardAt | null;
   interrupt: { t: number; text: string; durMs: number | null } | null; sentPrice: number | null;
+  /** What CR says the CLOCK had spoken when it froze (never an answer line cut later); '' for a keypad/gap freeze. */
+  clockText: string;
   done: boolean; graceTimer: unknown;
 }
 
@@ -169,11 +176,13 @@ export class Session {
   /** Send one text token. `gate` = wait for its tokensPlayed before `onPlayed(kind)` runs. */
   private say(text: string, o: { price?: number | null; interruptible?: boolean; kind: string; gate?: boolean }): SentRow {
     const interruptible = o.interruptible ?? true;
-    this.d.out.send({ type: 'text', token: text, last: true, interruptible, preemptible: false });
-    const row = this.d.log.add('out-text', { round: this.r?.k ?? null, seq: this.seq, price: o.price ?? null, text, kind: o.kind, interruptible });
+    const delivered = this.d.out.send({ type: 'text', token: text, last: true, interruptible, preemptible: false }) !== false;
+    this.d.log.add('out-text', { round: this.r?.k ?? null, seq: this.seq, price: o.price ?? null, text, kind: o.kind, interruptible,
+      ...(delivered ? {} : { delivered: false }) });
     const s: SentRow = { seq: this.seq++, price: o.price ?? null, text, t: this.now(), kind: o.kind, cuttable: interruptible };
-    void row;
+    if (!delivered) { s.delivered = false; s.dropped = true; } // a phrase that never left the process was never heard
     this.audioFreeAt = Math.max(this.now(), this.audioFreeAt) + estSpeechMs(text);
+    s.estEnd = this.audioFreeAt;
     if (!interruptible) this.uncutFreeAt = this.audioFreeAt;
     this.r?.sent.push(s);
     if (o.gate) {
@@ -208,7 +217,7 @@ export class Session {
     const plan = this.d.rounds[k];
     if (!plan) return this.close('complete');
     this.r = { k, plan, idx: 0, sent: [], tStart: this.now(), frozenPrice: null, heard: null, interrupt: null, sentPrice: null,
-      done: false, graceTimer: null };
+      clockText: '', done: false, graceTimer: null };
     this.state = 'intro';
     this.leaveAsked = false;
     this.d.log.add('round-start', { round: k, lotNo: plan.lot.lotNo, objectId: plan.lot.obj.id, ladder: plan.ladder,
@@ -301,9 +310,12 @@ export class Session {
     this.say(line(x), { price: x, kind: 'clock', gate: true, interruptible });
   }
 
-  /** The lowest price this round's caller has heard IN FULL (a clock phrase CR confirmed played, never one cut). */
+  /** The lowest price this round's caller has heard IN FULL (a clock phrase CR confirmed played, never one cut).
+   *  At a sale (`by` = the bid's time) a phrase whose generous, queue-aware estimated end is already past also counts:
+   *  its tokensPlayed can arrive a few ms after the bid, and the late confirmation must not charge the higher price. */
   private lowestPlayed(by = Infinity): number | null {
-    const ps = (this.r?.sent || []).filter(x => x.played && (x.playedAt ?? 0) <= by && !x.dropped && x.price !== null && x.kind === 'clock')
+    const heard = (x: SentRow) => (x.played && (x.playedAt ?? 0) <= by) || (by !== Infinity && !x.played && (x.estEnd ?? Infinity) <= by);
+    const ps = (this.r?.sent || []).filter(x => heard(x) && !x.dropped && x.price !== null && x.kind === 'clock')
       .map(x => x.price!);
     return ps.length ? Math.min(...ps) : null;
   }
@@ -374,10 +386,18 @@ export class Session {
       // An interrupt during an answer or recovery line never moves the price: it stays where the clock froze.
       if (wasAnswer && r.frozenPrice !== null) heard = { ...heard, price: r.frozenPrice, rule: 'frozen', ambiguous: false };
       r.interrupt = { t: this.now(), text: src.text, durMs: src.durMs };
+      if (!wasAnswer || r.frozenPrice === null) {
+        // Evidence for a dispute: CR's words if they were the clock's; if the utterance aligned from an answer or recovery
+        // line (the answer and "Still at X" are queued together), the clock phrase the price was taken from.
+        const from = r.sent.find(x => x.seq === heard.alignedFrom);
+        const matched = r.sent.find(x => x.seq === heard.matchedSeq);
+        r.clockText = from && from.price !== null ? src.text : (matched?.text.trim() ?? '');
+      }
     } else {
       const ni = noInterruptPrice(r.sent.filter(x => !x.dropped), src.onset);
       heard = { price: ni.price, rule: 'no-interrupt', ambiguous: true, matchedSeq: ni.seq, alignedFrom: null, alignedWords: 0, partialLast: false };
       r.interrupt = { t: this.now(), text: '', durMs: null };
+      if (!wasAnswer || r.frozenPrice === null) r.clockText = '';
       this.d.log.add('no-interrupt', { why: src.why, by: ni.by, price: ni.price });
     }
     // Everything sent after the phrase being heard, and not confirmed played, was dropped by the interrupt (P1b real
@@ -521,7 +541,7 @@ export class Session {
     const tie = r.heard?.rule === 'A2+tie' && price === r.frozenPrice;
     this.say(tie ? LINES.tie(price, this.d.paddleNo) : LINES.clean(price, this.d.paddleNo), { interruptible: false, kind: 'hammer', gate: true });
     this.wonThisCall++;
-    this.lastSale = { price, heardText: r.interrupt?.text ?? '' };
+    this.lastSale = { price, heardText: price === r.frozenPrice ? r.clockText : '' };
     this.finishRound('sold_caller', price, { channel, bidText, tBid });
   }
 
@@ -599,8 +619,10 @@ export class Session {
         this.cancel(this.ceilingTimer); this.ceilingTimer = null;
         return;
       }
-      if (res.intent === 'dispute' && this.lastSale?.heardText) {
-        this.say(`The house log shows the clock had said: ${this.lastSale.heardText}. `, { kind: 'evidence' });
+      if (res.intent === 'dispute' && this.lastSale) {
+        // Code-owned evidence: CR's record of what the CLOCK had spoken when it froze, else the price the log settled at.
+        this.say(this.lastSale.heardText ? `The house log shows the clock had said: ${this.lastSale.heardText.replace(/[\s.,;:?!]+$/, '')}. `
+          : `The house log has your last sale at ${pw(this.lastSale.price)}. `, { kind: 'evidence' });
       }
       if (!spoke) { this.state = 'frozen'; return this.noBid('unclear'); }
       this.resumeAt(r.frozenPrice, LINES.still);

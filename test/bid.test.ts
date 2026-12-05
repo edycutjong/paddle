@@ -36,3 +36,9 @@ test('an excited repeated "mine" is one bid, and "please" does not cancel it', (
   for (const t of ['Mine? Mine? Mine?', 'Say mine mine mine', 'Mine mine. What does that mean', 'Please say mine'])
     assert.equal(isBidText(t), false, t);
 });
+
+test('the leave question: "go on" and "no, keep going" stay; only a real yes leaves', async () => {
+  const { isYes } = await import('../src/bid.ts');
+  for (const t of ['Yes.', 'Yeah, bye.', 'Goodbye', 'Yes, I have to go.', 'Sure.']) assert.equal(isYes(t), true, t);
+  for (const t of ['Go on.', 'No, keep going.', "I don't want to go.", 'Stay.', 'No.', 'Wait.', 'Carry on']) assert.equal(isYes(t), false, t);
+});

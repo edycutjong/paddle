@@ -44,7 +44,7 @@ function harness(o: { rooms?: number[]; teaching?: boolean; capMs?: number } = {
   const events: [string, Record<string, unknown>][] = [];
   let ended: string | null = null;
   const rounds = [1, 2, 3].map(n => roundPlan(lot(n), 'CA' + 'a'.repeat(32), false, o.rooms?.[n - 1] ?? 100));
-  const s = new Session({ out: { send: m => out.push(m) }, log: new SessionLog(null, 'test'), llm, rounds, paddleNo: 214, lotsWonBefore: 0,
+  const s = new Session({ out: { send: m => { out.push(m); } }, log: new SessionLog(null, 'test'), llm, rounds, paddleNo: 214, lotsWonBefore: 0,
     gavelUrl: 'https://paddle.example/audio/gavel.mp3', timers, timing: { capMs: o.capMs ?? TIMING.capMs },
     onRound: r => outcomes.push(r), onEvent: (k, d) => events.push([k, d]), onEnd: r => { ended = r; } });
   const texts = () => out.filter(m => m.type === 'text').map(m => String(m.token));
@@ -491,4 +491,48 @@ test('the cap passes while the line is down: on reconnect the call is ended agai
   h.s.resume();
   assert.equal(h.out.filter(m => m.type === 'end').length, ends + 1);
   assert.equal(JSON.parse(String(h.out.at(-1)?.handoffData)).reason, 'time');
+});
+
+test('a late tokensPlayed cannot charge the higher price: a step phrase whose generous estimated end has passed counts', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1); // 300 played, 260 sent
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: '', durationUntilInterruptMs: 0 }); // frozen at 300
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' });
+  h.timers.advance(TIMING.frozenCeilingMs + 1); // ceiling: "No bid heard ... Now at two sixty" (uncuttable)
+  h.msg({ type: 'prompt', voicePrompt: 'so anyway', last: false, turnState: 'interim' });
+  h.timers.advance(6250); // past the step line's generous estimate (18 words ≈ 6.2 s), before the next ceiling; tokensPlayed is late
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  await flush();
+  assert.equal(h.outcomes[0]?.hammerPrice, 260, 'the confirmation arriving after the bid must not cost the caller 40');
+});
+
+test('a phrase sent with no open socket is never counted as heard', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1); // 300 played; 260 in flight
+  h.out.length = 0;
+  (h.s as unknown as { d: { out: { send: () => boolean } } }).d.out.send = () => false; // the socket is gone
+  h.played(); // 260 played → 220 "sent" into nothing
+  h.timers.advance(5000);
+  (h.s as unknown as { d: { out: { send: (m: Record<string, unknown>) => void } } }).d.out.send = m => { h.out.push(m); };
+  h.msg({ type: 'dtmf', digit: '1' }); // no interrupt follows: the no-interrupt rule prices it
+  h.timers.advance(TIMING.waitInterruptMs + 10);
+  assert.equal(h.outcomes[0]?.hammerPrice, 260, '220 never left the process');
+});
+
+test('a dispute cites what the CLOCK had said, never an answer line cut later', async () => {
+  const h = harness();
+  await h.toClock(); h.step(2);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two twenty, who will take it', durationUntilInterruptMs: 1500 });
+  h.llm.script['What is it made of?'] = ['question', 'Gold, through and through.'];
+  h.msg({ type: 'prompt', voicePrompt: 'What is it made of?', last: true, turnState: 'end' });
+  await flush();
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Gold, through', durationUntilInterruptMs: 400 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  assert.equal(h.outcomes[0].hammerPrice, 220);
+  h.played(); h.timers.advance(TIMING.gavelMs + 10); await flush(); h.timers.advance(TIMING.introColourMs); h.played(); // lot 2 clock
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at three', durationUntilInterruptMs: 500 });
+  h.llm.script['I said two sixty!'] = ['dispute', 'The log is the log.'];
+  h.msg({ type: 'prompt', voicePrompt: 'I said two sixty!', last: true, turnState: 'end' });
+  await flush();
+  assert.ok(h.texts().includes('The house log shows the clock had said: Now at two twenty, who will take it. '), h.texts().slice(-3).join(' | '));
 });

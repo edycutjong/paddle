@@ -46,7 +46,13 @@ export function isFiller(text: string): boolean {
   return n.split(' ').every(w => FILLER.has(w));
 }
 
-export const isYes = (t: string) => /\b(yes|yeah|yep|yup|i do|go|bye|goodbye)\b/.test(norm(t));
+/** The answer to "Leaving the saleroom? Say yes to go, or stay for the clock." "Go on", "no, keep going" and "I don't
+ *  want to go" mean stay: any negation or carry-on word wins over a yes-word. */
+export function isYes(t: string): boolean {
+  const s = norm(t.replace(/['’]/g, ''));
+  if (/\b(no|nope|nah|not|dont|stay|keep|carry|continue|wait|hold|go on|going on)\b/.test(s)) return false;
+  return /\b(yes|yeah|yep|yup|sure|i do|go|bye|goodbye|leave|leaving|hang up)\b/.test(s);
+}
 
 /** A question about how to bid ("Say mine?", "Do I shout mine?", "How do I bid?"). It gets the fixed rules line, never a
  *  model paraphrase: on P1b real calls the model answered rules questions with "shouting mine won't alter it" (G01),

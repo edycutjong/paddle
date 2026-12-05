@@ -5,7 +5,8 @@
 import { clockPhrase, priceWords, norm } from './words.ts';
 import type { SessionLog } from './sessionlog.ts';
 
-export interface Outbound { send(msg: Record<string, unknown>): void }
+/** `send` returns false when nothing was transmitted (no open socket); `void` counts as sent. */
+export interface Outbound { send(msg: Record<string, unknown>): boolean | void }
 
 export interface Timers {
   set(fn: () => void, ms: number): unknown;

@@ -25,7 +25,7 @@ function fakeTimers() {
 function harness(plan = PUBLIC_PLAN) {
   const out: Record<string, unknown>[] = []; const timers = fakeTimers();
   const log = new SessionLog(null, 'test');
-  const s = new RelaySession(plan, { send: m => out.push(m) }, log, timers);
+  const s = new RelaySession(plan, { send: m => { out.push(m); } }, log, timers);
   const texts = () => out.filter(m => m.type === 'text').map(m => String(m.token));
   return { s, out, timers, log, texts };
 }
