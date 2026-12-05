@@ -24,6 +24,12 @@ export interface Config {
   demoCallers: string[];
   /** Directory of committed data (pool.json, demo-seed.json). */
   appDataDir: string;
+  /** The number judges dial, shown on the pages (E.164). Not a secret, but kept out of the repo like every environment value. */
+  publicPhone: string;
+  /** TwiML App the browser Voice SDK dials (its voice URL is /voice). Empty = /token answers 503. */
+  twimlAppSid: string;
+  /** Optional overrides for the abuse guard (minutes / dollars); unset keeps the defaults in abuse.ts. */
+  guard: { publicMinutes?: number; judgeMinutes?: number; judgingTotalMinutes?: number; balanceFloorUsd?: number };
   /** Skip signature validation. Refused unless NODE_ENV=test, so it can never be switched on in production. */
   insecureSkipSignature: boolean;
 }
@@ -53,6 +59,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     paddleSecret: env.PADDLE_SECRET || (env.NODE_ENV === 'test' ? 'test-secret' : req(env, 'PADDLE_SECRET')),
     demoCallers: (env.DEMO_CALLERS || '').split(',').map(x => x.trim()).filter(Boolean),
     appDataDir: env.APP_DATA_DIR || new URL('../data', import.meta.url).pathname,
+    publicPhone: env.PUBLIC_PHONE || '',
+    twimlAppSid: env.TWIML_APP_SID || '',
+    guard: {
+      ...(env.GUARD_PUBLIC_MIN ? { publicMinutes: Number(env.GUARD_PUBLIC_MIN) } : {}),
+      ...(env.GUARD_JUDGE_MIN ? { judgeMinutes: Number(env.GUARD_JUDGE_MIN) } : {}),
+      ...(env.GUARD_JUDGING_TOTAL_MIN ? { judgingTotalMinutes: Number(env.GUARD_JUDGING_TOTAL_MIN) } : {}),
+      ...(env.GUARD_BALANCE_FLOOR ? { balanceFloorUsd: Number(env.GUARD_BALANCE_FLOOR) } : {}),
+    },
     insecureSkipSignature: skip,
   };
 }

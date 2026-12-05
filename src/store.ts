@@ -46,6 +46,11 @@ export interface RoundRow {
   teaching: boolean;
 }
 
+export interface HammerRow {
+  at: string; lotNo: number; objectId: number; outcome: 'sold_caller' | 'sold_room'; price: number | null; roomPrice: number;
+  heard: string | null; rule: string | null; tie: boolean; paddle: number | null;
+}
+
 export function callerHash(secret: string, from: string): string {
   return crypto.createHmac('sha256', secret).update(from).digest('hex');
 }
@@ -57,6 +62,9 @@ export class Store {
     this.db = new DatabaseSync(file);
     this.db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 2000;');
     this.db.exec(SCHEMA);
+    // Additive migration for volumes created before P1d: the guard's minute budgets are split by bucket.
+    const cols = (this.db.prepare('PRAGMA table_info(calls)').all() as { name: string }[]).map(c => c.name);
+    if (!cols.includes('bucket')) this.db.exec("ALTER TABLE calls ADD COLUMN bucket TEXT DEFAULT 'public'");
   }
 
   /** Look up (or create) the caller and count this call. Paddle numbers 100..999, first free slot from a hash start. */
@@ -84,9 +92,39 @@ export class Store {
     return Number(r.n);
   }
 
-  startCall(callSid: string, callerId: number, profile: string) {
-    this.db.prepare('INSERT OR IGNORE INTO calls (call_sid, caller_id, started_at, profile) VALUES (?,?,?,?)')
-      .run(callSid, callerId, new Date().toISOString(), profile);
+  startCall(callSid: string, callerId: number, profile: string, bucket: 'public' | 'judge' = 'public') {
+    this.db.prepare('INSERT OR IGNORE INTO calls (call_sid, caller_id, started_at, profile, bucket) VALUES (?,?,?,?,?)')
+      .run(callSid, callerId, new Date().toISOString(), profile, bucket);
+  }
+
+  /** Mark a caller (builder allow-list) so the guard's budgets and the public hammer list can tell them apart. */
+  setCohort(callerId: number, cohort: string) {
+    this.db.prepare('UPDATE callers SET cohort = ? WHERE id = ? AND cohort IS NULL').run(cohort, callerId);
+  }
+
+  /** Hammers for a catalogue day, newest first. Bench (synthetic-voice) calls are not public sales. */
+  hammers(day: string, limit = 50): HammerRow[] {
+    return (this.db.prepare(`SELECT r.created_at AS at, r.lot_no AS lotNo, r.object_id AS objectId, r.outcome, r.hammer_price AS price,
+      r.room_price AS roomPrice, r.heard_text AS heard, r.rule, r.ambiguous, k.paddle_no AS paddle
+      FROM rounds r JOIN calls c ON c.call_sid = r.call_sid JOIN callers k ON k.id = c.caller_id
+      WHERE r.day = ? AND r.outcome != 'abandoned' AND COALESCE(k.cohort,'') != 'bench'
+      ORDER BY r.id DESC LIMIT ?`).all(day, limit) as Record<string, unknown>[]).map(x => ({
+      at: String(x.at), lotNo: Number(x.lotNo), objectId: Number(x.objectId), outcome: x.outcome as HammerRow['outcome'],
+      price: x.price === null ? null : Number(x.price), roomPrice: Number(x.roomPrice), heard: (x.heard as string | null) ?? null,
+      rule: (x.rule as string | null) ?? null, tie: Number(x.ambiguous) === 1, paddle: x.outcome === 'sold_caller' ? Number(x.paddle) : null }));
+  }
+
+  /** The most recent real hammer on any day (the idle dial's frozen state). */
+  lastHammerDay(): string | null {
+    const r = this.db.prepare(`SELECT r.day AS day FROM rounds r JOIN calls c ON c.call_sid = r.call_sid JOIN callers k ON k.id = c.caller_id
+      WHERE r.outcome != 'abandoned' AND COALESCE(k.cohort,'') != 'bench' ORDER BY r.id DESC LIMIT 1`).get() as { day?: string } | undefined;
+    return r?.day ?? null;
+  }
+
+  /** The caller row for a hash, if one exists (no side effects, unlike touchCaller). */
+  callerByHash(hash: string): { id: number; cohort: string | null } | null {
+    const r = this.db.prepare('SELECT id, cohort FROM callers WHERE caller_hash = ?').get(hash) as { id: number; cohort: string | null } | undefined;
+    return r ?? null;
   }
 
   callCaller(callSid: string): Caller | null {
