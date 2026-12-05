@@ -30,6 +30,11 @@ export function codeIntent(text: string): Intent {
   return 'chatter';
 }
 
+/** Near-miss intent tags seen on real calls ("rules" for a rules question, P1b call B) map to the schema's intents. */
+const INTENT_ALIASES: Record<string, string> = { rules: 'question', rule: 'question', info: 'question', fact: 'question',
+  offer: 'haggle', deal: 'haggle', bargain: 'haggle', complaint: 'dispute', goodbye: 'leave', bye: 'leave', smalltalk: 'chatter',
+  noise: 'unclear' };
+
 export interface GuardEvent { kind: 'llm-fallback' | 'numeral-guard' | 'schema-guard' | 'llm-error'; detail: Record<string, unknown> }
 
 export interface AskResult {
@@ -155,7 +160,8 @@ export class LlmAuctioneer implements Auctioneer {
           const nl = raw.trim().indexOf('\n');
           if (nl < 0 && !final) return true;
           const t = raw.trim();
-          const tag = (nl < 0 ? t : t.slice(0, nl)).trim().toLowerCase().replace(/[^a-z]/g, '');
+          const raw0 = (nl < 0 ? t : t.slice(0, nl)).trim().toLowerCase().replace(/[^a-z]/g, '');
+          const tag = INTENT_ALIASES[raw0] ?? raw0;
           body = nl < 0 ? '' : t.slice(nl + 1);
           const ok = input.mode === 'intro' ? tag === 'intro' : isIntent(tag);
           if (!ok) {

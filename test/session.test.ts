@@ -232,7 +232,7 @@ test('item 13d: 20 s of continuous background speech still reaches an outcome (6
   h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who', durationUntilInterruptMs: 1100 });
   h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' }); // never turns off
   h.timers.advance(TIMING.frozenCeilingMs + 1);
-  assert.equal(h.lastText(), LINES.noBid(260, true));
+  assert.equal(h.lastText(), LINES.noBidStep(220, true), 'the ceiling steps the clock down');
   // The background talker keeps cutting in; the ceiling keeps the clock moving until the room buys.
   for (let i = 0; i < 6 && h.outcomes.length === 0; i++) {
     h.step();
@@ -289,4 +289,27 @@ test('three lots, then the closing line with the record; returning record counte
   }
   assert.deepEqual(h.outcomes.map(o => o.outcome), ['sold_caller', 'sold_room', 'sold_room']);
   assert.equal(h.lastText(), LINES.close(214, 1, false));
+});
+
+test('real call D regression: a phrase sent as the interrupt arrived is never "heard" later', async () => {
+  const h = harness();
+  await h.toClock();               // 300 sent
+  h.played();                      // 300 played → 260 sent in the same instant…
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at three hundred, who will take it', durationUntilInterruptMs: 1706 });
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' });
+  h.timers.advance(TIMING.frozenCeilingMs + 1);   // ceiling: step down to 260
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: '', durationUntilInterruptMs: 0 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  // The caller had fully heard three hundred only; "No bid heard. Now at two sixty" was cut at once.
+  assert.equal(h.outcomes[0].hammerPrice, 300);
+});
+
+test('"Now at" of the next phrase: that phrase is dropped, a later empty interrupt keeps the heard price', async () => {
+  const h = harness();
+  await h.toClock(); h.step(3); // 180 sent
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at', durationUntilInterruptMs: 300 });
+  h.msg({ type: 'prompt', voicePrompt: 'Uh-huh.', last: true, turnState: 'end' });   // no bid: "Still at two twenty"
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: '', durationUntilInterruptMs: 0 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  assert.equal(h.outcomes[0].hammerPrice, 220);
 });

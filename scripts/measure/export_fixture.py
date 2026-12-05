@@ -14,6 +14,19 @@ for r in rows:
     if m.get('type') == 'info' and m.get('name') == 'configUpdated': m = {'type': 'info', 'name': 'configUpdated', 'value': {}}
     inbound.append({'dt': round(r['t'] - setup['t'], 1), 'msg': {k: v for k, v in m.items() if k not in ('callSid', 'sessionId', 'accountSid', 'from', 'to')}})
 texts = [r for r in rows if r['k'] == 'out-text']
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+def u100(n): return ONES[n] if n < 20 else TENS[n // 10] + (' ' + ONES[n % 10] if n % 10 else '')
+def pw(n):
+    if n < 100: return u100(n)
+    h, r = divmod(n, 100)
+    return ONES[h] + ' hundred' if r == 0 else (f'{ONES[h]} hundred {ONES[r]}' if r < 20 else f'{ONES[h]} {u100(r)}')
+WORDS = {pw(n): n for n in range(1000)}
+for rd in plan['rounds']:
+    if 'est' in rd: continue  # newer logs carry it; older ones: parse the spoken "Game value, X to Y." line
+    line = next(x['text'] for x in texts if x.get('kind') == 'estimate' and x['round'] == rd['lotNo'] - 1)
+    lo, hi = line.replace('Game value, ', '').rstrip('. ').split(' to ')
+    rd['est'] = [WORDS[lo.strip()], WORDS[hi.strip()]]
 colour = [r['text'].strip() for r in texts if r.get('kind') == 'colour']
 answers = []
 for r in rows:

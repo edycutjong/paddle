@@ -41,7 +41,11 @@ export type Timing = typeof TIMING;
 
 type State = 'greeting' | 'intro' | 'clock' | 'frozen' | 'answer' | 'hammer' | 'closing' | 'ended';
 
-export interface SentRow { seq: number; price: number | null; text: string; t: number; kind: string; played?: boolean }
+export interface SentRow {
+  seq: number; price: number | null; text: string; t: number; kind: string; played?: boolean;
+  /** Cut by an interrupt before it played (CR drops queued audio): never part of what the caller heard. */
+  dropped?: boolean;
+}
 
 export interface RoundOutcome {
   lotNo: number; objectId: number; day: string; teaching: boolean;
@@ -91,6 +95,9 @@ export const LINES = {
   teaching: 'This first lot is a practice lot: the room only bids at the very last price. ',
   estimate: (p: RoundPlan) => `Game value, ${pw(p.lot.estLow)} to ${pw(p.lot.estHigh)}. `,
   still: (x: number) => `Still at ${pw(x)}, who will take it? `,
+  /** After the 6 s ceiling (speech that never stops: a TV, a talker, an echo) the clock steps DOWN, so a noisy lot still
+   *  ends (P1b real call D: repeating "Still at X" was cut every time and the clock never moved). */
+  noBidStep: (x: number, first: boolean) => `No bid heard. ${first ? 'Shout the word, or press any key. ' : ''}Now at ${pw(x)}, who will take it? `,
   noBid: (x: number, first: boolean) => `No bid heard. ${first ? 'Shout the word, or press any key. ' : ''}Still at ${pw(x)}, who will take it? `,
   clean: (x: number, paddle: number) => `Sold, at ${pw(x)}, to paddle ${paddleWords(paddle)}. `,
   tie: (x: number, paddle: number) => `You came in on ${pw(x)}. Ties go to the bidder. Sold at ${pw(x)}, paddle ${paddleWords(paddle)}. `,
@@ -331,16 +338,20 @@ export class Session {
     const lastSent = [...r.sent].reverse().find(s => s.price !== null);
     let heard: HeardAt;
     if ('text' in src) {
-      heard = resolve(r.sent, src.text);
+      heard = resolve(r.sent.filter(x => !x.dropped), src.text);
       // An interrupt during an answer or recovery line never moves the price: it stays where the clock froze.
       if (wasAnswer && r.frozenPrice !== null) heard = { ...heard, price: r.frozenPrice, rule: heard.price === r.frozenPrice ? heard.rule : 'frozen', ambiguous: false };
       r.interrupt = { t: this.now(), text: src.text, durMs: src.durMs };
     } else {
-      const ni = noInterruptPrice(r.sent, src.onset);
+      const ni = noInterruptPrice(r.sent.filter(x => !x.dropped), src.onset);
       heard = { price: ni.price, rule: 'no-interrupt', ambiguous: true, matchedSeq: ni.seq, alignedFrom: null, alignedWords: 0, partialLast: false };
       r.interrupt = { t: this.now(), text: '', durMs: null };
       this.d.log.add('no-interrupt', { why: src.why, by: ni.by, price: ni.price });
     }
+    // Everything sent after the phrase being heard, and not confirmed played, was dropped by the interrupt (P1b real
+    // call D: a phrase sent in the same instant the interrupt arrived later counted as "heard").
+    const cutFrom = heard.matchedSeq ?? -1;
+    for (const x of r.sent) if (x.seq > cutFrom && !x.played && x.price !== null) x.dropped = true;
     if (!wasAnswer || r.frozenPrice === null) r.sentPrice = lastSent?.price ?? null;
     r.frozenPrice = wasIntro ? null : heard.price;
     r.heard = heard;
@@ -431,6 +442,16 @@ export class Session {
     this.d.log.add('no-bid', { why, price: r.frozenPrice });
     if (r.frozenPrice === null) { this.clearWait(); return this.startClock(); }
     const first = !this.noBidSaid; this.noBidSaid = true;
+    if (why === 'ceiling') {
+      const i = r.plan.ladder.indexOf(r.frozenPrice);
+      const next = r.plan.ladder[i + 1];
+      if (next === undefined || next < r.plan.roomPrice) {
+        // Nothing lower to offer the caller: the room buys at the frozen price.
+        this.clearWait(); this.state = 'clock';
+        return this.roomSale(r.frozenPrice);
+      }
+      return this.resumeAt(next, x => LINES.noBidStep(x, first));
+    }
     this.resumeAt(r.frozenPrice, x => LINES.noBid(x, first));
   }
 
@@ -455,12 +476,12 @@ export class Session {
     this.finishRound('sold_caller', price, { channel, bidText, tBid });
   }
 
-  private roomSale() {
+  private roomSale(at?: number) {
     const r = this.r!;
     r.graceTimer = null;
     if (this.state !== 'clock' || r.done) return;
-    const last = [...r.sent].reverse().find(s => s.price !== null);
-    const price = last?.price ?? r.plan.ladder[0];
+    const last = [...r.sent].reverse().find(s => s.price !== null && !s.dropped);
+    const price = at ?? last?.price ?? r.plan.ladder[0];
     r.done = true;
     this.state = 'hammer';
     this.say(LINES.room(price, r.plan.roomBidder), { interruptible: false, kind: 'room', gate: true });

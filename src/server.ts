@@ -227,7 +227,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       rounds = dailyLots(pool, day).map((lot, i) => roundPlan(lot, callSid, teachFirst && i === 0));
     }
     log.add('plan', { day, demo: useDemo, paddle: caller.paddleNo, rounds: rounds.map(r => ({ lotNo: r.lot.lotNo, id: r.lot.obj.id,
-      ladder: r.ladder, room: r.roomPrice, teaching: r.teaching })) });
+      ladder: r.ladder, room: r.roomPrice, teaching: r.teaching, est: [r.lot.estLow, r.lot.estHigh] })) });
     // Bench only: a shorter call cap so the cap path can be checked on a real call without paying for 3:45.
     const cap = bench && params.cap ? Math.min(225, Math.max(30, Number(params.cap) || 225)) * 1000 : undefined;
     return new Session({ out, log, timing: cap ? { capMs: cap } : undefined, llm: llmFor(bench && params.llm === 'bad' ? 'bad' : 'live'), rounds, paddleNo: caller.paddleNo,

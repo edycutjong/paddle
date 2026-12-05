@@ -11,7 +11,7 @@ import { fakeTimers, flush } from './helpers.ts';
 
 const dir = new URL('./fixtures/sessions/', import.meta.url).pathname;
 const pool = loadPool(new URL('../data/pool.json', import.meta.url).pathname);
-interface Fx { name: string; paddle: number; rounds: { lotNo: number; id: number; ladder: number[]; room: number; teaching: boolean }[];
+interface Fx { name: string; paddle: number; rounds: { lotNo: number; id: number; ladder: number[]; room: number; teaching: boolean; est: [number, number] }[];
   colour: string[]; answers: { intent: string; sentences: string[] }[]; inbound: { dt: number; msg: Record<string, unknown> }[];
   expected: Partial<RoundOutcome>[] }
 
@@ -32,7 +32,7 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(x => x.endsWith(
       const obj = pool.find(o => o.id === r.id)!;
       const gv = gameValues(r.id);
       const step = r.ladder.length > 1 ? r.ladder[0] - r.ladder[1] : gv.step;
-      return { lot: { day: '2026-12-05', lotNo: r.lotNo, obj, estLow: gv.estLow, estHigh: gv.estHigh, start: r.ladder[0], step, floor: r.ladder.at(-1)! },
+      return { lot: { day: '2026-12-05', lotNo: r.lotNo, obj, estLow: r.est?.[0] ?? gv.estLow, estHigh: r.est?.[1] ?? gv.estHigh, start: r.ladder[0], step, floor: r.ladder.at(-1)! },
         ladder: r.ladder, roomPrice: r.room, teaching: r.teaching, roomBidder: ROOM_BIDDERS[i % 3] };
     });
     const got: RoundOutcome[] = [];
