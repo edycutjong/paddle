@@ -1,7 +1,15 @@
 {
  "base": "https://paddle-saleroom.fly.dev",
- "paddleA": 233,
- "paddleB": 662,
+ "inCallHover": {
+  "keypad key": {
+   "hover": true
+  },
+  "hang up": {
+   "hover": true
+  }
+ },
+ "paddleA": 148,
+ "paddleB": 860,
  "item15_distinct_own_lines": true,
  "item14_same_paddle_second_call": true,
  "aSold": {
@@ -21,40 +29,40 @@
  },
  "log": [
   {
-   "t": "2026-12-05T04:02:17.314Z",
+   "t": "2026-12-05T04:11:14.760Z",
    "who": "A",
    "what": "live",
-   "lot": "PADDLE 233 · ON THE LINE"
+   "lot": "PADDLE 148 · ON THE LINE"
   },
   {
-   "t": "2026-12-05T04:02:17.315Z",
+   "t": "2026-12-05T04:11:14.761Z",
    "who": "B",
    "what": "live",
-   "lot": "PADDLE 662 · ON THE LINE"
+   "lot": "PADDLE 860 · ON THE LINE"
   },
   {
-   "t": "2026-12-05T04:02:17.315Z",
+   "t": "2026-12-05T04:11:14.761Z",
    "who": "both",
    "what": "distinct own lines (item 15)",
-   "paddleA": 233,
-   "paddleB": 662,
+   "paddleA": 148,
+   "paddleB": 860,
    "distinct": true
   },
   {
-   "t": "2026-12-05T04:02:46.227Z",
+   "t": "2026-12-05T04:11:44.389Z",
    "who": "board",
    "what": "public board with two live lines",
    "count": "line 1 of 2 · every caller has a private clock",
-   "lot": "LOT 1 · PADDLE 233",
+   "lot": "LOT 1 · PADDLE 148",
    "state": "CLOCK RUNNING"
   },
   {
-   "t": "2026-12-05T04:02:49.401Z",
+   "t": "2026-12-05T04:11:47.548Z",
    "who": "A",
    "what": "pressed key 5"
   },
   {
-   "t": "2026-12-05T04:02:49.903Z",
+   "t": "2026-12-05T04:11:48.051Z",
    "who": "A",
    "what": "sold",
    "price": "200",
@@ -69,25 +77,36 @@
    "title": "Key"
   },
   {
-   "t": "2026-12-05T04:02:49.984Z",
+   "t": "2026-12-05T04:11:48.138Z",
    "who": "B",
    "what": "still its own line while A sold",
-   "lot": "LOT 1 · PADDLE 662",
+   "lot": "LOT 1 · PADDLE 860",
    "state": "CLOCK RUNNING",
    "price": "320"
   },
   {
-   "t": "2026-12-05T04:02:51.586Z",
+   "t": "2026-12-05T04:11:49.750Z",
    "who": "A",
    "what": "first call over",
    "call": "Call ended"
   },
   {
-   "t": "2026-12-05T04:02:53.869Z",
+   "t": "2026-12-05T04:11:51.591Z",
    "who": "A",
    "what": "second call",
-   "lot": "PADDLE 233 · ON THE LINE",
+   "lot": "PADDLE 148 · ON THE LINE",
    "samePaddle": true
+  },
+  {
+   "t": "2026-12-05T04:12:02.905Z",
+   "who": "A",
+   "what": "in-call hover feedback",
+   "keypad key": {
+    "hover": true
+   },
+   "hang up": {
+    "hover": true
+   }
   }
  ]
 }

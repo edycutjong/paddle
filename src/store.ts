@@ -44,11 +44,13 @@ export interface RoundRow {
   rule: string | null; ambiguous: boolean; bidChannel: string | null; bidText: string | null; sentPrice: number | null;
   sentLog: unknown; tRoundStart: number | null; tInterrupt: number | null; tBid: number | null; tSold: number | null;
   teaching: boolean;
+  /** The round's clock ladder (start → floor), so the frozen dial can be drawn exactly as the live one was. */
+  ladder?: number[];
 }
 
 export interface HammerRow {
   at: string; lotNo: number; objectId: number; outcome: 'sold_caller' | 'sold_room'; price: number | null; roomPrice: number;
-  heard: string | null; rule: string | null; tie: boolean; paddle: number | null;
+  heard: string | null; rule: string | null; tie: boolean; paddle: number | null; sentLog: string; ladder: string | null;
 }
 
 export function callerHash(secret: string, from: string): string {
@@ -65,6 +67,8 @@ export class Store {
     // Additive migration for volumes created before P1d: the guard's minute budgets are split by bucket.
     const cols = (this.db.prepare('PRAGMA table_info(calls)').all() as { name: string }[]).map(c => c.name);
     if (!cols.includes('bucket')) this.db.exec("ALTER TABLE calls ADD COLUMN bucket TEXT DEFAULT 'public'");
+    const rcols = (this.db.prepare('PRAGMA table_info(rounds)').all() as { name: string }[]).map(c => c.name);
+    if (!rcols.includes('ladder')) this.db.exec('ALTER TABLE rounds ADD COLUMN ladder TEXT');
   }
 
   /** Look up (or create) the caller and count this call. Paddle numbers 100..999, first free slot from a hash start. */
@@ -105,19 +109,19 @@ export class Store {
   /** Hammers for a catalogue day, newest first. Bench (synthetic-voice) calls are not public sales. */
   hammers(day: string, limit = 50): HammerRow[] {
     return (this.db.prepare(`SELECT r.created_at AS at, r.lot_no AS lotNo, r.object_id AS objectId, r.outcome, r.hammer_price AS price,
-      r.room_price AS roomPrice, r.heard_text AS heard, r.rule, r.ambiguous, k.paddle_no AS paddle
+      r.room_price AS roomPrice, r.heard_text AS heard, r.rule, r.ambiguous, r.sent_log AS sentLog, r.ladder AS ladder, k.paddle_no AS paddle
       FROM rounds r JOIN calls c ON c.call_sid = r.call_sid JOIN callers k ON k.id = c.caller_id
-      WHERE r.day = ? AND r.outcome != 'abandoned' AND COALESCE(k.cohort,'') != 'bench'
+      WHERE r.day = ? AND r.outcome != 'abandoned' AND COALESCE(k.cohort,'') NOT IN ('bench','test')
       ORDER BY r.id DESC LIMIT ?`).all(day, limit) as Record<string, unknown>[]).map(x => ({
       at: String(x.at), lotNo: Number(x.lotNo), objectId: Number(x.objectId), outcome: x.outcome as HammerRow['outcome'],
       price: x.price === null ? null : Number(x.price), roomPrice: Number(x.roomPrice), heard: (x.heard as string | null) ?? null,
-      rule: (x.rule as string | null) ?? null, tie: Number(x.ambiguous) === 1, paddle: x.outcome === 'sold_caller' ? Number(x.paddle) : null }));
+      rule: (x.rule as string | null) ?? null, tie: Number(x.ambiguous) === 1, sentLog: String(x.sentLog ?? '[]'), ladder: x.ladder ? String(x.ladder) : null, paddle: x.outcome === 'sold_caller' ? Number(x.paddle) : null }));
   }
 
   /** The most recent real hammer on any day (the idle dial's frozen state). */
   lastHammerDay(): string | null {
     const r = this.db.prepare(`SELECT r.day AS day FROM rounds r JOIN calls c ON c.call_sid = r.call_sid JOIN callers k ON k.id = c.caller_id
-      WHERE r.outcome != 'abandoned' AND COALESCE(k.cohort,'') != 'bench' ORDER BY r.id DESC LIMIT 1`).get() as { day?: string } | undefined;
+      WHERE r.outcome != 'abandoned' AND COALESCE(k.cohort,'') NOT IN ('bench','test') ORDER BY r.id DESC LIMIT 1`).get() as { day?: string } | undefined;
     return r?.day ?? null;
   }
 
@@ -148,10 +152,10 @@ export class Store {
     try {
       this.db.prepare(`INSERT INTO rounds (call_sid, day, lot_no, object_id, outcome, hammer_price, room_price, heard_text,
         duration_until_interrupt_ms, rule, ambiguous, bid_channel, bid_text, sent_price, sent_log, t_round_start, t_interrupt,
-        t_bid, t_sold, teaching, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+        t_bid, t_sold, teaching, created_at, ladder) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
         r.callSid, r.day, r.lotNo, r.objectId, r.outcome, r.hammerPrice, r.roomPrice, r.heardText, r.durationUntilInterruptMs,
         r.rule, r.ambiguous ? 1 : 0, r.bidChannel, r.bidText, r.sentPrice, JSON.stringify(r.sentLog), r.tRoundStart,
-        r.tInterrupt, r.tBid, r.tSold, r.teaching ? 1 : 0, new Date().toISOString());
+        r.tInterrupt, r.tBid, r.tSold, r.teaching ? 1 : 0, new Date().toISOString(), r.ladder ? JSON.stringify(r.ladder) : null);
       return true;
     } catch (e) {
       if (String((e as Error).message).includes('UNIQUE')) return false;

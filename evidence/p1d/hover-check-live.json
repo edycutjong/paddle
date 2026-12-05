@@ -1,0 +1,144 @@
+{
+ "links": [
+  {
+   "href": "/",
+   "from": "/",
+   "status": 200,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "href": "/judge",
+   "from": "/",
+   "status": 200,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "href": "/evidence",
+   "from": "/",
+   "status": 200,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "href": "/relay-log",
+   "from": "/",
+   "status": 200,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "href": "https://www.metmuseum.org/art/collection/search/190455",
+   "from": "/",
+   "status": 429,
+   "ok": true,
+   "note": "external host rate-limited the checker (429); the page itself is live for people"
+  },
+  {
+   "href": "/evidence#heard",
+   "from": "/",
+   "status": 200,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "href": "/evidence#stop",
+   "from": "/",
+   "status": 200,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "href": "/evidence#false",
+   "from": "/",
+   "status": 200,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "href": "tel:…",
+   "from": "/",
+   "ok": true,
+   "note": "tel link"
+  }
+ ],
+ "feedback": [
+  {
+   "label": "header nav link",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "house link",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "numbers-strip stat",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "footer call link",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "primary call button",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "number link",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "inline link",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "rule toggle (unpressed)",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  },
+  {
+   "label": "nav link on evidence",
+   "found": true,
+   "hover": true,
+   "press": true,
+   "focus": true,
+   "focusReached": true
+  }
+ ],
+ "reducedMotion": {
+  "motionElementsUnderReduce": 0
+ },
+ "failed": 0
+}

@@ -1,7 +1,10 @@
-// Abuse guard + cost breaker. The only way money leaves is an inbound call (or a browser call) that opens a
-// ConversationRelay session, so every rule here decides one thing: may this call open a session now? There is no
-// outbound dialling anywhere in the code, so Twilio's traffic-pumping pattern (pay per minute to premium numbers)
-// has nothing to ride on. All state is derived from the calls table (restart-safe) plus a few in-memory counters.
+// Abuse guard + cost breaker. Money leaves through an inbound or browser call (a refused call is still answered with a
+// short <Say> and hung up, but never opens a ConversationRelay session) and through the model and recording requests a
+// session makes, so every rule here decides one thing: may this call open a session now? There is no outbound dialling
+// anywhere in the code, so Twilio's traffic-pumping pattern (pay per minute to premium numbers) has nothing to ride on.
+// Per-caller limits, concurrency and minute budgets are read from the SQLite calls table on the Fly volume, so they
+// survive a restart. In memory (reset by a restart): the /token counters, the judge-bucket marks (server.ts), the runtime
+// kill switch and the cached balance. HOUSE_CLOSED=1 in the environment survives a restart.
 import type { Store } from './store.ts';
 
 export type Bucket = 'public' | 'judge';

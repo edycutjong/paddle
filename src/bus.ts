@@ -1,7 +1,7 @@
 // Live board bus: turns the per-call session log rows into public line states for the SOLD board, /call and
 // /relay-log, and fans them out over Server-Sent Events. Read-only: nothing here can change a call, a price or a
-// sale. The board only reports what the call already did. Phone numbers, call SIDs and caller speech never leave
-// this file (a line is identified by a random id and its paddle number).
+// sale. The board only reports what the call already did. Phone numbers and call SIDs never leave this file, and neither
+// does caller speech except on synthetic bench lines (a line is identified by a random id and its paddle number).
 import crypto from 'node:crypto';
 import type http from 'node:http';
 import type { LogRow } from './sessionlog.ts';
@@ -110,7 +110,7 @@ export class LiveBus {
     this.relay(e, r);
   }
 
-  /** The call is over: tell subscribers, then forget the line after a short linger so the board shows the last hammer. */
+  /** The call is over: tell subscribers and forget the line at once (the board page itself keeps the last hammer on screen). */
   close(callSid: string) {
     const e = this.entries.get(callSid);
     if (!e) return;

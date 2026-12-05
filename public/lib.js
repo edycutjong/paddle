@@ -45,45 +45,46 @@ export function createDial(root) {
   svg.append(g, lot, price, state);
   const live = h('p', { class: 'sr-only', 'aria-live': 'polite', role: 'status' });
   const caption = h('p', { class: 'arc-caption' });
-  const tape = h('div', { class: 'tape', 'aria-label': 'Heard tape' });
+  const tape = h('div', { class: 'tape', role: 'group', 'aria-label': 'Heard tape' });
   const count = h('div', { class: 'eyebrow linecount', hidden: true });
   root.append(count, svg, caption, tape, live);
   let lastKey = '';
 
   function update(v) {
-    // v = { line, idleHammer?, lineCount?, lineIndex? } — line is a LineState, idleHammer a frozen last sale, both optional.
+    // v = { line, lineCount?, lineIndex? } — line is a LineState, or a frozen past hammer shaped like one (line.idle).
     const line = v.line || null;
-    const idle = !line && v.idleHammer;
     const ladder = line?.ladder || [];
-    const p = line ? line.price : idle ? v.idleHammer.price : null;
-    const st = line ? line.state : idle ? 'sold' : 'connected';
+    const p = line ? line.price : null;
+    const st = line ? line.state : 'connected';
     const idx = line ? bulbIndex(p, ladder) : -1;
-    const lotNo = line?.lot?.lotNo ?? v.idleHammer?.lotNo;
-    lot.textContent = line ? (lotNo ? `LOT ${lotNo} · PADDLE ${line.paddle}` : `PADDLE ${line.paddle} · ON THE LINE`)
-      : idle ? `LOT ${lotNo} · ${v.idleHammer.paddle ? 'PADDLE ' + v.idleHammer.paddle : 'THE ROOM'}` : 'THE TELEPHONE SALEROOM';
+    const lotNo = line?.lot?.lotNo;
+    const who = line && (line.paddle ? `PADDLE ${line.paddle}` : line.idle ? 'THE ROOM' : '');
+    lot.textContent = line ? (lotNo ? `LOT ${lotNo} · ${who}` : `${who} · ON THE LINE`) : 'THE TELEPHONE SALEROOM';
     price.textContent = p == null ? '—' : String(p);
     const [word, cls] = STATE_WORD[st] || STATE_WORD.connected;
-    state.textContent = line || idle ? word : 'LINE OPEN'; state.setAttribute('class', `state ${line || idle ? cls : 'small'}`);
+    state.textContent = line ? word : 'LINE OPEN'; state.setAttribute('class', `state ${line ? cls : 'small'}`);
+    const sold = st === 'sold';
     for (let i = 0; i < BULBS; i++) {
-      const b = bulbs[i], sold = st === 'sold' || (idle && !line);
+      const b = bulbs[i];
       let fill = 'var(--dim)', op = '1', rad = 7;
       if (idx >= 0) {
         if (sold) { if (i < idx) { fill = 'var(--before)'; op = '.35'; } else if (i === idx) { fill = 'var(--after)'; rad = 11; } }
         else if (i < idx) fill = 'var(--before)'; else if (i === idx) { fill = 'var(--before)'; rad = 11; }
-      } else if (idle) { /* idle with no ladder: unlit */ }
+      }
       b.style.fill = fill; b.style.opacity = op; b.setAttribute('r', rad);
       b.style.stroke = (idx >= 0 && i === idx && sold) ? 'var(--before)' : 'none'; b.style.strokeWidth = '3';
       b.classList.toggle('stop', idx >= 0 && i === idx && sold);
     }
-    const label = p == null ? 'Auction clock, no price yet.' : `Auction clock at ${p}${st === 'sold' ? ', sold' : ''}.`;
+    const label = p == null ? 'Auction clock, no price yet.' : `Auction clock at ${p}${sold ? ', sold' : ''}.`;
     svg.setAttribute('aria-label', label);
-    caption.textContent = idx >= 0 && (st === 'sold' || st === 'frozen')
-      ? 'The dark arc: prices not yet played when the call reported the cut-in (the played-text report from ConversationRelay).' : '';
+    const dark = BULBS - 1 - idx;   // bulbs after the stop: the prices that had not been played when the cut-in was reported
+    caption.textContent = idx >= 0 && dark > 8 && (sold || st === 'frozen') && line.sold?.outcome !== 'sold_room' && line.exactLadder !== false
+      ? `The dark arc: ${dark} bulbs of lower prices that had not been played when the call reported the cut-in (the played-text report from ConversationRelay).` : '';
     count.hidden = !(v.lineCount > 1);
-    if (v.lineCount > 1) count.textContent = `line ${v.lineIndex} of ${v.lineCount} · every caller has a private clock`;
-    renderTape(tape, line, idle ? v.idleHammer : null);
+    if (v.lineCount > 1) count.textContent = `line ${v.lineIndex} of ${v.lineCount} · every caller has their own clock`;
+    renderTape(tape, line);
     const key = st + ':' + p;
-    if (key !== lastKey) { lastKey = key; live.textContent = st === 'sold' && p != null ? `Sold at ${p}.` : st === 'frozen' ? 'Clock stopped.' : ''; }
+    if (key !== lastKey) { lastKey = key; live.textContent = sold && p != null ? `Sold at ${p}.` : st === 'frozen' ? 'Clock stopped.' : ''; }
   }
   return { update };
 }
@@ -101,16 +102,12 @@ const RULE_WHY = {
   'no-interrupt': 'a keypad or gap bid with no interrupt: priced at the last phrase confirmed played',
 };
 
-function renderTape(el, line, idleHammer) {
+function renderTape(el, line) {
   el.replaceChildren();
-  if (!line) {
-    el.append(h('div', { class: 'empty', text: idleHammer
-      ? `Last hammer: ${idleHammer.title}, ${idleHammer.price}${idleHammer.heard ? ' · heard “' + idleHammer.heard.trim() + '”' : ''}. Line open. Call to start the clock.`
-      : 'Line open. Call to start the clock.' }));
-    return;
-  }
+  if (!line) { el.append(h('div', { class: 'empty', text: 'Line open. Call to start the clock.' })); return; }
   const phrases = line.tape.slice(-6);
-  if (!phrases.length) { el.append(h('div', { class: 'empty', text: line.state === 'connected' ? 'A call is connecting.' : 'The auctioneer is describing the lot.' })); return; }
+  if (!phrases.length && !line.sold) { el.append(h('div', { class: 'empty', text: line.state === 'connected' ? 'A call is connecting.' : 'The auctioneer is describing the lot.' })); return; }
+  if (!phrases.length) el.append(h('div', { class: 'empty', text: 'No clock phrases are on the tape for this lot.' }));
   const firstUnplayed = phrases.find(p => !p.played);
   for (const p of phrases) {
     const row = h('span', { class: 'row' });
@@ -126,10 +123,11 @@ function renderTape(el, line, idleHammer) {
   }
   if (line.sold && line.sold.outcome === 'sold_caller') {
     const why = RULE_WHY[line.sold.rule] || 'priced by the clock in code';
-    el.append(h('div', { class: 'why', text: `${line.sold.heard ? 'ConversationRelay reported “' + line.sold.heard.trim() + '” played · ' : ''}${why} · rule ${line.sold.rule || 'n/a'} · the language model did not set this price.` }));
+    el.append(h('div', { class: 'why', text: `${line.sold.heard ? 'ConversationRelay reported “' + line.sold.heard.trim() + '” played · ' : ''}${why} · rule ${line.sold.rule || 'n/a'} · price decided in code, not by the language model.` }));
   } else if (line.sold && line.sold.outcome === 'sold_room') {
     el.append(h('div', { class: 'why', text: 'No bid: the room took it at its reserve (the room bidders are characters).' }));
   }
+  if (line.idle) el.append(h('div', { class: 'why', text: 'Line open. Call to start the clock.' }));
 }
 
 /** The catalogue card for a lot (or the empty frame). */
@@ -141,7 +139,7 @@ export function renderCard(el, lot, sold) {
       h('div', { class: 'meta', text: 'Call the saleroom and the first lot is announced.' }));
     return;
   }
-  if (sold && sold.price != null) el.append(h('div', { class: 'dot' }, String(sold.price), h('small', { text: sold.outcome === 'sold_room' ? 'ROOM' : 'SOLD' })));
+  if (sold && sold.price != null) el.append(h('div', { class: 'dot', role: 'img', 'aria-label': `${sold.outcome === 'sold_room' ? 'Sold to the room' : 'Sold'} at ${sold.price}` }, String(sold.price)));
   const img = h('img', { src: lot.img, alt: `${lot.title}${lot.date ? ', ' + lot.date : ''}`, loading: 'lazy', width: 800, height: 600 });
   const ph = h('div', { class: 'ph' }, img);
   img.addEventListener('error', () => ph.replaceChildren(h('span', { text: 'Image from The Met Open Access is loading or unavailable.' })));

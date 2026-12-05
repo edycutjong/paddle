@@ -19,7 +19,7 @@
   <h1>Every number, and how it was measured.</h1>
   <p class="lede" id="scope">Measured on synthetic voices over the browser Voice SDK path into the real ConversationRelay stack. No human callers, no phone-network hop.</p>
   <h2 class="h" id="heard">Heard-price accuracy</h2>
-  <p class="hint">The rule decides what “the last price you heard” means when a cut-in lands inside a price. Switch it and the numbers recompute from the committed per-sale rows.</p>
+  <p class="hint">The rule decides what “the last price you heard” means when a cut-in lands inside a price. The toggle changes how the one genuine tie sale is scored (counted, or left out) from the committed per-sale rows; it does not re-price any sale.</p>
   <div class="toggle" role="group" aria-label="Resolver rule">
     <button type="button" class="tap" id="r-prod" aria-pressed="true">A2 + tie to the bidder (production)</button>
     <button type="button" class="tap" id="r-strict" aria-pressed="false">A2 strict</button>
@@ -33,10 +33,11 @@
   <table class="ev" id="fs"></table>
   <h2 class="h">Method</h2>
   <ul class="notes">
-    <li>Each test call is a real ConversationRelay call. The caller is the Twilio Voice JS SDK in headless Chrome playing synthetic clips (macOS <code>say</code>) at stated points. Twilio records both channels; Whisper word timestamps on the agent channel give the audio truth, independent of ConversationRelay's own text.</li>
-    <li>Latency is measured on the dual-channel recording, so neither the phone network nor the browser's WebRTC leg is in it.</li>
-    <li>A genuine tie (the cut-in lands inside a price) is judged by whether the sale price is one of the two prices it could be, so it is counted apart from exact matches.</li>
+    <li>Each test call is a real ConversationRelay call. The caller is the Twilio Voice JS SDK in headless Chrome playing synthetic clips (macOS <code>say</code>) at stated points. Twilio records both channels; Speech-to-text (Whisper) word timestamps on the auctioneer's channel give the audio truth, independent of ConversationRelay's own text.</li>
+    <li>Barge-in, bid → SOLD and turn-gap latency are measured on the dual-channel recording, so neither the phone network nor the browser's WebRTC leg is in them. The language-model first-token time is the server's own log.</li>
+    <li>A genuine tie (the cut-in lands inside the next price) is counted correct only when the sale price is that half-heard next price, the lower one the tie rule promises. It is scored apart from exact matches.</li>
     <li>Nothing here is a human-voice or phone-network measurement. Those rows do not exist yet and are not claimed.</li>
+    <li>Releases 9–13 are the last builds that were measured. Later commits changed bid and price code (the no-interrupt timing rule, the 6 s ceiling, dismissal handling); that final code is replayed offline against 17 fixtures from real calls, not re-measured live.</li>
   </ul>
 
 </main>

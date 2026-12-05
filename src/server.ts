@@ -122,11 +122,26 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     return { lo: d?.estLow ?? g.estLow, hi: d?.estHigh ?? g.estHigh };
   };
   const poolById = new Map(pool.map(o => [o.id, o]));
+  /** The frozen dial of a past hammer: the clock phrases that were sent, which ConversationRelay reported played, and the cut. */
+  function frozen(h: { sentLog: string; ladder: string | null; heard: string | null; price: number | null; objectId: number }) {
+    let sent: { seq: number; price: number | null; text: string; kind: string; played?: boolean }[] = [];
+    try { sent = JSON.parse(h.sentLog); } catch { /* old row */ }
+    const clock = sent.filter(x => x.kind === 'clock' && typeof x.price === 'number');
+    const tape = clock.slice(-6).map(x => ({ seq: x.seq, text: String(x.text).trim(), price: x.price, played: Boolean(x.played) }));
+    const g = gameValues(h.objectId);
+    const prices = clock.map(x => x.price as number).concat(h.price !== null ? [h.price] : []);
+    const top = Math.max(g.start, ...prices), floor = Math.min(g.floor, ...prices);
+    const open = [...tape].reverse().find(x => !x.played);
+    let exact: number[] | null = null;
+    try { const l = h.ladder ? JSON.parse(h.ladder) : null; if (Array.isArray(l) && l.length >= 2) exact = l; } catch { /* old row */ }
+    // Rows written before the ladder was stored fall back to the two ends of the game-value ladder (the dial's dark-arc count is then not claimed).
+    return { ladder: exact ?? [top, floor], exactLadder: exact !== null, tape, cut: open && h.heard ? { seq: open.seq, heard: h.heard.trim() } : null };
+  }
   function hammerViews(day: string, limit = 50) {
     return store.hammers(day, limit).map(h => {
       const o = poolById.get(h.objectId); const e = estFor(h.objectId);
-      return { at: h.at, paddle: h.paddle, lotNo: h.lotNo, title: o?.title ?? 'Lot', price: h.price, outcome: h.outcome, heard: h.heard, tie: h.tie,
-        lot: o ? lotView(o, h.lotNo, e.lo, e.hi) : null };
+      return { at: h.at, paddle: h.paddle, lotNo: h.lotNo, title: o?.title ?? 'Lot', price: h.price, outcome: h.outcome, heard: h.heard, tie: h.tie, rule: h.rule,
+        lot: o ? lotView(o, h.lotNo, e.lo, e.hi) : null, ...frozen(h) };
     });
   }
   /** Best bargain today: caller sales ranked by how far under the (game-value) estimate the hammer fell. */
@@ -204,7 +219,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
           houseLog.add('guard', { reason: 'token-' + lim.why });
           res.setHeader('retry-after', String(lim.retryAfterS));
           return json(res, 429, { error: 'token-cap', retryAfterS: lim.retryAfterS,
-            message: 'The saleroom is full. Try again in a few minutes, or dial the number.' });
+            message: 'Too many browser calls from this connection right now. Try again later, or dial the number.' });
         }
         const bucket: Bucket = u.searchParams.get('bucket') === 'judge' ? 'judge' : 'public';
         const now = Date.now();
@@ -428,7 +443,8 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       onRound: o => { if (!store.writeRound({ callSid, day: o.day, lotNo: o.lotNo, objectId: o.objectId, outcome: o.outcome,
         hammerPrice: o.hammerPrice, roomPrice: o.roomPrice, heardText: o.heardText, durationUntilInterruptMs: o.durationUntilInterruptMs,
         rule: o.rule, ambiguous: o.ambiguous, bidChannel: o.bidChannel, bidText: o.bidText, sentPrice: o.sentPrice, sentLog: o.sentLog,
-        tRoundStart: o.tRoundStart, tInterrupt: o.tInterrupt, tBid: o.tBid, tSold: o.tSold, teaching: o.teaching })) {
+        tRoundStart: o.tRoundStart, tInterrupt: o.tInterrupt, tBid: o.tBid, tSold: o.tSold, teaching: o.teaching,
+        ladder: rounds.find(r => r.lot.lotNo === o.lotNo)?.ladder })) {
         // The one-outcome-per-round backstop fired: never silent, the house log and the event table both say so.
         log.add('round-duplicate', { lotNo: o.lotNo, outcome: o.outcome, hammerPrice: o.hammerPrice });
         store.event(callSid, 'round-duplicate', { lotNo: o.lotNo, outcome: o.outcome });

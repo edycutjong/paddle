@@ -11,16 +11,20 @@ function pick() {
   return { line: arr[0] || null, count: arr.length, index: arr.length ? 1 : 0 };
 }
 
+/** A past hammer shaped like a LineState, so the idle dial is the real stopped clock, not a sentence. */
+function frozenLine(src) {
+  if (!src) return null;
+  if (src.ladder) return { id: 'idle', idle: true, paddle: src.paddle, state: 'sold', lot: src.lot, price: src.price, ladder: src.ladder, exactLadder: src.exactLadder, tape: src.tape || [], cut: src.cut || null,
+    sold: { outcome: src.outcome, price: src.price, tie: src.tie, rule: src.rule || null, heard: src.heard } };
+  return src;   // the line we kept when a live call ended
+}
+
 function render() {
   const { line, count } = pick();
   const idleSrc = !line ? (frozen || (today && (today.hammers[0] || today.last))) : null;
-  const idleHammer = idleSrc ? (idleSrc.price != null && idleSrc.title ? idleSrc : { price: idleSrc.sold?.price, title: idleSrc.lot?.title, lotNo: idleSrc.lot?.lotNo, paddle: idleSrc.paddle, heard: idleSrc.sold?.heard }) : null;
-  dial.update({ line, idleHammer, lineCount: count, lineIndex: 1 });
-  if (line) renderCard(card, line.lot, line.state === 'sold' ? line.sold : null);
-  else if (idleSrc) {
-    const lot = idleSrc.lot || null;
-    renderCard(card, lot, idleSrc.price != null ? { price: idleSrc.price, outcome: idleSrc.outcome } : null);
-  } else renderCard(card, null);
+  const shown = line || frozenLine(idleSrc);
+  dial.update({ line: shown, lineCount: count, lineIndex: 1 });
+  renderCard(card, shown?.lot ?? null, shown && shown.state === 'sold' ? shown.sold : null);
   document.getElementById('housestate').textContent = line ? '— a call is on the line' : '— line open';
 }
 
@@ -30,8 +34,8 @@ function row(hm) {
     h('span', { class: 'd', text: hm.paddle ? `paddle ${hm.paddle}` : 'the room' }),
     h('span', {}, `${hm.lotNo} · ${hm.title}`),
     h('span', { class: 'd', text: String(hm.price) }));
-  if (hm.heard || hm.tie) li.append(h('span', { class: 'heard' }, hm.heard ? `ConversationRelay played: “${hm.heard.trim()}”` : 'no cut-in',
-    hm.tie ? h('span', { class: 'tie', text: 'tie → bidder' }) : null));
+  if (hm.heard || hm.rule === 'A2+tie') li.append(h('span', { class: 'heard' }, hm.heard ? `ConversationRelay played: “${hm.heard.trim()}”` : 'no cut-in',
+    hm.rule === 'A2+tie' ? h('span', { class: 'tie', text: 'tie → bidder' }) : null));
   return li;
 }
 
@@ -46,7 +50,7 @@ function renderLists() {
     if (today.lastDay) hs.append(h('li', {}, h('a', { href: `/?day=${today.lastDay}`, class: 'tap', text: `See the last real results (${today.lastDay})` })));
   } else for (const hm of today.hammers) hs.append(row(hm));
   if (!today.bargains.length) bs.append(h('li', {}, h('span', { class: 'empty-note', text: 'No bargain yet. A bargain is a hammer under the estimate.' })));
-  else for (const b of today.bargains) bs.append(h('li', {}, h('span', { class: 'd', text: `paddle ${b.paddle}` }), h('span', {}, `${b.lotNo} · ${b.title}`), h('span', { class: 'd', text: `${b.under} under` })));
+  else for (const b of today.bargains) bs.append(h('li', {}, h('span', { class: 'd', text: `paddle ${b.paddle}` }), h('span', {}, `${b.lotNo} · ${b.title}`), h('span', { class: 'd', text: `${b.under} under estimate` })));
 }
 
 async function loadToday() {
@@ -67,10 +71,10 @@ async function strip() {
   if (a) {
     const stat = (n, l, href) => h('a', { class: 'stat tap', href }, h('div', { class: 'n', text: n }), h('div', { class: 'l', text: l }));
     el.append(
-      stat(`${a.heard_correct_k}/${a.heard_correct_n}`, 'heard price correct (68 exact + 1 tie)', '/evidence#heard'),
+      stat(`${a.heard_correct_k}/${a.heard_correct_n}`, `heard price correct vs the audio, all ${a.calls} test calls (${a.heard_exact_k} exact + ${a.tie_to_bidder_k} tie)`, '/evidence#heard'),
       stat(`${a.stop_bid_p50_ms} ms`, `barge-in → silence p50, n=${a.stop_bid_n}`, '/evidence#stop'),
-      f ? stat(`${f.false_sold_k}/${f.false_sold_n}`, 'false SOLD, final matcher', '/evidence#false') : null,
-      stat(`${(a.bid_to_sold_p50_ms / 1000).toFixed(1)} s`, `bid → SOLD p50, n=${a.bid_to_sold_n}`, '/evidence#stop'));
+      f ? stat(`${f.false_sold_k}/${f.false_sold_n}`, 'false SOLD on non-bid clips, releases 9–13', '/evidence#false') : null,
+      stat(`${((f || a).bid_to_sold_p50_ms / 1000).toFixed(1)} s`, `bid → SOLD p50, n=${(f || a).bid_to_sold_n}${f ? ' (releases 9–13)' : ''}`, '/evidence#stop'));
   }
   const phone = today?.phone || (await (await fetch('/api/config')).json().catch(() => ({}))).phone || '';
   el.append(h('div', { class: 'call' }, phone ? h('a', { href: `tel:${phone}`, class: 'tap', text: `Call ${fmtPhone(phone)}` }) : 'Call the saleroom', ' · ', h('a', { href: '/judge', class: 'tap', text: 'or click to call' })));
@@ -79,7 +83,7 @@ async function strip() {
 
 openEvents('/events', {
   line: l => { lines.set(l.id, l); render(); },
-  gone: g => { const l = lines.get(g.id); if (l && l.sold && l.sold.price != null && !l.bench) frozen = { price: l.sold.price, title: l.lot?.title, lotNo: l.lot?.lotNo, paddle: l.sold.outcome === 'sold_caller' ? l.paddle : null, heard: l.sold.heard, lot: l.lot, outcome: l.sold.outcome }; lines.delete(g.id); render(); },
+  gone: g => { const l = lines.get(g.id); if (l && l.sold && l.sold.price != null && !l.bench) frozen = { ...l, idle: true, state: 'sold', paddle: l.sold.outcome === 'sold_caller' ? l.paddle : null }; lines.delete(g.id); render(); },
   sold: s => { if (!s.bench) loadToday(); },
 });
 loadToday();

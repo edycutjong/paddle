@@ -140,7 +140,7 @@ test('/token: per-IP cap answers 429 with a message; the closed house answers 50
   for (let i = 0; i < 22; i++) { const r = await fetch(local + `/token?id=${crypto.randomUUID()}`, { headers: { 'fly-client-ip': ip } }); last = r.status; await r.arrayBuffer(); }
   assert.equal(last, 429);
   const r = await fetch(local + `/token?id=${crypto.randomUUID()}`, { headers: { 'fly-client-ip': ip } });
-  assert.ok(Number(r.headers.get('retry-after')) > 0); assert.match(((await r.json()) as { message: string }).message, /full/i);
+  assert.ok(Number(r.headers.get('retry-after')) > 0); assert.match(((await r.json()) as { message: string }).message, /too many/i);
   guard.setKilled(true);
   const c = await fetch(local + `/token?id=${crypto.randomUUID()}`, { headers: { 'fly-client-ip': '203.0.113.50' } });
   assert.equal(c.status, 503); await c.arrayBuffer();
@@ -197,6 +197,25 @@ test('cost breaker: a socket sending more than 400 messages in 10 s is closed wi
     ws.on('close', c => resolve(c)); ws.on('error', reject);
   });
   assert.equal(code, 1008);
+});
+
+test('a past hammer carries what the frozen dial needs: the round\'s own ladder, the tape with played flags, the cut; only an A2+tie badge', async () => {
+  const sid = 'CA' + 'c'.repeat(32);
+  const c = store.touchCaller(callerHash(cfg.paddleSecret, '+14155550999'), 'pstn', null); store.startCall(sid, c.id, 'baseline');
+  const sent = [{ seq: 1, price: 500, text: 'Now at five hundred, who will take it? ', kind: 'clock', played: true }, { seq: 2, price: 440, text: 'Now at four forty, who will take it? ', kind: 'clock' }];
+  store.writeRound({ callSid: sid, day: '2026-01-03', lotNo: 1, objectId: pool[0]!.id, outcome: 'sold_caller', hammerPrice: 500, roomPrice: 200, heardText: 'Now at four ', durationUntilInterruptMs: 300,
+    rule: 'A2', ambiguous: false, bidChannel: 'voice', bidText: 'Mine.', sentPrice: 440, sentLog: sent, tRoundStart: 0, tInterrupt: 1, tBid: 2, tSold: 3, teaching: true, ladder: [500, 440, 380, 320, 260, 200] });
+  const j = await (await fetch(local + '/api/hammers?day=2026-01-03')).json() as { hammers: { ladder: number[]; exactLadder: boolean; tape: { played: boolean }[]; cut: { heard: string } | null; rule: string }[] };
+  const h = j.hammers[0]!;
+  assert.deepEqual(h.ladder, [500, 440, 380, 320, 260, 200]); assert.equal(h.exactLadder, true);
+  assert.deepEqual(h.tape.map(t => t.played), [true, false]); assert.equal(h.cut?.heard, 'Now at four'); assert.equal(h.rule, 'A2');
+  // a row written before the ladder was stored falls back to the two ends and says it is not exact
+  const sid2 = 'CA' + 'd'.repeat(32);
+  const c2 = store.touchCaller(callerHash(cfg.paddleSecret, '+14155550998'), 'pstn', null); store.startCall(sid2, c2.id, 'baseline');
+  store.writeRound({ callSid: sid2, day: '2026-01-04', lotNo: 1, objectId: pool[0]!.id, outcome: 'sold_room', hammerPrice: 200, roomPrice: 200, heardText: null, durationUntilInterruptMs: null,
+    rule: null, ambiguous: false, bidChannel: null, bidText: null, sentPrice: null, sentLog: [], tRoundStart: 0, tInterrupt: null, tBid: null, tSold: 3, teaching: false });
+  const k = await (await fetch(local + '/api/hammers?day=2026-01-04')).json() as { hammers: { exactLadder: boolean; paddle: number | null }[] };
+  assert.equal(k.hammers[0]!.exactLadder, false); assert.equal(k.hammers[0]!.paddle, null);
 });
 
 test('cost breaker: a call older than the hard cap is ended by the sweep, whatever the session is doing', async () => {

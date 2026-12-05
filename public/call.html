@@ -16,7 +16,7 @@
 <main class="page">
   <p class="eyebrow">Your line</p>
   <h1>Your clock, your tape.</h1>
-  <p class="lede">The dial below follows your own call, never someone else's.</p>
+  <p class="lede" id="ownlede">The dial below follows your own call, never someone else's.</p>
   <p class="hint" id="watchnote" hidden>Watching a single line. Nothing here can place or change a bid.</p>
   <div class="callgrid">
     <div class="callbox" id="callui">
@@ -25,12 +25,12 @@
       <button class="btn tap" id="callbtn" type="button">Call the saleroom</button>
       <button class="btn stop tap" id="hangup" type="button" hidden>Hang up</button>
       <div class="keypad" id="keypad" hidden aria-label="Keypad: any key is a bid"></div>
-      <p class="hint">Any key is a bid, same as shouting MINE. Your microphone is used only for this call, and the call is recorded so every hammer price can be checked.</p>
+      <p class="hint">Once the clock is running, any key is a bid, same as shouting MINE. Your microphone is used only for this call, and calls are recorded on two channels so a hammer price can be checked against the audio.</p>
     </div>
     <div class="dialwrap" id="dialwrap" aria-label="Your own clock"></div>
   </div>
   <article class="card cardwide" id="card" aria-label="Catalogue card"></article>
-  <p class="hint"><a id="phone" href="#">Or dial the number</a></p>
+  <p class="hint"><a id="phone" href="#callui">Or dial the number</a></p>
 </main>
 <script src="/vendor/twilio-voice.min.js"></script>
 <script type="module" src="/static/call.js"></script>

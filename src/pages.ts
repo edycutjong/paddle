@@ -1,6 +1,7 @@
 // Static pages and assets for the public site (board, /judge, /call, /evidence, /relay-log). No templating and no
-// build step: the pages are plain files in public/ and read live data from the JSON/SSE endpoints. A strict CSP means
-// nothing on a judged page can load from a third party (fonts and the Voice SDK are self-hosted).
+// build step: the pages are plain files in public/ and read live data from the JSON/SSE endpoints. A strict CSP means no
+// script, style, font or image can load from a third party (fonts, the Voice SDK and the Met images are served from here);
+// the one third-party connection allowed is Twilio's own, for the Voice SDK.
 import fs from 'node:fs';
 import path from 'node:path';
 import type http from 'node:http';
