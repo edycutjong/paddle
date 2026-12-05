@@ -228,7 +228,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     }
     // Bench only: a shorter call cap so the cap path can be checked on a real call without paying for 3:45.
     const cap = bench && params.cap ? Math.min(225, Math.max(30, Number(params.cap) || 225)) * 1000 : undefined;
-    log.add('plan', { day, demo: useDemo, paddle: caller.paddleNo, ...(cap ? { capMs: cap } : {}), rounds: rounds.map(r => ({ lotNo: r.lot.lotNo,
+    log.add('plan', { version: process.env.GIT_SHA || 'dev', day, demo: useDemo, paddle: caller.paddleNo, ...(cap ? { capMs: cap } : {}), rounds: rounds.map(r => ({ lotNo: r.lot.lotNo,
       id: r.lot.obj.id, ladder: r.ladder, room: r.roomPrice, teaching: r.teaching, est: [r.lot.estLow, r.lot.estHigh] })) });
     return new Session({ out, log, timing: cap ? { capMs: cap } : undefined, llm: llmFor(bench && params.llm === 'bad' ? 'bad' : 'live'), rounds, paddleNo: caller.paddleNo,
       lotsWonBefore: caller.lotsWon, gavelUrl: `${cfg.publicBaseUrl}/audio/gavel.mp3`,

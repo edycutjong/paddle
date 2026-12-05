@@ -5,11 +5,14 @@
   "description": "A phone auction you win by interrupting: an AI auctioneer on Twilio ConversationRelay sells at the last price you fully heard.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "start": "node src/server.ts",
     "test": "node --test \"test/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "replay": "node --test test/replay.test.ts"
   },
   "dependencies": {
     "twilio": "^5.4.0",

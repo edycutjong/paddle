@@ -1,0 +1,47 @@
+[
+ {
+  "Version": 9,
+  "CreatedAt": "2026-12-05T01:32:49Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91X8YKMS3TXRHDM7XD4B0VA"
+ },
+ {
+  "Version": 8,
+  "CreatedAt": "2026-12-05T01:07:30Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91VTVMXZ16T0VHFSDPFTSX9"
+ },
+ {
+  "Version": 7,
+  "CreatedAt": "2026-12-05T00:56:28Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91V74JCC1CEC4CNSWVXR1QK"
+ },
+ {
+  "Version": 6,
+  "CreatedAt": "2026-12-05T00:52:47Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91TZMYWE9B69E1B96ZGBSCG"
+ },
+ {
+  "Version": 5,
+  "CreatedAt": "2026-12-05T00:47:46Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91TQ562CFGEA5EY793Z0Y5N"
+ },
+ {
+  "Version": 4,
+  "CreatedAt": "2026-12-05T00:43:37Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91TFHV11NNVFV3FBZWJA5YC"
+ },
+ {
+  "Version": 3,
+  "CreatedAt": "2026-12-05T00:16:06Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91RWNXMQX3YA0VAQGT5JADF"
+ },
+ {
+  "Version": 2,
+  "CreatedAt": "2026-12-05T00:07:48Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91RD5XRG4W29TQHRXXAM6R8"
+ },
+ {
+  "Version": 1,
+  "CreatedAt": "2026-12-05T00:02:28Z",
+  "ImageRef": "registry.fly.io/paddle-saleroom:deployment-01M91R2NWA924TY7WHVH42C9MV"
+ }
+]

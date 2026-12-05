@@ -1,0 +1,18 @@
+{
+ "name": "D2-background",
+ "params": {
+  "catalogue": "demo",
+  "cap": "120"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "after": 1200,
+   "do": "talk20",
+   "price": 300,
+   "note": "item 13d: 20 s of continuous background speech from the first clock phrase; the lot must still end in SOLD or a room sale (6 s frozen ceiling)"
+  }
+ ],
+ "maxMs": 150000
+}
