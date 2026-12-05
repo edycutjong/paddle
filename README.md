@@ -198,7 +198,7 @@ python3 scripts/bench.py   # recompute evidence/summary.json from the committed 
 npm run ci          # npm audit (prod deps, high) + typecheck + tests
 ```
 
-The workflows under [`.github/workflows/`](.github/workflows) run once the repository is public (they are dormant while it is private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks 8.30.1 scan of the history up to 93639f6 reported 88 commits scanned and no leaks found. These have not yet run on GitHub.
+The workflows under [`.github/workflows/`](.github/workflows) run once the repository is public (they are dormant while it is private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks 8.30.1 scan of the full history at a5f1520 scanned 99 commits (all refs) and found no leaks. These have not yet run on GitHub.
 
 ## 📁 Project Structure
 
