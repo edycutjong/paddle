@@ -105,9 +105,9 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 | ConversationRelay feature | How Paddle uses it | Code |
 |---|---|---|
 | `<ConversationRelay>` TwiML + WebSocket | `/voice` answers with signed-webhook validation; `/relay` validates the handshake too | `src/twiml.ts`, `src/signature.ts`, `src/relay.ts` |
-| Text tokens with `interruptible` / `preemptible` | each price is one interruptible token; the outcome and close lines are not interruptible | `src/session.ts` (`say`) |
+| Text tokens with `interruptible` / `preemptible` | each price is one `text` token, interruptible except the step phrase that restarts the clock after a non-bid sound froze it; the outcome and close lines are not interruptible | `src/session.ts` (`say`) |
 | `interrupt` → `utteranceUntilInterrupt`, `durationUntilInterruptMs` | the heard-price resolver | `src/heard.ts` |
-| `tokensPlayed` / `speaker-events` | the clock sends the next price only after the previous one played, and a bid is charged the price that actually played | `src/session.ts` |
+| `tokensPlayed` / `speaker-events` | the clock sends the next price once `tokensPlayed` reports the previous one played (a logged `pace-fallback` timer covers a missing report), and a bid is charged the price that actually played | `src/session.ts` |
 | `interruptSensitivity`, `hints`, `partialPrompts`, `reportInputDuringAgentSpeech` | "mine" is caught while the agent is speaking | `src/twiml.ts` (`relayAttributes`) |
 | `dtmfDetection` | any keypad key is a bid once the clock is running | `src/session.ts`, `src/bid.ts` |
 | `turnDetection`, `speechTimeout`, `includeInPrompt: turn-state` | turn handling for questions to the auctioneer | `src/twiml.ts` |
@@ -117,7 +117,7 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 
 ## 📊 Engineering Rigor
 
-**166 tests** (`npm test`, no network) and a clean `tsc --noEmit`; 17 recorded real-call fixtures replay offline through the session state machine (`npm run replay`).
+**167 tests** (`npm test`, no network) and a clean `tsc --noEmit`; 17 of those tests replay recorded real-call fixtures offline through the session state machine (also `npm run replay`).
 
 ### Measured on real calls
 
@@ -150,7 +150,7 @@ Read the stop latency as it is: half a second between the caller's first sound a
 
 ### Honest limits (9)
 
-1. Every accuracy and latency figure uses synthetic voices over the Voice SDK path: **no PSTN hop and no human voice**. Twilio blocks the account from dialling its own number (error 21216), so the number itself has not been exercised end to end by this project; the same `/voice` webhook was exercised through browser calls.
+1. Every accuracy and latency figure uses synthetic voices over the Voice SDK path: **no PSTN hop and no human voice**. Twilio blocks the account from dialling its own number (error 21216, captured in `evidence/p4/self-dial-21216.json`), so the number itself has not been exercised end to end by this project; the same `/voice` webhook was exercised through browser calls.
 2. Heard-price truth is Whisper's transcript, not a human listener's.
 3. The false-SOLD bound is 0 / 33 with an upper 95 % bound of 10.4 %, on the final matcher only. It is not a claim of zero.
 4. 32 calls on eight releases while defects found on them were fixed; the per-release split is in `evidence/p1b/report.json`.
@@ -188,7 +188,7 @@ Point the number's voice webhook at `POST <PUBLIC_BASE_URL>/voice`. [`scripts/se
 ## 🧪 Testing & CI
 
 ```sh
-npm test            # 166 tests, node --test, no network
+npm test            # 167 tests, node --test, no network
 npm run typecheck   # tsc --noEmit
 npm run replay      # 17 real-call fixtures through the state machine, language model stubbed
 python3 scripts/bench.py   # recompute evidence/summary.json from the committed CSVs
@@ -220,7 +220,7 @@ src/
 public/          the board, /judge, /call, /evidence, /relay-log
 evidence/        measured data and METHOD.md
 scripts/         bench harness, measurement and offline replay
-test/            166 tests and recorded-call fixtures
+test/            167 tests and recorded-call fixtures
 ```
 
 ## 📄 License

@@ -131,6 +131,17 @@ test('pages: /about and /pitch allow their inline blocks by sha256 only, load no
   await board.arrayBuffer();
 });
 
+test('pages: HEAD answers like GET, same status and policy, no body', async () => {
+  for (const p of ['/about', '/pitch', '/judge', '/static/icon.svg']) {
+    const get = await fetch(local + p); await get.arrayBuffer();
+    const head = await fetch(local + p, { method: 'HEAD' });
+    assert.equal(head.status, 200, p);
+    assert.equal(head.headers.get('content-type'), get.headers.get('content-type'), p + ' content-type');
+    assert.equal(head.headers.get('content-security-policy'), get.headers.get('content-security-policy'), p + ' policy');
+    assert.equal((await head.arrayBuffer()).byteLength, 0, p + ' HEAD has no body');
+  }
+});
+
 test('unknown paths: browsers get the saleroom 404 page, API clients keep JSON', async () => {
   const page = await fetch(local + '/no-such-lot', { headers: { accept: 'text/html,application/xhtml+xml' } });
   assert.equal(page.status, 404);

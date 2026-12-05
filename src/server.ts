@@ -258,7 +258,8 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       }
       if (req.method === 'GET' && u.pathname === '/api/evidence/rows') return json(res, 200, evidenceRows());
       if (req.method === 'GET' && /^\/img\/\d+\.jpg$/.test(u.pathname)) return serveImage(res, Number(u.pathname.slice(5, -4)));
-      if (req.method === 'GET' && servePublic(res, u.pathname, cfg.publicPhone)) return;
+      // HEAD is answered like GET (link checkers and card scrapers use it); node drops the body for HEAD.
+      if ((req.method === 'GET' || req.method === 'HEAD') && servePublic(res, u.pathname, cfg.publicPhone)) return;
       if (req.method === 'POST' && u.pathname === '/voice') {
         const p = await twilioForm(req, res, pq); if (!p) return;
         const from = p.From || '';
@@ -326,7 +327,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         if (u.pathname === '/admin/guard') return json(res, 200, guard.status());
         if (u.pathname === '/admin/close') { guard.setKilled(u.searchParams.get('on') !== '0'); return json(res, 200, guard.status()); }
       }
-      if (req.method === 'GET' && /text\/html/.test(String(req.headers.accept || '')) && serveNotFound(res)) return;
+      if ((req.method === 'GET' || req.method === 'HEAD') && /text\/html/.test(String(req.headers.accept || '')) && serveNotFound(res)) return;
       json(res, 404, { error: 'not found' });
     } catch (e) {
       json(res, 500, { error: 'internal' });

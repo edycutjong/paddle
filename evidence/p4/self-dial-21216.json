@@ -1,0 +1,12 @@
+{
+ "what": "Twilio REST API: create a call from the project's own number to itself (POST /2010-04-01/Accounts/AC\u2026/Calls.json, From=+14058644630, To=+14058644630, Twiml=<Response><Hangup/></Response>). This is why every measured call uses the Voice JS SDK browser path instead of a scripted phone call.",
+ "when_utc": "2026-12-05T07:42:57Z",
+ "http_status": 400,
+ "response": {
+  "code": 21216,
+  "message": "Account not allowed to call +14058644630",
+  "more_info": "https://www.twilio.com/docs/errors/21216",
+  "status": 400
+ },
+ "call_created": false
+}
