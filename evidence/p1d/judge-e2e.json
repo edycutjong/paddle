@@ -8,19 +8,17 @@
    "hover": true
   }
  },
- "paddleA": 323,
- "paddleB": 832,
+ "paddleA": 663,
+ "paddleB": 939,
  "item15_distinct_own_lines": true,
  "item14_same_paddle_second_call": true,
  "aSold": {
-  "price": "200",
+  "price": "320",
   "tape": [
    "Now at five hundred, who will take it?",
    "Now at four forty, who will take it?",
    "Now at three eighty, who will take it?",
-   "Now at three twenty, who will take it?",
-   "Now at two sixty, who will take it?",
-   "Now at two hundred, who will take it?"
+   "Now at three twenty, who will take it?"
   ]
  },
  "console": {
@@ -29,76 +27,74 @@
  },
  "log": [
   {
-   "t": "2026-12-05T04:25:42.388Z",
+   "t": "2026-12-05T04:40:44.954Z",
    "who": "A",
    "what": "live",
-   "lot": "PADDLE 323 · ON THE LINE"
+   "lot": "PADDLE 663 · ON THE LINE"
   },
   {
-   "t": "2026-12-05T04:25:42.391Z",
+   "t": "2026-12-05T04:40:44.955Z",
    "who": "B",
    "what": "live",
-   "lot": "PADDLE 832 · ON THE LINE"
+   "lot": "PADDLE 939 · ON THE LINE"
   },
   {
-   "t": "2026-12-05T04:25:42.391Z",
+   "t": "2026-12-05T04:40:44.956Z",
    "who": "both",
    "what": "distinct own lines (item 15)",
-   "paddleA": 323,
-   "paddleB": 832,
+   "paddleA": 663,
+   "paddleB": 939,
    "distinct": true
   },
   {
-   "t": "2026-12-05T04:26:10.178Z",
+   "t": "2026-12-05T04:41:10.998Z",
    "who": "board",
    "what": "public board with two live lines",
    "count": "line 1 of 2 · every caller has their own clock",
-   "lot": "LOT 1 · PADDLE 323",
+   "lot": "LOT 1 · PADDLE 939",
    "state": "CLOCK RUNNING"
   },
   {
-   "t": "2026-12-05T04:26:13.354Z",
+   "t": "2026-12-05T04:41:14.155Z",
    "who": "A",
    "what": "pressed key 5"
   },
   {
-   "t": "2026-12-05T04:26:13.857Z",
+   "t": "2026-12-05T04:41:14.657Z",
    "who": "A",
    "what": "sold",
-   "price": "200",
+   "price": "320",
    "tape": [
     "Now at five hundred, who will take it?",
     "Now at four forty, who will take it?",
     "Now at three eighty, who will take it?",
-    "Now at three twenty, who will take it?",
-    "Now at two sixty, who will take it?",
-    "Now at two hundred, who will take it?"
+    "Now at three twenty, who will take it?"
    ],
    "title": "Key"
   },
   {
-   "t": "2026-12-05T04:26:13.961Z",
+   "t": "2026-12-05T04:41:14.737Z",
    "who": "B",
    "what": "still its own line while A sold",
-   "lot": "LOT 1 · PADDLE 832",
+   "lot": "LOT 1 · PADDLE 939",
    "state": "CLOCK RUNNING",
-   "price": "320"
+   "price": "200"
   },
   {
-   "t": "2026-12-05T04:26:15.572Z",
+   "t": "2026-12-05T04:41:16.326Z",
    "who": "A",
    "what": "first call over",
    "call": "Call ended"
   },
   {
-   "t": "2026-12-05T04:26:17.863Z",
+   "t": "2026-12-05T04:41:18.596Z",
    "who": "A",
    "what": "second call",
-   "lot": "PADDLE 323 · ON THE LINE",
+   "lot": "PADDLE 663 · ON THE LINE",
    "samePaddle": true
   },
   {
-   "t": "2026-12-05T04:26:29.174Z",
+   "t": "2026-12-05T04:41:29.904Z",
    "who": "A",
    "what": "in-call hover feedback",
    "keypad key": {
