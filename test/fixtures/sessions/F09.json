@@ -1,0 +1,1095 @@
+{
+"name": "F09",
+"paddle": 835,
+"rounds": [
+{
+"lotNo": 1,
+"id": 199408,
+"ladder": [
+300,
+260,
+220,
+180,
+140,
+100
+],
+"room": 100,
+"teaching": false,
+"est": [
+300,
+500
+]
+},
+{
+"lotNo": 2,
+"id": 187197,
+"ladder": [
+300,
+280,
+260,
+240,
+220,
+200,
+180,
+160,
+140,
+120,
+100
+],
+"room": 100,
+"teaching": false,
+"est": [
+300,
+500
+]
+},
+{
+"lotNo": 3,
+"id": 505645,
+"ladder": [
+500,
+460,
+420,
+380,
+340,
+300,
+260,
+220,
+180,
+140,
+100
+],
+"room": 180,
+"teaching": false,
+"est": [
+300,
+500
+]
+}
+],
+"colour": [
+"Picture a gleaming gold pocket watch, once tucked into a gentleman\u2019s coat pocket, ticking silently as he counted moments of triumph.",
+"Picture a sleek gold, enamel pocket watch, its quiet tick echoing a forgotten midnight rendezvous.",
+"Picture a delicate, hand\u2011crafted various materials music box, its gentle chimes once filling a quiet parlor with sweet, timeless melodies."
+],
+"answers": [
+{
+"intent": "chatter",
+"sentences": [
+"The weather is as foggy as a pocket watch\u2019s old leather case, no sunshine in the room."
+]
+},
+{
+"intent": "leave",
+"sentences": []
+},
+{
+"intent": "question",
+"sentences": [
+"The clock sets the prices in this room."
+]
+}
+],
+"inbound": [
+{
+"dt": 3.0,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 3.1,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 31.2,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 1011.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 2226.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Telephone saleroom."
+}
+},
+{
+"dt": 5026.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Shout MINE, or press any key, to buy at the price you hear."
+}
+},
+{
+"dt": 9546.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " I'm the auctioneer, an AI, and this call is recorded so every hammer price can be checked."
+}
+},
+{
+"dt": 13606.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Welcome back, paddle eight thirty five: you own thirty four lots."
+}
+},
+{
+"dt": 13606.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 13901.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 18026.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Lot one. Pocket watch, by Robert Roskell, 1820 to 21."
+}
+},
+{
+"dt": 25006.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Picture a gleaming gold pocket watch, once tucked into a gentleman\u2019s coat pocket, ticking silently as he counted moments of triumph."
+}
+},
+{
+"dt": 26926.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Game value, three hundred to five hundred."
+}
+},
+{
+"dt": 26926.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 27146.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 29106.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 29106.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 29352.8,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 30901.0,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 30901.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 30903.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two sixty, who will take"
+}
+},
+{
+"dt": 30903.9,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "Now at two sixty, who will take",
+"durationUntilInterruptMs": 1551
+}
+},
+{
+"dt": 30904.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "What's the",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 31145.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "What's the weather",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31365.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "What's the weather like?",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31785.6,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 31785.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "What's the weather like?",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 32248.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 95314.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 97086.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 97087.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 97297.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 98890.7,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 98891.0,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 98894.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two eighty, who will take it"
+}
+},
+{
+"dt": 98894.5,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "Now at two eighty, who will take it",
+"durationUntilInterruptMs": 1597
+}
+},
+{
+"dt": 98895.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Never mind.",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 98896.7,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 100123.2,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 100123.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Never mind.",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 100643.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 101706.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Leaving the saleroom?"
+}
+},
+{
+"dt": 103485.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Say yes to go, or stay for the clock."
+}
+},
+{
+"dt": 104326.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "No bid heard."
+}
+},
+{
+"dt": 105906.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Shout the word, or press any key."
+}
+},
+{
+"dt": 107766.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Still at two eighty, who will take it?"
+}
+},
+{
+"dt": 107766.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 107999.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 109946.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two sixty, who will take it?"
+}
+},
+{
+"dt": 109947.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 110156.0,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 111687.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two forty, who will take it?"
+}
+},
+{
+"dt": 111687.8,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 111901.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 113326.1,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 113326.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 113328.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two twenty, who will take"
+}
+},
+{
+"dt": 113329.0,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "Now at two twenty, who will take",
+"durationUntilInterruptMs": 1427
+}
+},
+{
+"dt": 113329.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Mine.",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 113823.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 114262.0,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 114262.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Mine.",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 116047.4,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Sold, at two twenty, to paddle eight thirty five."
+}
+},
+{
+"dt": 116047.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 116062.9,
+"msg": {
+"type": "info",
+"name": "mediaPlaying",
+"value": "on"
+}
+},
+{
+"dt": 117226.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+}
+},
+{
+"dt": 117226.9,
+"msg": {
+"type": "info",
+"name": "mediaPlaying",
+"value": "off"
+}
+},
+{
+"dt": 117681.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 120965.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Lot three. Music Box, Switzerland, circa 1810."
+}
+},
+{
+"dt": 129067.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Picture a delicate, hand\u2011crafted various materials music box, its gentle chimes once filling a quiet parlor with sweet, timeless melodies."
+}
+},
+{
+"dt": 130986.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Game value, three hundred to five hundred."
+}
+},
+{
+"dt": 130986.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 131205.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 132986.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at five hundred, who will take it?"
+}
+},
+{
+"dt": 132987.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 133337.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 134527.8,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 134527.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 134529.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at four sixty, who "
+}
+},
+{
+"dt": 134530.2,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "Now at four sixty, who ",
+"durationUntilInterruptMs": 1192
+}
+},
+{
+"dt": 134530.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Do I",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 134721.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Do I shop",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 135172.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Do I shop mine?",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 135532.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Do I shout mine?",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 136243.7,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 136243.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Do I shout mine?",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 136771.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 138686.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "The clock sets the prices in this room."
+}
+},
+{
+"dt": 140545.7,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Still at four sixty, who will take it?"
+}
+},
+{
+"dt": 140546.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 140768.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 142686.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at four twenty, who will take it?"
+}
+},
+{
+"dt": 142686.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 142915.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 144446.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three eighty, who will take it?"
+}
+},
+{
+"dt": 144446.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 144666.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 146246.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three forty, who will take it?"
+}
+},
+{
+"dt": 146246.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 146462.2,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 148226.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it?"
+}
+},
+{
+"dt": 148227.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 148329.0,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 148329.2,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 148330.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Mine.",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 148803.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 149182.3,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 149182.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "Mine.",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 151266.0,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Sold, at three hundred, to paddle eight thirty five."
+}
+},
+{
+"dt": 151266.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 151280.8,
+"msg": {
+"type": "info",
+"name": "mediaPlaying",
+"value": "on"
+}
+},
+{
+"dt": 152446.7,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "https://paddle-saleroom.fly.dev/audio/gavel.mp3"
+}
+},
+{
+"dt": 152446.9,
+"msg": {
+"type": "info",
+"name": "mediaPlaying",
+"value": "off"
+}
+},
+{
+"dt": 152909.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 155566.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "That's the saleroom for today, paddle eight thirty five."
+}
+},
+{
+"dt": 156966.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " You bought two lots today."
+}
+},
+{
+"dt": 159706.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Tomorrow's lots open at nine, Eastern. Goodbye."
+}
+},
+{
+"dt": 159706.4,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+}
+],
+"expected": [
+{
+"lotNo": 1,
+"outcome": "sold_room",
+"hammerPrice": 100,
+"rule": null,
+"ambiguous": false,
+"bidChannel": null
+},
+{
+"lotNo": 2,
+"outcome": "sold_caller",
+"hammerPrice": 220,
+"rule": "A2",
+"ambiguous": false,
+"bidChannel": "voice"
+},
+{
+"lotNo": 3,
+"outcome": "sold_caller",
+"hammerPrice": 300,
+"rule": "A2",
+"ambiguous": false,
+"bidChannel": "voice"
+}
+]
+}

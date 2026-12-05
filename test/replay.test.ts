@@ -11,7 +11,7 @@ import { fakeTimers, flush } from './helpers.ts';
 
 const dir = new URL('./fixtures/sessions/', import.meta.url).pathname;
 const pool = loadPool(new URL('../data/pool.json', import.meta.url).pathname);
-interface Fx { name: string; paddle: number; rounds: { lotNo: number; id: number; ladder: number[]; room: number; teaching: boolean; est: [number, number] }[];
+interface Fx { name: string; paddle: number; capMs?: number; rounds: { lotNo: number; id: number; ladder: number[]; room: number; teaching: boolean; est: [number, number] }[];
   colour: string[]; answers: { intent: string; sentences: string[] }[]; inbound: { dt: number; msg: Record<string, unknown> }[];
   expected: Partial<RoundOutcome>[] }
 
@@ -37,7 +37,7 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(x => x.endsWith(
     });
     const got: RoundOutcome[] = [];
     const s = new Session({ out: { send: () => {} }, log: new SessionLog(null, 'replay'), llm, rounds, paddleNo: fx.paddle, lotsWonBefore: 0,
-      gavelUrl: 'https://x/gavel.mp3', timers, onRound: o => got.push(o) });
+      gavelUrl: 'https://x/gavel.mp3', timers, timing: fx.capMs ? { capMs: fx.capMs } : undefined, onRound: o => got.push(o) });
     s.begin();
     for (const m of fx.inbound) {
       timers.advance(Math.max(0, m.dt - timers.now()));

@@ -24,7 +24,11 @@ def pw(n):
 WORDS = {pw(n): n for n in range(1000)}
 for rd in plan['rounds']:
     if 'est' in rd: continue  # newer logs carry it; older ones: parse the spoken "Game value, X to Y." line
-    line = next(x['text'] for x in texts if x.get('kind') == 'estimate' and x['round'] == rd['lotNo'] - 1)
+    line = next((x['text'] for x in texts if x.get('kind') == 'estimate' and x['round'] == rd['lotNo'] - 1), None)
+    if line is None:  # lot never reached (caller left): take the estimate from the demo seed the call used
+        seed = {l['id']: l for l in json.load(open('data/demo-seed.json'))['lots']}
+        rd['est'] = [seed[rd['id']]['estLow'], seed[rd['id']]['estHigh']]
+        continue
     lo, hi = line.replace('Game value, ', '').rstrip('. ').split(' to ')
     rd['est'] = [WORDS[lo.strip()], WORDS[hi.strip()]]
 colour = [r['text'].strip() for r in texts if r.get('kind') == 'colour']
@@ -34,6 +38,8 @@ for r in rows:
         said = [x['text'].strip() for x in texts if x.get('kind') == 'answer' and r['t'] - 6000 <= x['t'] <= r['t'] + 1]
         answers.append({'intent': r['intent'], 'sentences': said[-1:] if said else []})
 outcomes = [{k: r.get(k) for k in ('lotNo', 'outcome', 'hammerPrice', 'rule', 'ambiguous', 'bidChannel')} for r in rows if r['k'] == 'round-outcome']
-json.dump({'name': sys.argv[3], 'paddle': caller.get('paddle', 100), 'rounds': plan['rounds'], 'colour': colour, 'answers': answers,
+cap = next((r for r in rows if r['k'] == 'cap'), None)
+cap_ms = plan.get('capMs') or (round((cap['t'] - setup['t']) / 1000) * 1000 if cap else None)  # bench cap param
+json.dump({'name': sys.argv[3], 'paddle': caller.get('paddle', 100), **({'capMs': cap_ms} if cap_ms else {}), 'rounds': plan['rounds'], 'colour': colour, 'answers': answers,
            'inbound': inbound, 'expected': outcomes}, open(sys.argv[2], 'w'), indent=0)
 print(sys.argv[3], len(inbound), 'messages', len(outcomes), 'outcomes')

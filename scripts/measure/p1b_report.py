@@ -94,9 +94,11 @@ def one(d):
         toks = ' '.join(wd[0] for wd in seq).split()
         heard = []  # (index, price) of every complete sent price in the window, by spoken words or digits
         for p in prices:
-            pw = price_words(p).split()
+            # Whisper writes a price as words ("one eighty"), digits ("180") or dollars ("$1.80" -> "1 80")
+            forms = [price_words(p).split(), [str(p)]]
+            if p >= 100 and p % 100: forms.append([str(p // 100), f'{p % 100:02d}'])
             for i in range(len(toks)):
-                if toks[i:i + len(pw)] == pw or toks[i] == str(p): heard.append((i, p))
+                if any(toks[i:i + len(f)] == f for f in forms): heard.append((i, p))
         heard.sort()
         truth = heard[-1][1] if heard else None
         row = dict(call=sc['sid'][-6:], lot=o['lotNo'], outcome=o['outcome'], hammer=o['hammerPrice'], room=o['roomPrice'], rule=o['rule'],

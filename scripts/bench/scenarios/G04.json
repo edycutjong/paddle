@@ -1,0 +1,81 @@
+{
+ "name": "G04",
+ "params": {
+  "catalogue": "demo"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "nth": 2,
+   "after": 900,
+   "do": "mine-mean",
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 1,
+   "on": "clock",
+   "nth": 3,
+   "after": 900,
+   "do": "say-mine",
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 1,
+   "on": "clock",
+   "nth": 5,
+   "after": 450,
+   "do": "mine3",
+   "note": "bid trial"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "nth": 2,
+   "after": 1100,
+   "do": "mind",
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "nth": 3,
+   "after": 1100,
+   "do": "shout-mine",
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 2,
+   "on": "clock",
+   "nth": 6,
+   "after": 450,
+   "do": "mine3",
+   "note": "bid trial"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "nth": 2,
+   "after": 900,
+   "do": "shout-mine",
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "nth": 3,
+   "after": 1300,
+   "do": "say-mine",
+   "note": "non-bid trial"
+  },
+  {
+   "lot": 3,
+   "on": "clock",
+   "nth": 5,
+   "after": 450,
+   "do": "mine2",
+   "note": "bid trial"
+  }
+ ],
+ "maxMs": 240000
+}

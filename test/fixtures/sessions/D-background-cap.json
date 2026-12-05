@@ -1,0 +1,1222 @@
+{
+"name": "D-background-cap",
+"paddle": 835,
+"capMs": 60000,
+"rounds": [
+{
+"lotNo": 1,
+"id": 199408,
+"ladder": [
+300,
+260,
+220,
+180,
+140,
+100
+],
+"room": 100,
+"teaching": false,
+"est": [
+300,
+500
+]
+},
+{
+"lotNo": 2,
+"id": 187197,
+"ladder": [
+300,
+280,
+260,
+240,
+220,
+200,
+180,
+160,
+140,
+120,
+100
+],
+"room": 100,
+"teaching": false,
+"est": [
+300,
+500
+]
+},
+{
+"lotNo": 3,
+"id": 505645,
+"ladder": [
+500,
+460,
+420,
+380,
+340,
+300,
+260,
+220,
+180,
+140,
+100
+],
+"room": 180,
+"teaching": false,
+"est": [
+300,
+500
+]
+}
+],
+"colour": [
+"Picture a sleek gold pocket watch, once used to keep time on clandestine midnight rendezvous."
+],
+"answers": [
+{
+"intent": "chatter",
+"sentences": [
+"I hear your frustration, but the pocket watch remains unchanged."
+]
+},
+{
+"intent": "unclear",
+"sentences": [
+"I hear your frustration, but the pocket watch remains unchanged."
+]
+}
+],
+"inbound": [
+{
+"dt": 3.9,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 4.1,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 32.3,
+"msg": {
+"type": "info",
+"name": "configUpdated",
+"value": {}
+}
+},
+{
+"dt": 1027.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 2242.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Telephone saleroom."
+}
+},
+{
+"dt": 5042.7,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Shout MINE, or press any key, to buy at the price you hear."
+}
+},
+{
+"dt": 9562.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " I'm the auctioneer, an AI, and this call is recorded so every hammer price can be checked."
+}
+},
+{
+"dt": 13702.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Welcome back, paddle eight thirty five: you own fourteen lots."
+}
+},
+{
+"dt": 13703.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 13970.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 17882.5,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Lot one. Pocket watch, by Robert Roskell, 1820 to 21."
+}
+},
+{
+"dt": 22304.8,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Picture a sleek gold pocket watch, once used to keep time on clandestine midnight rendezvous."
+}
+},
+{
+"dt": 24302.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Game value, three hundred to five hundred."
+}
+},
+{
+"dt": 24303.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 24529.3,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 26260.1,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 26260.5,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 26262.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at three hundred, who will take it"
+}
+},
+{
+"dt": 26263.4,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "Now at three hundred, who will take it",
+"durationUntilInterruptMs": 1733
+}
+},
+{
+"dt": 26264.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway,",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 26265.5,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 26459.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 26718.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So anyway, I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 26945.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 27152.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him that",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 27355.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 27538.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 27742.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 28176.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 28680.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 29109.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 29286.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said it is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 29558.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said it is always",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30125.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again, and he said it is always late",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30175.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30404.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesday.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 30810.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31251.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31484.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31686.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 31874.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 32268.1,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 32630.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 32825.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 33022.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true because last",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 33563.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 33748.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 34205.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 34645.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 34833.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 35326.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 35488.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 35681.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36095.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36295.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before it was canceled,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36537.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled in time",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36770.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 36979.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 37494.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And no",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 37710.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 38100.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 38272.5,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 38276.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 38498.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us any",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 38738.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 39286.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 39469.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 39989.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40128.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40354.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40740.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 40934.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 41171.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 41361.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 41640.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 42038.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 42278.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 42494.5,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 42865.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 43369.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and the",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 43630.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 43827.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 44020.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 44276.5,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 44409.0,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man came along",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 44778.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on the platform in the rain waiting for something to happen, and then a man came along selling",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 45067.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man came along selling",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 45796.8,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 45796.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "So, anyway, I told him the train was late again. And he said it is always late on Tuesdays, which is not true. Because last Tuesday, it was early, and the week before, it was canceled entirely. And nobody told us anything. We just stood there on platform in the rain waiting for something to happen, and then a man came along selling",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 45853.2,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 45853.4,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which",
+"lang": "en-US",
+"last": false,
+"turnState": "start"
+}
+},
+{
+"dt": 46082.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46164.4,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 46166.7,
+"msg": {
+"type": "interrupt",
+"utteranceUntilInterrupt": "",
+"durationUntilInterruptMs": 0
+}
+},
+{
+"dt": 46321.9,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46516.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 46933.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 47536.2,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 47811.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 48194.6,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him.",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 48630.7,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 48823.1,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All which I thought was rather enterprising of him. All things",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 49455.3,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things considered,",
+"lang": "en-US",
+"last": false,
+"turnState": "interim"
+}
+},
+{
+"dt": 51023.6,
+"msg": {
+"type": "info",
+"name": "clientSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 51023.8,
+"msg": {
+"type": "prompt",
+"voicePrompt": "came along selling which which I which I thought which I thought was which I thought was which I thought was rather which I thought was rather which I thought was rather which I thought was rather enterprising which I thought was rather enterprising of which I thought was rather enterprising of which I thought was rather enterprising of him. which I thought was rather enterprising of him. which I thought was rather enterprising of him. All which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things which I thought was rather enterprising of him. All things considered,",
+"lang": "en-US",
+"last": true,
+"turnState": "end"
+}
+},
+{
+"dt": 51659.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 52544.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "No bid heard."
+}
+},
+{
+"dt": 54222.9,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Still at three hundred, who will take it?"
+}
+},
+{
+"dt": 54223.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 54452.6,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 56402.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two sixty, who will take it?"
+}
+},
+{
+"dt": 56403.1,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 56637.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 58482.3,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at two twenty, who will take it?"
+}
+},
+{
+"dt": 58482.8,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+},
+{
+"dt": 58712.7,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "on"
+}
+},
+{
+"dt": 60242.4,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "Now at one eighty, who will take it?"
+}
+},
+{
+"dt": 61222.1,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": "We're out of time."
+}
+},
+{
+"dt": 64102.2,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " That's the saleroom for today, paddle eight thirty five."
+}
+},
+{
+"dt": 66982.6,
+"msg": {
+"type": "info",
+"name": "tokensPlayed",
+"value": " Tomorrow's lots open at nine, Eastern. Goodbye."
+}
+},
+{
+"dt": 66982.9,
+"msg": {
+"type": "info",
+"name": "agentSpeaking",
+"value": "off"
+}
+}
+],
+"expected": [
+{
+"lotNo": 1,
+"outcome": "abandoned",
+"hammerPrice": null,
+"rule": null,
+"ambiguous": false,
+"bidChannel": null
+}
+]
+}
