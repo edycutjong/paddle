@@ -481,3 +481,14 @@ test('a rules question gets the fixed rules line from code, never a model paraph
     assert.equal(h.llm.calls.filter(c => c.mode === 'frozen').length, 0, `${q}: no model call`);
   }
 });
+
+test('the cap passes while the line is down: on reconnect the call is ended again, not left silent', async () => {
+  const h = harness({ capMs: 30000 });
+  await h.toClock(); h.step(1);
+  h.s.suspend(); h.timers.advance(60000); // cap, closing line (fallback-paced) and `end` all go into the dead socket
+  assert.equal(h.ended, 'time');
+  const ends = h.out.filter(m => m.type === 'end').length;
+  h.s.resume();
+  assert.equal(h.out.filter(m => m.type === 'end').length, ends + 1);
+  assert.equal(JSON.parse(String(h.out.at(-1)?.handoffData)).reason, 'time');
+});

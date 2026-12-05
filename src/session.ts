@@ -673,7 +673,9 @@ export class Session {
     this.leaveAsked = false;
     const r = this.r;
     switch (this.state) {
-      case 'ended': return;
+      // The call ended while the line was down (the cap): its `end` went nowhere, so say it again or the caller is
+      // left on a silent, billed line.
+      case 'ended': this.d.out.send({ type: 'end', handoffData: JSON.stringify({ reason: this.endReason }) }); return;
       case 'greeting': return this.greetingDone('reconnect');
       case 'closing': return this.end();
       case 'hammer': return this.startLot((r?.k ?? 0) + 1);
