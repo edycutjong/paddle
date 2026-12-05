@@ -1,0 +1,560 @@
+// One caller's auction on one ConversationRelay socket: the P1b state machine.
+//
+//   GREETING → INTRO → CLOCK ⇄ { FROZEN → HAMMER | ANSWER → CLOCK | no bid → CLOCK } | ROOM SALE → next lot … → CLOSING → END
+//
+// Code owns every price: the clock spells them (words.ts), the resolver decides which one the caller fully heard
+// (heard.ts), the bid matcher decides whether they bid (bid.ts). The language model only writes colour and one-sentence
+// answers, and the clock never waits for it. Every token sent is logged with its price (or null), so every hammer
+// price can be recomputed from the log and checked against the dual-channel recording.
+import { clockPhrase, priceWords, paddleWords, norm } from './words.ts';
+import { resolve, noInterruptPrice, type Heard } from './heard.ts';
+import { checkBid, isFiller, isYes, CONFIRM_MS } from './bid.ts';
+import type { RoundPlan } from './catalogue.ts';
+import type { Auctioneer, AskInput } from './llm.ts';
+import type { Intent, Slot } from './guard/schema.ts';
+import type { SessionLog } from './sessionlog.ts';
+import { realTimers, type Outbound, type Timers } from './relay.ts';
+
+export const TIMING = {
+  /** Send the next clock phrase anyway if CR never confirms the previous one played (P1a: p90 2.26 s per step). */
+  playedFallbackMs: 4500,
+  /** Longer lines (intro, hammer, close) wait longer for their tokensPlayed. */
+  lineFallbackMs: 9000,
+  /** Start the first lot this long after setup if no agentSpeaking:off ends the greeting. */
+  greetingFallbackMs: 14000,
+  /** FROZEN: "No bid heard" after this long with no caller speech in progress. */
+  noBidMs: 1200,
+  /** FROZEN never lasts longer than this from the interrupt, whatever the speech state says (a2a r02). */
+  frozenCeilingMs: 6000,
+  /** A keypad press or a gap prompt waits this long for CR's `interrupt` before the no-interrupt rule prices it. */
+  waitInterruptMs: 300,
+  /** After the last phrase above the room's reserve has played, the caller gets this long before the room buys. */
+  roomGraceMs: 1000,
+  /** The intro waits this long for the model's colour before the estimate line goes out. */
+  introColourMs: 2500,
+  /** Gavel sample length (assets/gavel: two knocks). */
+  gavelMs: 1400,
+  /** The call cap: closing line at 3:45. */
+  capMs: 225000,
+};
+export type Timing = typeof TIMING;
+
+type State = 'greeting' | 'intro' | 'clock' | 'frozen' | 'answer' | 'hammer' | 'closing' | 'ended';
+
+export interface SentRow { seq: number; price: number | null; text: string; t: number; kind: string; played?: boolean }
+
+export interface RoundOutcome {
+  lotNo: number; objectId: number; day: string; teaching: boolean;
+  outcome: 'sold_caller' | 'sold_room' | 'abandoned';
+  hammerPrice: number | null; roomPrice: number; heardText: string | null; durationUntilInterruptMs: number | null;
+  rule: string | null; ambiguous: boolean; bidChannel: string | null; bidText: string | null; sentPrice: number | null;
+  sentLog: SentRow[]; tRoundStart: number; tInterrupt: number | null; tBid: number | null; tSold: number | null;
+}
+
+export interface SessionDeps {
+  out: Outbound;
+  log: SessionLog;
+  llm: Auctioneer;
+  rounds: RoundPlan[];
+  paddleNo: number;
+  /** Lots this caller had won before this call. */
+  lotsWonBefore: number;
+  gavelUrl: string | null;
+  timers?: Timers;
+  timing?: Partial<Timing>;
+  onRound?: (r: RoundOutcome) => void;
+  onEvent?: (kind: string, detail: Record<string, unknown>) => void;
+  onEnd?: (reason: string, summary: { lots: number; won: number }) => void;
+}
+
+/** A resolver result, or the no-interrupt / frozen-price rules that stand in for it. */
+type HeardAt = Omit<Heard, 'rule'> & { rule: Heard['rule'] | 'frozen' | 'no-interrupt' };
+
+interface Round {
+  k: number; plan: RoundPlan; idx: number; sent: SentRow[]; tStart: number;
+  frozenPrice: number | null; heard: HeardAt | null;
+  interrupt: { t: number; text: string; durMs: number | null } | null; sentPrice: number | null;
+  done: boolean; graceTimer: unknown;
+}
+
+const pw = priceWords;
+const spokenDate = (d: string) => d.replace(/\bca\.\s*/g, 'circa ').replace(/[–—-]/g, ' to ').replace(/\s+/g, ' ').trim();
+
+export const LINES = {
+  card: (k: number, p: RoundPlan) => {
+    const o = p.lot.obj;
+    return `Lot ${pw(k + 1)}. ${o.title}${o.maker ? `, by ${o.maker}` : ''}${o.place ? `, ${o.place}` : ''}, ${spokenDate(o.date)}. `;
+  },
+  teaching: 'This first lot is a practice lot: the room only bids at the very last price. ',
+  estimate: (p: RoundPlan) => `Game value, ${pw(p.lot.estLow)} to ${pw(p.lot.estHigh)}. `,
+  still: (x: number) => `Still at ${pw(x)}, who will take it? `,
+  noBid: (x: number, first: boolean) => `No bid heard. ${first ? 'Shout the word, or press any key. ' : ''}Still at ${pw(x)}, who will take it? `,
+  clean: (x: number, paddle: number) => `Sold, at ${pw(x)}, to paddle ${paddleWords(paddle)}. `,
+  tie: (x: number, paddle: number) => `You came in on ${pw(x)}. Ties go to the bidder. Sold at ${pw(x)}, paddle ${paddleWords(paddle)}. `,
+  room: (x: number, who: string) => `Nothing from the telephone? ${who} takes it at ${pw(x)}. `,
+  notStarted: "The clock hasn't started yet. Wait for a price you like. ",
+  leaveAsk: 'Leaving the saleroom? Say yes to go, or stay for the clock. ',
+  stay: (x: number) => `Then we carry on. Still at ${pw(x)}, who will take it? `,
+  failover: "The line's a little crackly: press any key to bid. ",
+  close: (paddle: number, won: number, time: boolean) =>
+    `${time ? "We're out of time. " : ''}That's the saleroom for today, paddle ${paddleWords(paddle)}. ` +
+    `${won ? `You bought ${won === 1 ? 'one lot' : `${pw(won)} lots`} today. ` : ''}Tomorrow's lots open at nine, Eastern. Goodbye. `,
+};
+
+export class Session {
+  state: State = 'greeting';
+  private d: SessionDeps;
+  private t: Timing;
+  private tm: Timers;
+  private timers = new Set<unknown>();
+  private seq = 0;
+  private r: Round | null = null;
+  private pending: { seq: number; text: string; kind: string; t: number; round: number } | null = null;
+  private clientSpeaking = false;
+  private partialOpen = false;
+  private quietTimer: unknown = null;
+  private ceilingTimer: unknown = null;
+  private candidateTimer: unknown = null;
+  private waitTimer: unknown = null;
+  private buffered: { kind: 'dtmf' | 'prompt'; m: Record<string, unknown>; t: number } | null = null;
+  private askId = 0;
+  private noBidSaid = false;
+  private leaveAsked = false;
+  private capHit = false;
+  private wonThisCall = 0;
+  private lastSale: { price: number; heardText: string } | null = null;
+  private providerProfile: string | null = null;
+  private failoverSaid = false;
+  readonly outcomes: RoundOutcome[] = [];
+
+  constructor(deps: SessionDeps) {
+    this.d = deps;
+    this.t = { ...TIMING, ...(deps.timing || {}) };
+    this.tm = deps.timers || realTimers;
+  }
+
+  // ---------------------------------------------------------------- plumbing
+  private now() { return this.tm.now(); }
+  private later(fn: () => void, ms: number): unknown {
+    const h = this.tm.set(() => { this.timers.delete(h); fn(); }, Math.max(0, ms));
+    this.timers.add(h);
+    return h;
+  }
+  private cancel(h: unknown) { if (h) { this.tm.clear(h); this.timers.delete(h); } }
+  private ev(kind: string, detail: Record<string, unknown>) { this.d.log.add('ev-' + kind, detail); this.d.onEvent?.(kind, detail); }
+
+  /** Send one text token. `gate` = wait for its tokensPlayed before `onPlayed(kind)` runs. */
+  private say(text: string, o: { price?: number | null; interruptible?: boolean; kind: string; gate?: boolean }): SentRow {
+    const interruptible = o.interruptible ?? true;
+    this.d.out.send({ type: 'text', token: text, last: true, interruptible, preemptible: false });
+    const row = this.d.log.add('out-text', { round: this.r?.k ?? null, seq: this.seq, price: o.price ?? null, text, kind: o.kind, interruptible });
+    const s: SentRow = { seq: this.seq++, price: o.price ?? null, text, t: this.now(), kind: o.kind };
+    void row;
+    this.r?.sent.push(s);
+    if (o.gate) {
+      const p = { seq: s.seq, text, kind: o.kind, t: s.t, round: this.r?.k ?? -1 };
+      this.pending = p;
+      const ms = o.kind === 'clock' ? this.t.playedFallbackMs : this.t.lineFallbackMs;
+      this.later(() => {
+        if (this.pending === p) { this.d.log.add('pace-fallback', { seq: p.seq, kind: p.kind }); this.pending = null; this.played(p.kind, p.round); }
+      }, ms);
+    }
+    return s;
+  }
+
+  // ---------------------------------------------------------------- lifecycle
+  begin() {
+    this.later(() => this.greetingDone('fallback-timer'), this.t.greetingFallbackMs);
+    this.later(() => this.timeUp(), this.t.capMs);
+  }
+
+  private greetingDone(src: string) {
+    if (this.state !== 'greeting') return;
+    this.d.log.add('greeting-done', { src });
+    this.startLot(0);
+  }
+
+  private startLot(k: number) {
+    if (this.state === 'closing' || this.state === 'ended') return;
+    if (this.capHit) return this.close('time');
+    const plan = this.d.rounds[k];
+    if (!plan) return this.close('complete');
+    this.r = { k, plan, idx: 0, sent: [], tStart: this.now(), frozenPrice: null, heard: null, interrupt: null, sentPrice: null,
+      done: false, graceTimer: null };
+    this.state = 'intro';
+    this.leaveAsked = false;
+    this.d.log.add('round-start', { round: k, lotNo: plan.lot.lotNo, objectId: plan.lot.obj.id, ladder: plan.ladder,
+      roomPrice: plan.roomPrice, teaching: plan.teaching });
+    this.say(LINES.card(k, plan) + (plan.teaching ? LINES.teaching : ''), { kind: 'card' });
+    const id = ++this.askId;
+    let open = true;
+    const finish = () => {
+      if (!open) return;
+      open = false;
+      if (this.state === 'intro' && this.r?.k === k && this.askId === id) this.say(LINES.estimate(plan), { kind: 'estimate', gate: true });
+    };
+    this.later(finish, this.t.introColourMs);
+    void this.d.llm.ask(this.askInput('intro', plan), () => true, s => {
+      if (open && this.state === 'intro' && this.r?.k === k && this.askId === id) this.say(s + ' ', { kind: 'colour' });
+    }).then(res => { this.llmEvents(res.events, 'intro'); finish(); }, () => finish());
+  }
+
+  private askInput(mode: 'intro' | 'frozen', plan: RoundPlan, callerText?: string): AskInput {
+    const o = plan.lot.obj;
+    const slots: Partial<Record<Slot, string>> = { title: o.title, maker: o.maker, date: spokenDate(o.date), place: o.place,
+      medium: o.medium.split(';')[0].replace(/^[A-Za-z ]+:\s*/, ''), credit: o.credit,
+      estimate: `${pw(plan.lot.estLow)} to ${pw(plan.lot.estHigh)}` };
+    return { mode, title: o.title, category: o.category, slots, callerText };
+  }
+
+  private llmEvents(events: { kind: string; detail: Record<string, unknown> }[], where: string) {
+    for (const e of events) this.ev(e.kind, { where, ...e.detail });
+  }
+
+  private played(kind: string, round: number) {
+    if (round !== (this.r?.k ?? -1) && kind !== 'close') return;
+    switch (kind) {
+      case 'estimate': if (this.state === 'intro') this.startClock(); return;
+      case 'clock': if (this.state === 'clock') this.tick(); return;
+      case 'hammer': return this.gavel();
+      case 'room': return this.later(() => this.startLot((this.r?.k ?? 0) + 1), 600);
+      case 'close': return this.end();
+    }
+  }
+
+  private onTokensPlayed(value: string) {
+    const p = this.pending;
+    // Mark the matching row played (feeds the no-interrupt rule), whether or not it gates anything.
+    const v = norm(value);
+    if (!v) return;
+    const row = [...(this.r?.sent || [])].reverse().find(s => !s.played && norm(s.text).endsWith(v));
+    if (row) row.played = true;
+    if (!p || !norm(p.text).endsWith(v)) return;
+    this.pending = null;
+    this.d.log.add('phrase-played', { seq: p.seq, kind: p.kind, sinceSendMs: Math.round((this.now() - p.t) * 10) / 10 });
+    this.played(p.kind, p.round);
+  }
+
+  // ---------------------------------------------------------------- the clock
+  private startClock() {
+    const r = this.r!;
+    this.state = 'clock';
+    r.idx = 0;
+    this.d.log.add('clock-start', { round: r.k, start: r.plan.ladder[0] });
+    this.tick();
+  }
+
+  private tick() {
+    const r = this.r!;
+    if (this.state !== 'clock' || r.done) return;
+    const next = r.plan.ladder[r.idx];
+    if (next === undefined || next < r.plan.roomPrice) {
+      // The last price above the room's reserve has played: the caller gets a short grace, then the room buys.
+      if (!r.graceTimer) r.graceTimer = this.later(() => this.roomSale(), this.t.roomGraceMs);
+      return;
+    }
+    r.idx++;
+    this.say(clockPhrase(next), { price: next, kind: 'clock', gate: true });
+  }
+
+  private resumeAt(x: number | null, line: (x: number) => string) {
+    const r = this.r!;
+    this.clearWait();
+    if (x === null) return this.startClock();
+    this.state = 'clock';
+    r.frozenPrice = null; r.heard = null; r.interrupt = null;
+    const i = r.plan.ladder.indexOf(x);
+    r.idx = i >= 0 ? i + 1 : r.idx;
+    this.say(line(x), { price: x, kind: 'clock', gate: true });
+  }
+
+  // ---------------------------------------------------------------- inbound
+  onMessage(m: Record<string, unknown>) {
+    this.d.log.add('in-' + String(m.type), { msg: m });
+    switch (m.type) {
+      case 'info': return this.onInfo(m);
+      case 'interrupt': return this.onInterrupt(m);
+      case 'prompt': return this.onPrompt(m);
+      case 'dtmf': return this.onDtmf(m);
+      case 'error': return this.ev('error', { description: String(m.description ?? '').slice(0, 200) });
+    }
+  }
+
+  private onInfo(m: Record<string, unknown>) {
+    if (m.name === 'agentSpeaking' && m.value === 'off' && this.state === 'greeting') return this.greetingDone('agent-speaking-off');
+    if (m.name === 'tokensPlayed' && typeof m.value === 'string') return this.onTokensPlayed(m.value);
+    if (m.name === 'clientSpeaking') {
+      this.clientSpeaking = m.value === 'on';
+      if (this.state === 'frozen') this.armQuiet();
+      return;
+    }
+    if (m.name === 'configUpdated' && m.value && typeof m.value === 'object') {
+      const lang = (m.value as Record<string, unknown>).language as Record<string, unknown> | undefined;
+      if (!lang) return;
+      const prof = `${lang.ttsProvider ?? '?'}/${lang.transcriptionProvider ?? '?'}`;
+      if (this.providerProfile === null) { this.providerProfile = prof; return; }
+      if (prof !== this.providerProfile) {
+        this.ev('failover', { from: this.providerProfile, to: prof });
+        this.providerProfile = prof;
+        if (!this.failoverSaid) { this.failoverSaid = true; this.say(LINES.failover, { kind: 'failover' }); }
+      }
+    }
+  }
+
+  private onInterrupt(m: Record<string, unknown>) {
+    const text = String(m.utteranceUntilInterrupt ?? '');
+    const durMs = typeof m.durationUntilInterruptMs === 'number' ? m.durationUntilInterruptMs : null;
+    if (this.state === 'clock' || this.state === 'answer' || this.state === 'intro') return this.freeze({ text, durMs });
+    this.d.log.add('interrupt-ignored', { state: this.state });
+  }
+
+  /** The clock stops: resolve the heard price from what the server sent and what CR says was spoken. */
+  private freeze(src: { text: string; durMs: number | null } | { onset: number; why: string }) {
+    const r = this.r;
+    if (!r) return;
+    const wasIntro = this.state === 'intro';
+    const wasAnswer = this.state === 'answer';
+    this.pending = null;
+    this.cancel(this.waitTimer); this.waitTimer = null;
+    this.cancel(r.graceTimer); r.graceTimer = null;
+    this.askId++; // drop any answer still streaming
+    const lastSent = [...r.sent].reverse().find(s => s.price !== null);
+    let heard: HeardAt;
+    if ('text' in src) {
+      heard = resolve(r.sent, src.text);
+      // An interrupt during an answer or recovery line never moves the price: it stays where the clock froze.
+      if (wasAnswer && r.frozenPrice !== null) heard = { ...heard, price: r.frozenPrice, rule: heard.price === r.frozenPrice ? heard.rule : 'frozen', ambiguous: false };
+      r.interrupt = { t: this.now(), text: src.text, durMs: src.durMs };
+    } else {
+      const ni = noInterruptPrice(r.sent, src.onset);
+      heard = { price: ni.price, rule: 'no-interrupt', ambiguous: true, matchedSeq: ni.seq, alignedFrom: null, alignedWords: 0, partialLast: false };
+      r.interrupt = { t: this.now(), text: '', durMs: null };
+      this.d.log.add('no-interrupt', { why: src.why, by: ni.by, price: ni.price });
+    }
+    if (!wasAnswer || r.frozenPrice === null) r.sentPrice = lastSent?.price ?? null;
+    r.frozenPrice = wasIntro ? null : heard.price;
+    r.heard = heard;
+    this.state = 'frozen';
+    this.ev('interrupt', { round: r.k, utterance: r.interrupt.text, durMs: r.interrupt.durMs, heardPrice: heard.price, rule: heard.rule,
+      ambiguous: heard.ambiguous, sentPrice: r.sentPrice, from: wasIntro ? 'intro' : wasAnswer ? 'answer' : 'clock' });
+    this.ceilingTimer = this.later(() => { this.d.log.add('frozen-ceiling'); this.noBid('ceiling'); }, this.t.frozenCeilingMs);
+    this.armQuiet();
+    const b = this.buffered; this.buffered = null;
+    if (b?.kind === 'dtmf') this.sell('dtmf', String(b.m.digit ?? ''), b.t);
+    else if (b?.kind === 'prompt') this.onPrompt(b.m, true);
+  }
+
+  private speechInProgress() { return this.clientSpeaking || this.partialOpen; }
+
+  private armQuiet() {
+    this.cancel(this.quietTimer); this.quietTimer = null;
+    if (this.state !== 'frozen' || this.speechInProgress() || this.candidateTimer) return;
+    this.quietTimer = this.later(() => { this.quietTimer = null; this.noBid('quiet'); }, this.t.noBidMs);
+  }
+
+  private clearWait() {
+    for (const h of [this.quietTimer, this.ceilingTimer, this.candidateTimer, this.waitTimer]) this.cancel(h);
+    this.quietTimer = this.ceilingTimer = this.candidateTimer = this.waitTimer = null;
+  }
+
+  private onPrompt(m: Record<string, unknown>, replay = false) {
+    const text = String(m.voicePrompt ?? '');
+    const last = m.last === true || m.turnState === 'end';
+    const t = this.now();
+    if (!replay) this.partialOpen = !last;
+    switch (this.state) {
+      case 'clock': {
+        // Caller speech with no interrupt yet (a gap between phrases, or the prompt beat the interrupt).
+        if (!this.buffered) {
+          this.buffered = { kind: 'prompt', m, t };
+          this.waitTimer = this.later(() => { this.waitTimer = null; if (this.state === 'clock') this.freeze({ onset: t, why: 'prompt' }); }, this.t.waitInterruptMs);
+        } else if (this.buffered.kind === 'prompt') this.buffered = { kind: 'prompt', m, t: this.buffered.t };
+        return;
+      }
+      case 'intro':
+        if (last && checkBid(text) === 'bid') this.say(LINES.notStarted, { kind: 'not-started' });
+        return;
+      case 'frozen': case 'answer': {
+        const chk = checkBid(text);
+        this.cancel(this.candidateTimer); this.candidateTimer = null;
+        if (chk === 'bid') {
+          if (last) return this.sell('voice', text, t);
+          // Confirm it stays short: no longer partial within CONFIRM_MS (the price is already fixed).
+          this.candidateTimer = this.later(() => { this.candidateTimer = null; this.sell('voice', text, t); }, CONFIRM_MS);
+          return;
+        }
+        if (this.state === 'answer' || !last) { this.armQuiet(); return; }
+        // A final, non-bid prompt while frozen.
+        if (this.leaveAsked) {
+          if (isYes(text)) return this.close('leave');
+          this.leaveAsked = false;
+          return this.resumeAt(this.r!.frozenPrice, LINES.stay);
+        }
+        if (isFiller(text)) return this.noBid('filler');
+        return this.answer(text);
+      }
+      default:
+        this.d.log.add('prompt-ignored', { state: this.state });
+    }
+  }
+
+  private onDtmf(m: Record<string, unknown>) {
+    const t = this.now();
+    const digit = String(m.digit ?? '');
+    switch (this.state) {
+      case 'clock':
+        // P1a: a keypad press raises `interrupt` 2–3 ms later; wait up to 300 ms for it, else the no-interrupt rule.
+        this.buffered = { kind: 'dtmf', m, t };
+        this.cancel(this.waitTimer);
+        this.waitTimer = this.later(() => { this.waitTimer = null; if (this.state === 'clock') this.freeze({ onset: t, why: 'dtmf' }); }, this.t.waitInterruptMs);
+        return;
+      case 'frozen': case 'answer': return this.sell('dtmf', digit, t);
+      case 'intro': this.say(LINES.notStarted, { kind: 'not-started' }); return;
+      default: this.d.log.add('dtmf-ignored', { state: this.state });
+    }
+  }
+
+  // ---------------------------------------------------------------- outcomes
+  private noBid(why: string) {
+    if (this.state !== 'frozen' && this.state !== 'answer') return;
+    const r = this.r!;
+    this.d.log.add('no-bid', { why, price: r.frozenPrice });
+    if (r.frozenPrice === null) { this.clearWait(); return this.startClock(); }
+    const first = !this.noBidSaid; this.noBidSaid = true;
+    this.resumeAt(r.frozenPrice, x => LINES.noBid(x, first));
+  }
+
+  private sell(channel: 'voice' | 'dtmf', bidText: string, tBid: number) {
+    const r = this.r!;
+    if (r.done) return this.d.log.add('bid-after-terminal', { channel });
+    if (r.frozenPrice === null) {
+      // Bid before any price in this round (during the intro).
+      this.clearWait();
+      this.say(LINES.notStarted, { kind: 'not-started' });
+      return this.startClock();
+    }
+    this.clearWait();
+    this.askId++;
+    r.done = true;
+    this.state = 'hammer';
+    const price = r.frozenPrice;
+    const tie = r.heard?.rule === 'A2+tie';
+    this.say(tie ? LINES.tie(price, this.d.paddleNo) : LINES.clean(price, this.d.paddleNo), { interruptible: false, kind: 'hammer', gate: true });
+    this.wonThisCall++;
+    this.lastSale = { price, heardText: r.interrupt?.text ?? '' };
+    this.finishRound('sold_caller', price, { channel, bidText, tBid });
+  }
+
+  private roomSale() {
+    const r = this.r!;
+    r.graceTimer = null;
+    if (this.state !== 'clock' || r.done) return;
+    const last = [...r.sent].reverse().find(s => s.price !== null);
+    const price = last?.price ?? r.plan.ladder[0];
+    r.done = true;
+    this.state = 'hammer';
+    this.say(LINES.room(price, r.plan.roomBidder), { interruptible: false, kind: 'room', gate: true });
+    this.finishRound('sold_room', price, null);
+  }
+
+  private finishRound(outcome: RoundOutcome['outcome'], price: number | null, bid: { channel: string; bidText: string; tBid: number } | null) {
+    const r = this.r!;
+    const o: RoundOutcome = {
+      lotNo: r.plan.lot.lotNo, objectId: r.plan.lot.obj.id, day: r.plan.lot.day, teaching: r.plan.teaching, outcome,
+      hammerPrice: price, roomPrice: r.plan.roomPrice, heardText: r.interrupt?.text ?? null,
+      durationUntilInterruptMs: r.interrupt?.durMs ?? null, rule: outcome === 'sold_caller' ? r.heard?.rule ?? null : null,
+      ambiguous: outcome === 'sold_caller' ? Boolean(r.heard?.ambiguous) : false, bidChannel: bid?.channel ?? null,
+      bidText: bid?.bidText ?? null, sentPrice: outcome === 'sold_caller' ? r.sentPrice : null,
+      sentLog: r.sent.map(s => ({ ...s })), tRoundStart: r.tStart, tInterrupt: r.interrupt?.t ?? null, tBid: bid?.tBid ?? null,
+      tSold: outcome === 'abandoned' ? null : this.now(),
+    };
+    this.outcomes.push(o);
+    this.d.log.add('round-outcome', { ...o, sentLog: undefined });
+    try { this.d.onRound?.(o); } catch (e) { this.ev('error', { where: 'onRound', error: String(e).slice(0, 200) }); }
+  }
+
+  private gavel() {
+    if (this.d.gavelUrl) {
+      this.d.out.send({ type: 'play', source: this.d.gavelUrl, loop: 1, preemptible: false, interruptible: false });
+      this.d.log.add('out-play', { source: this.d.gavelUrl });
+    }
+    this.later(() => this.startLot((this.r?.k ?? 0) + 1), this.d.gavelUrl ? this.t.gavelMs : 300);
+  }
+
+  /** A question, haggle, dispute or chatter while frozen: one guarded sentence, then "Still at <frozen price>". */
+  private answer(text: string) {
+    const r = this.r!;
+    this.cancel(this.quietTimer); this.quietTimer = null;
+    this.state = 'answer';
+    const id = ++this.askId;
+    const live = () => this.state === 'answer' && this.askId === id;
+    let spoke = false;
+    void this.d.llm.ask(this.askInput('frozen', r.plan, text),
+      intent => intent !== 'leave' && intent !== 'unclear',
+      s => { if (live()) { spoke = true; this.say(s + ' ', { kind: 'answer' }); } },
+    ).then(res => {
+      this.llmEvents(res.events, 'answer');
+      this.d.log.add('answer', { intent: res.intent, provider: res.provider, ttftMs: res.ttftMs, firstSentenceMs: res.firstSentenceMs, sentences: res.sentences.length });
+      if (!live()) return;
+      if (res.intent === 'leave') {
+        this.leaveAsked = true;
+        this.state = 'frozen';
+        this.say(LINES.leaveAsk, { kind: 'leave-ask' });
+        this.cancel(this.ceilingTimer);
+        this.ceilingTimer = this.later(() => this.noBid('ceiling'), this.t.frozenCeilingMs);
+        return this.armQuiet();
+      }
+      if (res.intent === 'dispute' && this.lastSale?.heardText) {
+        this.say(`The house log shows the clock had said: ${this.lastSale.heardText}. `, { kind: 'evidence' });
+      }
+      if (!spoke) { this.state = 'frozen'; return this.noBid('unclear'); }
+      this.resumeAt(r.frozenPrice, LINES.still);
+    }, () => { if (live()) { this.state = 'frozen'; this.noBid('llm-error'); } });
+  }
+
+  // ---------------------------------------------------------------- endings
+  private timeUp() {
+    this.capHit = true;
+    this.d.log.add('cap');
+    if (this.state === 'hammer' || this.state === 'closing' || this.state === 'ended') return;
+    this.abandon('cap');
+    this.close('time');
+  }
+
+  private abandon(why: string) {
+    const r = this.r;
+    if (!r || r.done || this.state === 'greeting') return;
+    r.done = true;
+    this.d.log.add('abandon', { why });
+    this.finishRound('abandoned', null, null);
+  }
+
+  close(reason: 'complete' | 'time' | 'leave') {
+    if (this.state === 'closing' || this.state === 'ended') return;
+    if (reason !== 'complete') this.abandon(reason);
+    this.clearWait();
+    this.state = 'closing';
+    this.endReason = reason;
+    this.say(LINES.close(this.d.paddleNo, this.wonThisCall, reason === 'time'), { interruptible: false, kind: 'close', gate: true });
+  }
+  private endReason = 'complete';
+
+  private end() {
+    if (this.state === 'ended') return;
+    const summary = { lots: this.outcomes.filter(o => o.outcome !== 'abandoned').length, won: this.wonThisCall };
+    this.later(() => {
+      this.d.out.send({ type: 'end', handoffData: JSON.stringify({ ...summary, reason: this.endReason }) });
+      this.d.log.add('out-end', { reason: this.endReason, ...summary });
+      this.state = 'ended';
+      this.d.onEnd?.(this.endReason, summary);
+    }, 400);
+  }
+
+  /** The socket closed for good: an open round is abandoned, timers stop. */
+  dispose(reason = 'socket-closed') {
+    if (this.state !== 'ended' && this.state !== 'closing') this.abandon(reason);
+    for (const h of this.timers) this.tm.clear(h);
+    this.timers.clear();
+    if (this.state !== 'ended') { this.state = 'ended'; this.d.onEnd?.(reason, { lots: this.outcomes.length, won: this.wonThisCall }); }
+  }
+}

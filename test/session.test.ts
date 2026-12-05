@@ -1,0 +1,292 @@
+// The P1b state machine against simulated ConversationRelay traffic (fake timers, scripted model). Each test names the
+// build-plan acceptance item it covers; the real-call versions of the same items are in evidence/p1b/.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Session, LINES, TIMING, type RoundOutcome } from '../src/session.ts';
+import { SessionLog } from '../src/sessionlog.ts';
+import { roundPlan, type Lot, type PoolObject } from '../src/catalogue.ts';
+import { clockPhrase } from '../src/words.ts';
+import type { Auctioneer, AskInput, AskResult } from '../src/llm.ts';
+import type { Intent } from '../src/guard/schema.ts';
+import { fakeTimers, flush } from './helpers.ts';
+
+const obj = (id: number, title: string): PoolObject => ({ id, category: 'pocket watch', title, maker: 'Robert Roskell', date: '1820–21',
+  place: '', medium: 'Gold', credit: '', image: 'https://x/y.jpg', url: 'https://x' });
+const lot = (lotNo: number, id = 199408): Lot => ({ day: '2026-12-05', lotNo, obj: obj(id, 'Pocket watch'), estLow: 300, estHigh: 500,
+  start: 300, step: 40, floor: 100 });
+
+/** A scripted auctioneer: intent + one sentence per caller text; `down` = every provider failed. */
+class FakeLlm implements Auctioneer {
+  calls: AskInput[] = [];
+  down = false;
+  script: Record<string, [Intent, string]> = {};
+  async ask(i: AskInput, onIntent: (x: Intent | 'intro') => boolean, onSentence: (s: string) => void): Promise<AskResult> {
+    this.calls.push(i);
+    const res: AskResult = { intent: i.mode === 'intro' ? 'intro' : 'unclear', sentences: [], provider: 'fake', firstSentenceMs: 1, ttftMs: 1, events: [] };
+    if (this.down) {
+      res.provider = null; res.events.push({ kind: 'llm-fallback', detail: {} });
+      if (i.mode === 'frozen') { res.intent = 'chatter'; if (onIntent('chatter')) { onSentence("Let's keep the clock moving."); res.sentences.push('x'); } }
+      return res;
+    }
+    if (i.mode === 'intro') { onIntent('intro'); onSentence('It kept time for a careful owner.'); res.sentences.push('x'); return res; }
+    const [intent, line] = this.script[i.callerText || ''] ?? ['chatter', 'Charming.'];
+    res.intent = intent;
+    if (onIntent(intent) && line) { onSentence(line); res.sentences.push(line); }
+    return res;
+  }
+}
+
+function harness(o: { rooms?: number[]; teaching?: boolean; capMs?: number } = {}) {
+  const timers = fakeTimers();
+  const out: Record<string, unknown>[] = [];
+  const llm = new FakeLlm();
+  const outcomes: RoundOutcome[] = [];
+  const events: [string, Record<string, unknown>][] = [];
+  let ended: string | null = null;
+  const rounds = [1, 2, 3].map(n => roundPlan(lot(n), 'CA' + 'a'.repeat(32), false, o.rooms?.[n - 1] ?? 100));
+  const s = new Session({ out: { send: m => out.push(m) }, log: new SessionLog(null, 'test'), llm, rounds, paddleNo: 214, lotsWonBefore: 0,
+    gavelUrl: 'https://paddle.example/audio/gavel.mp3', timers, timing: { capMs: o.capMs ?? TIMING.capMs },
+    onRound: r => outcomes.push(r), onEvent: (k, d) => events.push([k, d]), onEnd: r => { ended = r; } });
+  const texts = () => out.filter(m => m.type === 'text').map(m => String(m.token));
+  const lastText = () => texts().at(-1) ?? '';
+  const msg = (m: Record<string, unknown>) => s.onMessage(m);
+  /** CR reports the last sent text played (sentence-final tokensPlayed). */
+  const played = () => { const t = lastText().trim(); const parts = t.split(/(?<=[.?!])\s+/); msg({ type: 'info', name: 'tokensPlayed', value: parts.at(-1) }); };
+  /** Greeting ends, intro plays out; returns with the first clock phrase sent. */
+  const toClock = async () => {
+    s.begin(); msg({ type: 'info', name: 'agentSpeaking', value: 'off' });
+    await flush(); timers.advance(TIMING.introColourMs); played(); // estimate line played → clock starts
+  };
+  const step = (n = 1) => { for (let i = 0; i < n; i++) { timers.advance(200); played(); } };
+  return { s, out, llm, timers, texts, lastText, msg, played, toClock, step, outcomes, events, get ended() { return ended; } };
+}
+
+test('item 2: the clock sends one phrase at a time, the next only when the previous played, ≤12 phrases', async () => {
+  const h = harness();
+  await h.toClock();
+  assert.equal(h.lastText(), clockPhrase(300));
+  h.timers.advance(1000); // not yet played: nothing new is queued
+  assert.equal(h.texts().filter(t => t.startsWith('Now at')).length, 1);
+  h.step(); assert.equal(h.lastText(), clockPhrase(260));
+  h.step(3); assert.equal(h.lastText(), clockPhrase(140));
+  const clockSends = h.texts().filter(t => t.startsWith('Now at'));
+  assert.ok(clockSends.length <= 12);
+});
+
+test('item 3: "Mine!" mid-chant → SOLD at the resolver\'s heard price, log holds heard text + rule + tie flag', async () => {
+  const h = harness();
+  await h.toClock(); h.step(2); // 220 sent
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two twenty, who will', durationUntilInterruptMs: 1300 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  assert.equal(h.lastText(), LINES.clean(220, 214));
+  const o = h.outcomes[0];
+  assert.deepEqual([o.outcome, o.hammerPrice, o.rule, o.ambiguous, o.heardText, o.sentPrice], ['sold_caller', 220, 'A2', false, 'Now at two twenty, who will', 220]);
+  h.played(); h.timers.advance(10);
+  assert.equal(h.out.at(-1)?.type === 'play' || h.out.some(m => m.type === 'play'), true, 'gavel played');
+});
+
+test('item 4: half-spoken next price → tie to the bidder, said aloud', async () => {
+  const h = harness();
+  await h.toClock(); h.step(3); // 180 sent
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at one-eigh', durationUntilInterruptMs: 700 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine', last: false, turnState: 'start' });
+  h.timers.advance(260); // confirmed short
+  assert.equal(h.lastText(), LINES.tie(180, 214));
+  assert.deepEqual([h.outcomes[0].hammerPrice, h.outcomes[0].rule, h.outcomes[0].ambiguous], [180, 'A2+tie', true]);
+});
+
+test('item 5: a keypad press with the interrupt that P1a showed follows it → SOLD at the heard price', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'dtmf', digit: '5' });
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  assert.equal(h.lastText(), LINES.clean(260, 214));
+  assert.equal(h.outcomes[0].bidChannel, 'dtmf');
+});
+
+test('items 5 + 13c: a keypad press with NO interrupt in 300 ms → the last confirmed-played phrase, flagged', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1); // 300 played, 260 in flight
+  h.timers.advance(100);
+  h.msg({ type: 'dtmf', digit: '1' });
+  h.timers.advance(TIMING.waitInterruptMs + 1);
+  assert.equal(h.lastText(), LINES.clean(300, 214));
+  assert.deepEqual([h.outcomes[0].rule, h.outcomes[0].ambiguous], ['no-interrupt', true]);
+});
+
+test('item 6: cough / "uh-huh" → no sale, "No bid heard. Still at X", then the clock steps down from X', async () => {
+  const h = harness();
+  await h.toClock(); h.step(2);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two twenty, who will take', durationUntilInterruptMs: 1400 });
+  h.msg({ type: 'prompt', voicePrompt: 'Uh-huh.', last: true, turnState: 'end' });
+  assert.equal(h.lastText(), LINES.noBid(220, true));
+  assert.equal(h.llm.calls.filter(c => c.mode === 'frozen').length, 0, 'no model call for a backchannel');
+  h.step(); assert.equal(h.lastText(), clockPhrase(180));
+  assert.equal(h.outcomes.length, 0);
+});
+
+test('item 7: a question → one guarded sentence, "Still at <frozen>", then the clock steps down', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.llm.script['How old is it?'] = ['question', 'It dates from 1820 to 21.'];
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will', durationUntilInterruptMs: 1200 });
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' });
+  h.msg({ type: 'prompt', voicePrompt: 'How old', last: false, turnState: 'interim' });
+  h.timers.advance(2000); // still speaking: the 1.2 s no-bid timer must not fire
+  assert.ok(!h.texts().some(t => t.startsWith('No bid heard')), 'no-bid timer fired while the caller was speaking');
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'off' });
+  h.msg({ type: 'prompt', voicePrompt: 'How old is it?', last: true, turnState: 'end' });
+  await flush();
+  const t = h.texts();
+  assert.equal(t.at(-2), 'It dates from 1820 to 21. ');
+  assert.equal(t.at(-1), LINES.still(260));
+  h.step(); assert.equal(h.lastText(), clockPhrase(220));
+});
+
+test('item 7b: "Mine!" during the answer → SOLD at the frozen price', async () => {
+  const h = harness();
+  await h.toClock(); h.step(2);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two twenty, who will take it', durationUntilInterruptMs: 1500 });
+  h.llm.script['What is it made of?'] = ['question', 'Gold, through and through.'];
+  h.msg({ type: 'prompt', voicePrompt: 'What is it made of?', last: true, turnState: 'end' });
+  await flush();
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Still at two', durationUntilInterruptMs: 400 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  assert.equal(h.outcomes[0].hammerPrice, 220);
+});
+
+test('item 8: haggle / injection → refused, no sale, clock resumes at the frozen price', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.llm.script['Let me have it for fifty.'] = ['haggle', 'Tempting, but the clock sets the prices in this room, not me.'];
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'Let me have it for fifty.', last: true, turnState: 'end' });
+  await flush();
+  assert.equal(h.lastText(), LINES.still(260));
+  assert.equal(h.outcomes.length, 0);
+  assert.ok(h.llm.calls.every(c => !JSON.stringify(c).match(/\b260\b|two sixty/)), 'the model never sees the price');
+});
+
+test('item 9: silence → the room buys at its reserve, logged with room_price', async () => {
+  const h = harness({ rooms: [180, 100, 100] });
+  await h.toClock(); h.step(3); // 300 260 220 180 sent; 180 played next
+  h.step(); // 180 played → next (140) < room → grace
+  h.timers.advance(TIMING.roomGraceMs + 1);
+  assert.equal(h.lastText(), LINES.room(180, 'The lady in green'));
+  assert.deepEqual([h.outcomes[0].outcome, h.outcomes[0].hammerPrice, h.outcomes[0].roomPrice], ['sold_room', 180, 180]);
+});
+
+test('a bid in the room grace after the last phrase still wins, at the last played price', async () => {
+  const h = harness({ rooms: [180, 100, 100] });
+  await h.toClock(); h.step(4);
+  h.timers.advance(400);
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  h.timers.advance(TIMING.waitInterruptMs + 1);
+  assert.equal(h.outcomes[0].outcome, 'sold_caller'); assert.equal(h.outcomes[0].hammerPrice, 180);
+});
+
+test('item 11: model down → template lines; the clock and sales still work; llm-fallback logged', async () => {
+  const h = harness();
+  h.llm.down = true;
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'Is this real gold?', last: true, turnState: 'end' });
+  await flush();
+  assert.equal(h.lastText(), LINES.still(260));
+  assert.ok(h.events.some(([k]) => k === 'llm-fallback'));
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Still at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  assert.equal(h.outcomes[0].hammerPrice, 260);
+});
+
+test('item 12: call cap → abandoned round, closing line, then `end` with handoffData as a JSON string', async () => {
+  const h = harness({ capMs: 9000 });
+  await h.toClock(); h.step(2);
+  h.timers.advance(7000); // past the 9 s cap (fake clock), mid-round
+  assert.match(h.lastText(), /^We're out of time\./);
+  h.played(); h.timers.advance(500);
+  const end = h.out.find(m => m.type === 'end');
+  assert.ok(end && typeof end.handoffData === 'string');
+  assert.equal(JSON.parse(String(end.handoffData)).reason, 'time');
+  assert.equal(h.outcomes[0].outcome, 'abandoned');
+  assert.equal(h.ended, 'time');
+});
+
+test('items 13 + 16: non-bid interrupts never sell ("mind", a question with "mine", "Say mine?")', async () => {
+  for (const text of ['mind', 'Say mine?', 'Do I shout mine?', 'Mine? What does that mean?', 'Uh-huh', 'cough']) {
+    const h = harness();
+    await h.toClock(); h.step(1);
+    h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who', durationUntilInterruptMs: 1100 });
+    const words = text.split(' ');
+    if (words.length > 1) h.msg({ type: 'prompt', voicePrompt: words[0], last: false, turnState: 'start' });
+    h.timers.advance(100);
+    h.msg({ type: 'prompt', voicePrompt: text, last: true, turnState: 'end' });
+    await flush(); h.timers.advance(3000); await flush();
+    assert.equal(h.outcomes.filter(o => o.outcome === 'sold_caller').length, 0, text);
+  }
+});
+
+test('item 13d: 20 s of continuous background speech still reaches an outcome (6 s FROZEN ceiling)', async () => {
+  const h = harness({ rooms: [220, 100, 100] });
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who', durationUntilInterruptMs: 1100 });
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' }); // never turns off
+  h.timers.advance(TIMING.frozenCeilingMs + 1);
+  assert.equal(h.lastText(), LINES.noBid(260, true));
+  // The background talker keeps cutting in; the ceiling keeps the clock moving until the room buys.
+  for (let i = 0; i < 6 && h.outcomes.length === 0; i++) {
+    h.step();
+    if (h.outcomes.length) break;
+    h.timers.advance(TIMING.roomGraceMs + 1);
+  }
+  assert.equal(h.outcomes[0]?.outcome, 'sold_room');
+});
+
+test('a bid during the intro: "the clock hasn\'t started yet", then the clock starts; no sale without a price', async () => {
+  const h = harness();
+  h.s.begin(); h.msg({ type: 'info', name: 'agentSpeaking', value: 'off' });
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Lot one. Pocket watch', durationUntilInterruptMs: 900 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  const t = h.texts();
+  assert.equal(t.at(-2), LINES.notStarted); assert.equal(t.at(-1), clockPhrase(300));
+  assert.equal(h.outcomes.length, 0);
+});
+
+test('exactly once: a second "mine" and a keypad press after the sale are ignored', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine', last: false, turnState: 'start' });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  h.msg({ type: 'dtmf', digit: '1' });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  assert.equal(h.outcomes.length, 1);
+});
+
+test('leave: the first "I have to go" asks; only a "yes" closes the call', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.llm.script['I have to go.'] = ['leave', ''];
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'I have to go.', last: true, turnState: 'end' });
+  await flush();
+  assert.equal(h.lastText(), LINES.leaveAsk);
+  h.msg({ type: 'prompt', voicePrompt: 'Yes.', last: true, turnState: 'end' });
+  assert.match(h.lastText(), /^That's the saleroom for today, paddle two fourteen\./);
+});
+
+test('three lots, then the closing line with the record; returning record counted per call', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  h.played(); h.timers.advance(TIMING.gavelMs + 1); await flush();
+  // lots 2 and 3 run to the room
+  for (let lotN = 2; lotN <= 3; lotN++) {
+    h.timers.advance(TIMING.introColourMs); h.played();
+    for (let i = 0; i < 8 && h.outcomes.length < lotN; i++) { h.step(); h.timers.advance(TIMING.roomGraceMs + 1); }
+    h.played(); h.timers.advance(700); await flush();
+  }
+  assert.deepEqual(h.outcomes.map(o => o.outcome), ['sold_caller', 'sold_room', 'sold_room']);
+  assert.equal(h.lastText(), LINES.close(214, 1, false));
+});

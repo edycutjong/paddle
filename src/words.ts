@@ -31,3 +31,11 @@ export function clockPhrase(price: number): string {
 export function norm(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
+
+/** Paddle numbers 100..999 the way a saleroom says them: 214 → "two fourteen", 205 → "two oh five", 300 → "three hundred". */
+export function paddleWords(n: number): string {
+  if (!Number.isInteger(n) || n < 100 || n > 999) return priceWords(Math.max(0, Math.min(999, Math.trunc(n))));
+  const h = Math.floor(n / 100), r = n % 100;
+  if (r === 0) return `${ONES[h]} hundred`;
+  return `${ONES[h]} ${r < 10 ? 'oh ' + ONES[r] : under100(r)}`;
+}

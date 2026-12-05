@@ -26,3 +26,9 @@ test('clock phrase is the measured template', () => {
 test('norm strips punctuation and case', () => {
   assert.equal(norm('Now at One-Eighty, who will take it?'), 'now at one eighty who will take it');
 });
+
+test('paddle numbers are said saleroom-style', async () => {
+  const { paddleWords } = await import('../src/words.ts');
+  assert.equal(paddleWords(214), 'two fourteen'); assert.equal(paddleWords(205), 'two oh five'); assert.equal(paddleWords(300), 'three hundred');
+  assert.equal(paddleWords(999), 'nine ninety nine');
+});
