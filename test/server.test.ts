@@ -12,7 +12,7 @@ import type { Config } from '../src/config.ts';
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'paddle-test-'));
 const cfg: Config = { port: 0, publicBaseUrl: 'https://paddle.example', accountSid: 'AC' + '1'.repeat(32), authToken: 'tok',
   apiKeySid: '', apiKeySecret: '', adminToken: 'admin-secret', benchIdentity: 'paddle-bench', dataDir, houseClosed: false,
-  insecureSkipSignature: false };
+  insecureSkipSignature: false, paddleSecret: 'test-secret', demoCallers: [], appDataDir: new URL('../data', import.meta.url).pathname };
 const recordingCalls: string[] = [];
 const { server } = createServer(cfg, { startRecording: async (_a, callSid) => { recordingCalls.push(callSid); return { ok: true, sid: 'RE' + '0'.repeat(32), attempts: [{ atMs: 0, status: 201 }] }; } });
 await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));

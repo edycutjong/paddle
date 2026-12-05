@@ -18,6 +18,12 @@ export interface Config {
   dataDir: string;
   /** Kill switch: every call gets the closed line. */
   houseClosed: boolean;
+  /** HMAC key for caller hashes (paddle identity). Raw phone numbers are never stored. */
+  paddleSecret: string;
+  /** Caller hashes that get the demo seed (builder/bench allow-list), comma-separated. */
+  demoCallers: string[];
+  /** Directory of committed data (pool.json, demo-seed.json). */
+  appDataDir: string;
   /** Skip signature validation. Refused unless NODE_ENV=test, so it can never be switched on in production. */
   insecureSkipSignature: boolean;
 }
@@ -42,8 +48,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     apiKeySecret: env.TWILIO_API_KEY_SECRET || '',
     adminToken: env.ADMIN_TOKEN || '',
     benchIdentity: env.BENCH_IDENTITY || 'paddle-bench',
-    dataDir: env.DATA_DIR || './data',
+    dataDir: env.DATA_DIR || './var',
     houseClosed: env.HOUSE_CLOSED === '1',
+    paddleSecret: env.PADDLE_SECRET || (env.NODE_ENV === 'test' ? 'test-secret' : req(env, 'PADDLE_SECRET')),
+    demoCallers: (env.DEMO_CALLERS || '').split(',').map(x => x.trim()).filter(Boolean),
+    appDataDir: env.APP_DATA_DIR || new URL('../data', import.meta.url).pathname,
     insecureSkipSignature: skip,
   };
 }

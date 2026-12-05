@@ -7,6 +7,12 @@ export const GREETING =
   'Telephone saleroom. Shout MINE, or press any key, to buy at the price you hear. ' +
   "I'm the auctioneer, an AI, and this call is recorded so every hammer price can be checked.";
 
+/** A returning caller hears the same teaching + disclosure first, then their paddle and record. */
+export function returningGreeting(paddleWords: string, lotsWon: number, lotWords: (n: number) => string): string {
+  const record = lotsWon === 0 ? '' : lotsWon === 1 ? ': you own one lot' : `: you own ${lotWords(lotsWon)} lots`;
+  return `${GREETING} Welcome back, paddle ${paddleWords}${record}.`;
+}
+
 export const CLOSED_LINE = 'The saleroom is closed right now. The board and the evidence stay open online. Goodbye.';
 
 /** Probe profiles the automated bench caller may select (P1a measurements). Anything else gets the baseline. */
@@ -25,11 +31,13 @@ export interface RelayTwimlOptions {
   relayUrl: string;
   actionUrl: string;
   profile: Profile;
+  /** welcomeGreeting override (returning callers). */
+  greeting?: string;
   /** Opaque values echoed back in the WebSocket `setup` message as customParameters. */
   params: Record<string, string>;
 }
 
-export function relayAttributes(profile: Profile): Record<string, string> {
+export function relayAttributes(profile: Profile, greeting: string = GREETING): Record<string, string> {
   const a: Record<string, string> = {
     language: 'en-US',
     transcriptionProvider: 'deepgram',
@@ -45,7 +53,7 @@ export function relayAttributes(profile: Profile): Record<string, string> {
     speechTimeout: '1000',
     events: 'tokens-played speaker-events config-updated',
     applicationReconnect: 'true',
-    welcomeGreeting: GREETING,
+    welcomeGreeting: greeting,
     welcomeGreetingInterruptible: 'none',
   };
   if (profile === 'no-turn-detection') {
@@ -67,7 +75,7 @@ function failoverXml(profile: Profile): string {
 }
 
 export function relayTwiml(o: RelayTwimlOptions): string {
-  const attrs = { url: o.relayUrl, ...relayAttributes(o.profile) };
+  const attrs = { url: o.relayUrl, ...relayAttributes(o.profile, o.greeting) };
   const attrXml = Object.entries(attrs).map(([k, v]) => `${k}="${xmlEscape(v)}"`).join(' ');
   const params = Object.entries(o.params)
     .map(([k, v]) => `<Parameter name="${xmlEscape(k)}" value="${xmlEscape(v)}"/>`).join('');

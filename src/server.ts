@@ -8,20 +8,38 @@ import { relayTwiml, sayHangupTwiml, isProfile, CLOSED_LINE, type Profile } from
 import { validWebhook, validHandshake, signedUrl } from './signature.ts';
 import { startDualRecording } from './recording.ts';
 import { SessionLog, readSessionFile, stamp, scrub } from './sessionlog.ts';
-import { RelaySession, PUBLIC_PLAN, probePlan, type Outbound } from './relay.ts';
+import fs from 'node:fs';
+import { RelaySession, probePlan, type Outbound } from './relay.ts';
+import { Session } from './session.ts';
+import { Store, callerHash, type Caller } from './store.ts';
+import { loadPool, catalogueDay, dailyLots, roundPlan, demoLots, type DemoSeedLot, type RoundPlan } from './catalogue.ts';
+import { LlmAuctioneer, providersFromEnv, type Auctioneer } from './llm.ts';
+import { returningGreeting } from './twiml.ts';
+import { priceWords, paddleWords } from './words.ts';
 
 interface Live {
   log: SessionLog;
-  session: RelaySession | null;
+  session: RelaySession | Session | null;
   out: { ws: WebSocket | null };
   recordingSid: string | null;
   disposeTimer: NodeJS.Timeout | null;
 }
 
-export interface ServerDeps { startRecording: typeof startDualRecording }
+export interface ServerDeps {
+  startRecording: typeof startDualRecording;
+  /** The auctioneer's model client; `bad` = a client whose keys are invalid (bench acceptance item 11). */
+  llm?: (variant: 'live' | 'bad') => Auctioneer;
+  store?: Store;
+}
 
 export function createServer(cfg: Config, deps: ServerDeps = { startRecording: startDualRecording }) {
   const sessionsDir = path.join(cfg.dataDir, 'sessions');
+  const store = deps.store ?? new Store(path.join(cfg.dataDir, 'paddle.db'));
+  const pool = loadPool(path.join(cfg.appDataDir, 'pool.json'));
+  const demoSeed = JSON.parse(fs.readFileSync(path.join(cfg.appDataDir, 'demo-seed.json'), 'utf8')).lots as DemoSeedLot[];
+  const llmFor = deps.llm ?? ((v: 'live' | 'bad') => new LlmAuctioneer(v === 'bad'
+    ? providersFromEnv().map(p => ({ ...p, key: 'invalid-key-for-the-llm-down-test' })) : providersFromEnv()));
+  const gavelFile = new URL('../public/audio/gavel.mp3', import.meta.url).pathname;
   const live = new Map<string, Live>();
   const houseLog = new SessionLog(null, 'house');
   const started = Date.now();
@@ -89,17 +107,35 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         const l = p.CallSid ? liveFor(p.CallSid) : null;
         l?.log.add('http-voice', { from, callStatus: p.CallStatus, direction: p.Direction, profile, mode });
         if (cfg.houseClosed) return send(res, 200, 'text/xml', sayHangupTwiml(CLOSED_LINE));
+        // Paddle identity: HMAC of the caller (E.164 or client id). The raw number never reaches the database.
+        const hash = callerHash(cfg.paddleSecret, from || 'anonymous:' + (p.CallSid || ''));
+        const caller = store.touchCaller(hash, from.startsWith('client:') ? 'browser' : 'pstn', isBench ? 'bench' : null);
+        if (p.CallSid) store.startCall(p.CallSid, caller.id, profile);
+        l?.log.add('caller', { paddle: caller.paddleNo, calls: caller.calls, lotsWon: caller.lotsWon, returning: caller.returning });
+        const greeting = caller.returning ? returningGreeting(paddleWords(caller.paddleNo), caller.lotsWon, priceWords) : undefined;
+        const params: Record<string, string> = { mode, profile };
+        if (isBench) for (const k of ['catalogue', 'teach', 'llm']) if (p[k]) params[k] = String(p[k]).slice(0, 20);
         return send(res, 200, 'text/xml', relayTwiml({ relayUrl: relayUrl(cfg), actionUrl: `${cfg.publicBaseUrl}/connect-action`,
-          profile, params: { mode, profile } }));
+          profile, greeting, params }));
       }
       if (req.method === 'POST' && (u.pathname === '/connect-action' || u.pathname === '/recording-status' || u.pathname === '/call-status')) {
         const p = await twilioForm(req, res, pq); if (!p) return;
         const k = u.pathname.slice(1);
         if (p.CallSid) liveFor(p.CallSid).log.add(k, { params: p });
+        if (k === 'connect-action' && p.CallSid) {
+          let reason = 'connect-action';
+          try { reason = (JSON.parse(p.HandoffData || '{}') as { reason?: string }).reason || reason; } catch { /* not JSON */ }
+          store.endCall(p.CallSid, p.SessionStatus === 'failed' ? `failed:${p.ErrorCode || ''}` : reason);
+        }
         if (k === 'connect-action') return send(res, 200, 'text/xml', '<?xml version="1.0" encoding="UTF-8"?><Response><Hangup/></Response>');
         res.writeHead(204); return res.end();
       }
+      if (req.method === 'GET' && u.pathname === '/audio/gavel.mp3') {
+        res.writeHead(200, { 'content-type': 'audio/mpeg', 'cache-control': 'public, max-age=86400' });
+        return res.end(fs.readFileSync(gavelFile));
+      }
       if (u.pathname.startsWith('/admin/')) {
+        if (adminOk(req) && u.pathname === '/admin/rounds') return json(res, 200, store.rounds(u.searchParams.get('callSid') || ''));
         if (!adminOk(req)) return json(res, 401, { error: 'unauthorized' });
         if (u.pathname === '/admin/sessions') {
           return json(res, 200, [...live.entries()].map(([sid, l]) => ({ callSid: sid, rows: l.log.rows.length, state: l.session?.state ?? null })));
@@ -150,9 +186,17 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         if (!l.session) {
           const params = (m.customParameters || {}) as Record<string, string>;
           const out: Outbound = { send: msg => { const w = l!.out.ws; if (w && w.readyState === w.OPEN) w.send(JSON.stringify(msg)); } };
-          l.session = new RelaySession(params.mode === 'probe' ? probePlan() : PUBLIC_PLAN, out, l.log);
+          if (params.mode === 'probe') l.session = new RelaySession(probePlan(), out, l.log);
+          else if (reconnect) {
+            // A reconnect for a call this process no longer holds (machine restart): one line, then a clean close.
+            l.log.add('reconnect-lost');
+            out.send({ type: 'text', token: 'Line trouble on our side. The lot is withdrawn. Goodbye. ', last: true, interruptible: false });
+            out.send({ type: 'end', handoffData: JSON.stringify({ reason: 'reconnect-lost' }) });
+            store.endCall(callSid, 'reconnect-lost');
+            return;
+          } else l.session = publicSession(callSid, params, out, l.log);
           l.session.begin();
-        }
+        } else if (reconnect) l.log.add('reconnect-resumed', { state: l.session.state });
         if (!reconnect && !l.recordingSid) void record(callSid, l);
         return;
       }
@@ -168,6 +212,33 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     });
   }
 
+  function publicSession(callSid: string, params: Record<string, string>, out: Outbound, log: SessionLog): Session {
+    const caller: Caller = store.callCaller(callSid) ?? { id: 0, paddleNo: 100, calls: 1, lotsWon: 0, cohort: null, returning: false };
+    const day = catalogueDay();
+    const bench = caller.cohort === 'bench';
+    const hashAllowed = (store.db.prepare('SELECT caller_hash FROM callers WHERE id = ?').get(caller.id) as { caller_hash?: string } | undefined)?.caller_hash;
+    const useDemo = (bench && params.catalogue === 'demo') || (hashAllowed ? cfg.demoCallers.includes(hashAllowed) : false);
+    let rounds: RoundPlan[];
+    if (useDemo) {
+      const { lots, rooms } = demoLots(pool, demoSeed, day);
+      rounds = lots.map((lot, i) => roundPlan(lot, callSid, false, rooms[i]));
+    } else {
+      const teachFirst = bench ? params.teach === '1' : caller.calls <= 1;
+      rounds = dailyLots(pool, day).map((lot, i) => roundPlan(lot, callSid, teachFirst && i === 0));
+    }
+    log.add('plan', { day, demo: useDemo, paddle: caller.paddleNo, rounds: rounds.map(r => ({ lotNo: r.lot.lotNo, id: r.lot.obj.id,
+      ladder: r.ladder, room: r.roomPrice, teaching: r.teaching })) });
+    return new Session({ out, log, llm: llmFor(bench && params.llm === 'bad' ? 'bad' : 'live'), rounds, paddleNo: caller.paddleNo,
+      lotsWonBefore: caller.lotsWon, gavelUrl: `${cfg.publicBaseUrl}/audio/gavel.mp3`,
+      onRound: o => store.writeRound({ callSid, day: o.day, lotNo: o.lotNo, objectId: o.objectId, outcome: o.outcome,
+        hammerPrice: o.hammerPrice, roomPrice: o.roomPrice, heardText: o.heardText, durationUntilInterruptMs: o.durationUntilInterruptMs,
+        rule: o.rule, ambiguous: o.ambiguous, bidChannel: o.bidChannel, bidText: o.bidText, sentPrice: o.sentPrice, sentLog: o.sentLog,
+        tRoundStart: o.tRoundStart, tInterrupt: o.tInterrupt, tBid: o.tBid, tSold: o.tSold, teaching: o.teaching }),
+      onEvent: (kind, detail) => store.event(callSid, kind, detail),
+      onEnd: (reason, sum) => store.endCall(callSid, reason, sum.lots),
+    });
+  }
+
   async function record(callSid: string, l: Live) {
     l.recordingSid = 'pending';
     l.log.add('recording-requested');
@@ -175,10 +246,11 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     const pass = cfg.apiKeySid ? cfg.apiKeySecret : cfg.authToken;
     const r = await deps.startRecording({ accountSid: cfg.accountSid, user, pass }, callSid, `${cfg.publicBaseUrl}/recording-status`);
     l.recordingSid = r.sid ?? null;
+    store.setRecording(callSid, l.recordingSid);
     l.log.add('recording-start', { ok: r.ok, sid: r.sid ?? null, attempts: scrub(r.attempts) });
   }
 
-  return { server, live };
+  return { server, live, store };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
