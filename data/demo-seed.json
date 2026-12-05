@@ -1,0 +1,26 @@
+{
+ "note": "Demo seed (specs: disclosed in DEMO.md): fixed lots, start prices and room reserves for allow-listed builder/bench callers only. Judges get the daily catalogue.",
+ "lots": [
+  {
+   "id": 199408,
+   "start": 300,
+   "step": 40,
+   "floor": 100,
+   "room": 100
+  },
+  {
+   "id": 187197,
+   "start": 300,
+   "step": 20,
+   "floor": 100,
+   "room": 100
+  },
+  {
+   "id": 505645,
+   "start": 500,
+   "step": 40,
+   "floor": 100,
+   "room": 180
+  }
+ ]
+}
