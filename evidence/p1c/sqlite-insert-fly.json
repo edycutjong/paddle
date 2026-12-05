@@ -1,0 +1,8 @@
+{
+ "what": "wall time of one synchronous node:sqlite INSERT (WAL) on the event loop, 300 inserts per mode",
+ "where": "the live Fly machine (paddle-saleroom, iad, shared-cpu-1x 256 MB), on its /data volume",
+ "how": "flyctl ssh console -C 'node scripts/measure/sqlite_bench.mjs /data' (script copied in, temp DB deleted after)",
+ "date": "2026-12-05",
+ "result": {"host":"fly:iad","dir":"/data","node":"v22.23.5","FULL":{"n":300,"p50_ms":0.324,"p95_ms":0.454,"p99_ms":0.758,"max_ms":0.848},"NORMAL":{"n":300,"p50_ms":0.011,"p95_ms":0.024,"p99_ms":0.04,"max_ms":0.063}},
+ "decision": "keep synchronous=FULL (the default): an event or round write blocks the loop for under 1 ms, against a 530 ms p50 stop latency; the hammer record stays durable."
+}
