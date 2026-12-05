@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Paddle — a phone auction you win by interrupting: the price clock counts down and you pay the last price you fully heard. The bulb stops on 180 the instant you shout Mine! Every lower price you never heard goes dark.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Paddle — a phone auction you win by interrupting: the price clock counts down and you pay the last price you fully heard. You shout Mine! and the bulb jumps back to 180, the last price you heard. Every lower price goes dark.">
 <!-- STORYBOARD (dur 6s — must equal this file's single master dur)
   0-10%   steady state: plate, cream paddle, dial ring of 24 bulbs, lit amber bulb at 12 o'clock (poster)
-  10-40%  trigger:      the bulb walks clockwise in four played steps, its amber trail growing        data-story="beat-2"
-  40-56%  mechanism:    The bulb stops on 180 the instant you shout Mine! Every lower price you never heard goes dark.
-                        (two shout arcs arrive, the stop bulb swells into the red sold dot, the trail dims)   data-story="beat-3"
+  10-46%  trigger:      the bulb walks clockwise in five sent steps, its amber trail growing          data-story="beat-2"
+  46-56%  mechanism:    You shout Mine! and the bulb jumps back to 180, the last price you heard. Every lower price goes dark.
+                        (two shout arcs arrive, the bulb steps back one place and swells into the red sold dot,
+                        the stretch it gave back goes dark, the trail dims)   data-story="beat-3"
   56-86%  resolution:   held — glow breath on the red dot, the arc past the stop stays dark            data-story="beat-4"
   86-100% breathe + reset: dot fades, trail retracts with the bulb sweeping back to 12 o'clock by 94%, seam = frame 0
 -->
 <style>
   [data-story]{transform-box:fill-box;transform-origin:center}
   .pop{transform-box:fill-box;transform-origin:center;animation:pop 6s cubic-bezier(.2,1.4,.4,1) infinite}
-  @keyframes pop{0%,43.6%{transform:scale(.3)}46.8%{transform:scale(1.18)}49.5%,100%{transform:scale(1)}}
+  @keyframes pop{0%,48.6%{transform:scale(.3)}51.8%{transform:scale(1.18)}54.5%,100%{transform:scale(1)}}
   @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <defs>
@@ -22,9 +23,8 @@
   <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#lamp)"/>
   <rect x="17" y="17" width="478" height="478" rx="115" fill="none" stroke="#3A5A4A" stroke-width="2"/>
 <g>
-  <path d="M226 330H286V434A30 30 0 0 1 226 434Z" fill="#F3ECDD"/>
-    <rect x="231" y="352" width="50" height="12" rx="3" fill="#D9CEB7"/>
-    <path d="M240 404H272M240 420H272" stroke="#D9CEB7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M190 334C228 350 222 374 220 396V426A36 36 0 0 0 292 426V396C290 374 284 350 322 334Z" fill="#F3ECDD"/>
+    <path d="M236 414H276M236 430H276" stroke="#D9CEB7" stroke-width="5" stroke-linecap="round"/>
     <circle cx="256" cy="206" r="150" fill="#F3ECDD"/>
     <circle cx="256" cy="206" r="122" fill="#0B1D15"/>
     <circle cx="256" cy="206" r="120.5" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
@@ -54,28 +54,30 @@
   <circle cx="186.7" cy="136.7" r="9" fill="#2C4639"/>
   <circle cx="207" cy="121.13" r="9" fill="#2C4639"/>
   <circle cx="230.64" cy="111.34" r="9" fill="#2C4639"/>
-  <circle data-story="beat-2" cx="256" cy="108" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.12;0.13;0.46;0.47;0.94;0.95;1" dur="6s" repeatCount="indefinite"/></circle>
-  <circle data-story="beat-2" cx="281.36" cy="111.34" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.12;0.13;0.46;0.47;0.93;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
-  <circle data-story="beat-2" cx="305" cy="121.13" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.21;0.22;0.46;0.47;0.92;0.93;1" dur="6s" repeatCount="indefinite"/></circle>
-  <circle data-story="beat-2" cx="325.3" cy="136.7" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.21;0.22;0.46;0.47;0.91;0.92;1" dur="6s" repeatCount="indefinite"/></circle>
-  <circle data-story="beat-2" cx="340.87" cy="157" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.3;0.31;0.46;0.47;0.9;0.91;1" dur="6s" repeatCount="indefinite"/></circle>
-  <circle data-story="beat-2" cx="350.66" cy="180.64" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.3;0.31;0.46;0.47;0.89;0.9;1" dur="6s" repeatCount="indefinite"/></circle>
-  <circle data-story="beat-2" cx="354" cy="206" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.39;0.4;0.46;0.47;0.88;0.89;1" dur="6s" repeatCount="indefinite"/></circle>
-  <circle data-story="beat-2" cx="350.66" cy="231.36" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.39;0.4;0.46;0.47;0.87;0.88;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="340.87" cy="255" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.47;0.49;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="325.3" cy="275.3" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.45;0.46;0.47;0.49;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="256" cy="108" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.12;0.13;0.49;0.51;0.94;0.95;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="281.36" cy="111.34" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.12;0.13;0.49;0.51;0.93;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="305" cy="121.13" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.21;0.22;0.49;0.51;0.92;0.93;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="325.3" cy="136.7" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.21;0.22;0.49;0.51;0.91;0.92;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="340.87" cy="157" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.3;0.31;0.49;0.51;0.9;0.91;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="350.66" cy="180.64" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.3;0.31;0.49;0.51;0.89;0.9;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="354" cy="206" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.39;0.4;0.49;0.51;0.88;0.89;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle data-story="beat-2" cx="350.66" cy="231.36" r="9" fill="#F4A93C" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0.5;0.5;0;0" keyTimes="0;0.39;0.4;0.49;0.51;0.87;0.88;1" dur="6s" repeatCount="indefinite"/></circle>
   <g>
-    <animateTransform attributeName="transform" type="rotate" values="0 256 206;0 256 206;30 256 206;30 256 206;60 256 206;60 256 206;90 256 206;90 256 206;120 256 206;120 256 206;0 256 206;0 256 206" keyTimes="0;0.1;0.12;0.19;0.21;0.28;0.3;0.37;0.39;0.86;0.94;1" dur="6s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 256 206;0 256 206;30 256 206;30 256 206;60 256 206;60 256 206;90 256 206;90 256 206;120 256 206;120 256 206;150 256 206;150 256 206;120 256 206;120 256 206;0 256 206;0 256 206" keyTimes="0;0.1;0.12;0.19;0.21;0.28;0.3;0.37;0.39;0.43;0.45;0.47;0.49;0.86;0.94;1" dur="6s" repeatCount="indefinite"/>
     <circle cx="256" cy="108" r="20" fill="#F4A93C" opacity=".45" filter="url(#glow)"/>
     <circle cx="256" cy="108" r="12" fill="#F4A93C"/>
   </g>
-  <g data-story="beat-3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.4;0.5;0.56;1" dur="6s" repeatCount="indefinite"/>
-    <path d="M396 58Q428 86 414 126" fill="none" stroke="#F3ECDD" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes="0;0.4;0.42;1" dur="6s" repeatCount="indefinite"/></path>
-    <path d="M430 34Q474 84 450 142" fill="none" stroke="#F3ECDD" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes="0;0.41;0.44;1" dur="6s" repeatCount="indefinite"/></path>
+  <g data-story="beat-3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.45;0.52;0.58;1" dur="6s" repeatCount="indefinite"/>
+    <path d="M396 58Q428 86 414 126" fill="none" stroke="#F3ECDD" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes="0;0.44;0.47;1" dur="6s" repeatCount="indefinite"/></path>
+    <path d="M430 34Q474 84 450 142" fill="none" stroke="#F3ECDD" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes="0;0.46;0.48;1" dur="6s" repeatCount="indefinite"/></path>
   </g>
-  <circle data-story="beat-4" cx="340.87" cy="255" r="54" fill="#E2412C" opacity="0" filter="url(#glow)"><animate attributeName="opacity" values="0;0;0.55;0.22;0.55;0.22;0;0" keyTimes="0;0.47;0.52;0.62;0.72;0.8;0.86;1" dur="6s" repeatCount="indefinite"/></circle>
-  <g data-story="beat-3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.44;0.86;0.9;1" dur="6s" repeatCount="indefinite"/>
+  <circle data-story="beat-4" cx="340.87" cy="255" r="54" fill="#E2412C" opacity="0" filter="url(#glow)"><animate attributeName="opacity" values="0;0;0.55;0.22;0.55;0.22;0;0" keyTimes="0;0.52;0.57;0.64;0.72;0.8;0.86;1" dur="6s" repeatCount="indefinite"/></circle>
+  <g data-story="beat-3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.49;0.86;0.9;1" dur="6s" repeatCount="indefinite"/>
     <circle cx="343.87" cy="261" r="42" fill="#06120C" opacity=".5" filter="url(#shadow)"/>
     <g class="pop"><circle cx="340.87" cy="255" r="40" fill="#E2412C" stroke="#F4A93C" stroke-width="6"/>
-      <path d="M318.87 245A24.8 24.8 0 0 1 344.87 231" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4.8" stroke-linecap="round"/></g>
+</g>
   </g>
 </g>
 </svg>
