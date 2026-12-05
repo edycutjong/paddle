@@ -1,0 +1,102 @@
+{
+ "task": "transcribe",
+ "language": "English",
+ "duration": 113.679998976,
+ "text": " Thank you. Mine. How old is it? Mine. Uh-huh. Oh, come on. Let me have it for $50. you",
+ "words": [
+  {
+   "word": "Thank",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "word": "you.",
+   "start": 0.24,
+   "end": 29.6
+  },
+  {
+   "word": "Mine.",
+   "start": 30,
+   "end": 30.18
+  },
+  {
+   "word": "How",
+   "start": 50.12,
+   "end": 50.16
+  },
+  {
+   "word": "old",
+   "start": 50.16,
+   "end": 50.38
+  },
+  {
+   "word": "is",
+   "start": 50.38,
+   "end": 50.52
+  },
+  {
+   "word": "it?",
+   "start": 50.52,
+   "end": 51.26
+  },
+  {
+   "word": "Mine.",
+   "start": 55.9,
+   "end": 58.48
+  },
+  {
+   "word": "Uh-huh.",
+   "start": 75.9,
+   "end": 76.62
+  },
+  {
+   "word": "Oh,",
+   "start": 82.1,
+   "end": 82.28
+  },
+  {
+   "word": "come",
+   "start": 82.28,
+   "end": 82.48
+  },
+  {
+   "word": "on.",
+   "start": 82.48,
+   "end": 82.74
+  },
+  {
+   "word": "Let",
+   "start": 82.26,
+   "end": 82.86
+  },
+  {
+   "word": "me",
+   "start": 82.86,
+   "end": 82.96
+  },
+  {
+   "word": "have",
+   "start": 82.96,
+   "end": 83.12
+  },
+  {
+   "word": "it",
+   "start": 83.12,
+   "end": 83.2
+  },
+  {
+   "word": "for $50.",
+   "start": 83.2,
+   "end": 83.62
+  },
+  {
+   "word": "you",
+   "start": 90.14,
+   "end": 90.2
+  }
+ ],
+ "segments": null,
+ "x_groq": {
+  "id": "req_01m92symjzerbsmrnf05tsaj2n"
+ }
+}

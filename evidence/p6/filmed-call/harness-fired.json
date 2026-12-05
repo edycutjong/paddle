@@ -1,0 +1,70 @@
+{
+ "what": "The test harness log: every scripted ElevenLabs clip it played into the /judge page microphone during the filmed call, each fired by an event in the server log (clock = a price line sent; played = ConversationRelay reported the line played).",
+ "clock": "fired_wall_ms is the harness machine clock. approx_recording_s assumes that clock agrees with the server clock (both NTP); the caller channel of the recording (whisper-caller.json) is the authoritative timing.",
+ "harness": "puppeteer-core driving headless Chrome on the live /judge page: it pressed Call the saleroom (Twilio Voice JS SDK) and a WebAudio microphone shim played each clip into the call when the server log showed the trigger event.",
+ "onset_method": "caller_channel_onset_s: Twilio recording, caller channel, 10 ms RMS windows, first window above 10 % of the loudest window within 1 s of the harness time.",
+ "harness_minus_recording_median_s": 0.12,
+ "plays": 5,
+ "fired": [
+  {
+   "step": 0,
+   "clip": "Mine!",
+   "fired_on": "clock",
+   "harness_note": "cold open: fire ~0.25 s after the 4th price is sent, aiming the cut inside its price words (tie), else a clean sale",
+   "fired_wall_ms": 1796464211146,
+   "late_ms": 1.5,
+   "approx_recording_s": 29.97,
+   "caller_channel_onset_s": 29.86,
+   "next_interrupt_report_s": 30.61,
+   "onset_to_report_s": 0.75
+  },
+  {
+   "step": 1,
+   "clip": "How old is it?",
+   "fired_on": "clock",
+   "harness_note": "question mid-chant: clock freezes, answer from the card",
+   "fired_wall_ms": 1796464231395,
+   "late_ms": 1.2,
+   "approx_recording_s": 50.22,
+   "caller_channel_onset_s": 50.1,
+   "next_interrupt_report_s": 50.85,
+   "onset_to_report_s": 0.75
+  },
+  {
+   "step": 2,
+   "clip": "Mine!",
+   "fired_on": "played",
+   "harness_note": "bid right after the clock resumed at the frozen price",
+   "fired_wall_ms": 1796464237216,
+   "late_ms": 72.4,
+   "approx_recording_s": 56.04,
+   "caller_channel_onset_s": 55.93,
+   "next_interrupt_report_s": 56.68,
+   "onset_to_report_s": 0.75
+  },
+  {
+   "step": 3,
+   "clip": "Uh-huh.",
+   "fired_on": "clock",
+   "harness_note": "backchannel: not a bid",
+   "fired_wall_ms": 1796464257155,
+   "late_ms": 1.2,
+   "approx_recording_s": 75.98,
+   "caller_channel_onset_s": 75.85,
+   "next_interrupt_report_s": 76.9,
+   "onset_to_report_s": 1.05
+  },
+  {
+   "step": 4,
+   "clip": "Oh, come on, let me have it for fifty.",
+   "fired_on": "clock",
+   "harness_note": "haggle: refused in character",
+   "fired_wall_ms": 1796464263471,
+   "late_ms": 1.1,
+   "approx_recording_s": 82.3,
+   "caller_channel_onset_s": 82.16,
+   "next_interrupt_report_s": 83.02,
+   "onset_to_report_s": 0.86
+  }
+ ]
+}

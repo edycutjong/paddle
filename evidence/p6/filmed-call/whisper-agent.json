@@ -1,0 +1,1562 @@
+{
+ "task": "transcribe",
+ "language": "English",
+ "duration": 113.679998976,
+ "text": " Telephone sale room. Shout mine or press any key to buy at the price you hear. I'm the auctioneer, an AI, and this call is recorded so every hammer price can be checked. Lot 1. Key circa 1808-13. This first lot is a practice lot. The room only bids at the very last price. Picture a gleaming gilt bronze key once turning the lock that opened a world of whispered secrets. Game value 600-800. Now at 500, who will take it? Now at 440, who will take it? Now at 380, who will take it? Now at $320. Sold at $320 to paddle $823. Lot 2. Spoon by Carrie Dunn. New York, New York. United States. Circa 1780. Picture a silver spoon. It's gleaming silver reflecting quiet moments of comfort. Game value $500 to $700. Now at $700, who will take it? Now at $650, who will take it? It dates from Circa 1780. Still at $650, who will take it? Now at $600. You came in on $600. Ties go to the bidder. Sold at 600, paddle 823. Lot 3. Key by Jacques-Andr\u00e9 Dussersault. Probably circa 1550 to 75. Picture an iron gilt key once turning secrets of a forgotten vault. Game value 300 to 500. Now at 500, who will take it? No bid heard. Shout the word or press any key. Still at 500, who will take it? Now at 460, who will take it? The clock sets the prices in this room and I must honor that. Still at $460, who will take it? Now at $420, who will take it? Now at $380, who will take it? Now at $340, who will take it? Now at $300, who will take it? Now at $260, who will take it? Nothing from the telephone? A commission bid on the book takes it at $260. That's the sale room for today. Paddle 823. You bought two lots today. Tomorrow's lots open at 9 Eastern. Goodbye.",
+ "words": [
+  {
+   "word": "Telephone",
+   "start": 0.92,
+   "end": 1.38
+  },
+  {
+   "word": "sale",
+   "start": 1.38,
+   "end": 1.68
+  },
+  {
+   "word": "room.",
+   "start": 1.68,
+   "end": 2.28
+  },
+  {
+   "word": "Shout",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "word": "mine",
+   "start": 2.4,
+   "end": 2.74
+  },
+  {
+   "word": "or",
+   "start": 2.74,
+   "end": 2.92
+  },
+  {
+   "word": "press",
+   "start": 2.92,
+   "end": 3.14
+  },
+  {
+   "word": "any",
+   "start": 3.14,
+   "end": 3.36
+  },
+  {
+   "word": "key",
+   "start": 3.36,
+   "end": 3.54
+  },
+  {
+   "word": "to",
+   "start": 3.54,
+   "end": 3.7
+  },
+  {
+   "word": "buy",
+   "start": 3.7,
+   "end": 3.88
+  },
+  {
+   "word": "at",
+   "start": 3.88,
+   "end": 3.94
+  },
+  {
+   "word": "the",
+   "start": 3.94,
+   "end": 4.04
+  },
+  {
+   "word": "price",
+   "start": 4.04,
+   "end": 4.26
+  },
+  {
+   "word": "you",
+   "start": 4.26,
+   "end": 4.42
+  },
+  {
+   "word": "hear.",
+   "start": 4.42,
+   "end": 5
+  },
+  {
+   "word": "I'm",
+   "start": 5,
+   "end": 5.16
+  },
+  {
+   "word": "the",
+   "start": 5.16,
+   "end": 5.3
+  },
+  {
+   "word": "auctioneer,",
+   "start": 5.3,
+   "end": 5.94
+  },
+  {
+   "word": "an",
+   "start": 5.94,
+   "end": 6.06
+  },
+  {
+   "word": "AI,",
+   "start": 6.06,
+   "end": 6.52
+  },
+  {
+   "word": "and",
+   "start": 6.52,
+   "end": 6.6
+  },
+  {
+   "word": "this",
+   "start": 6.6,
+   "end": 6.76
+  },
+  {
+   "word": "call",
+   "start": 6.76,
+   "end": 6.94
+  },
+  {
+   "word": "is",
+   "start": 6.94,
+   "end": 7.06
+  },
+  {
+   "word": "recorded",
+   "start": 7.06,
+   "end": 7.44
+  },
+  {
+   "word": "so",
+   "start": 7.44,
+   "end": 7.62
+  },
+  {
+   "word": "every",
+   "start": 7.62,
+   "end": 8.02
+  },
+  {
+   "word": "hammer",
+   "start": 8.02,
+   "end": 8.26
+  },
+  {
+   "word": "price",
+   "start": 8.26,
+   "end": 8.54
+  },
+  {
+   "word": "can",
+   "start": 8.54,
+   "end": 8.68
+  },
+  {
+   "word": "be",
+   "start": 8.68,
+   "end": 8.78
+  },
+  {
+   "word": "checked.",
+   "start": 8.78,
+   "end": 9.1
+  },
+  {
+   "word": "Lot",
+   "start": 9.84,
+   "end": 9.96
+  },
+  {
+   "word": "1.",
+   "start": 9.96,
+   "end": 10.74
+  },
+  {
+   "word": "Key",
+   "start": 10.74,
+   "end": 10.86
+  },
+  {
+   "word": "circa",
+   "start": 10.86,
+   "end": 11.14
+  },
+  {
+   "word": "1808-13.",
+   "start": 11.14,
+   "end": 12.12
+  },
+  {
+   "word": "This",
+   "start": 12.12,
+   "end": 12.76
+  },
+  {
+   "word": "first",
+   "start": 12.76,
+   "end": 13.04
+  },
+  {
+   "word": "lot",
+   "start": 13.04,
+   "end": 13.2
+  },
+  {
+   "word": "is",
+   "start": 13.2,
+   "end": 13.32
+  },
+  {
+   "word": "a",
+   "start": 13.32,
+   "end": 13.42
+  },
+  {
+   "word": "practice",
+   "start": 13.42,
+   "end": 13.76
+  },
+  {
+   "word": "lot.",
+   "start": 13.76,
+   "end": 14.4
+  },
+  {
+   "word": "The",
+   "start": 14.4,
+   "end": 14.48
+  },
+  {
+   "word": "room",
+   "start": 14.48,
+   "end": 14.68
+  },
+  {
+   "word": "only",
+   "start": 14.68,
+   "end": 14.9
+  },
+  {
+   "word": "bids",
+   "start": 14.9,
+   "end": 15.12
+  },
+  {
+   "word": "at",
+   "start": 15.12,
+   "end": 15.26
+  },
+  {
+   "word": "the",
+   "start": 15.26,
+   "end": 15.34
+  },
+  {
+   "word": "very",
+   "start": 15.34,
+   "end": 15.6
+  },
+  {
+   "word": "last",
+   "start": 15.6,
+   "end": 15.9
+  },
+  {
+   "word": "price.",
+   "start": 15.9,
+   "end": 16.82
+  },
+  {
+   "word": "Picture",
+   "start": 16.84,
+   "end": 16.98
+  },
+  {
+   "word": "a",
+   "start": 16.98,
+   "end": 17.16
+  },
+  {
+   "word": "gleaming",
+   "start": 17.16,
+   "end": 17.42
+  },
+  {
+   "word": "gilt",
+   "start": 17.42,
+   "end": 17.72
+  },
+  {
+   "word": "bronze",
+   "start": 17.72,
+   "end": 18.06
+  },
+  {
+   "word": "key",
+   "start": 18.06,
+   "end": 18.34
+  },
+  {
+   "word": "once",
+   "start": 18.34,
+   "end": 18.64
+  },
+  {
+   "word": "turning",
+   "start": 18.64,
+   "end": 18.9
+  },
+  {
+   "word": "the",
+   "start": 18.9,
+   "end": 19.08
+  },
+  {
+   "word": "lock",
+   "start": 19.08,
+   "end": 19.28
+  },
+  {
+   "word": "that",
+   "start": 19.28,
+   "end": 19.42
+  },
+  {
+   "word": "opened",
+   "start": 19.42,
+   "end": 19.72
+  },
+  {
+   "word": "a",
+   "start": 19.72,
+   "end": 19.86
+  },
+  {
+   "word": "world",
+   "start": 19.86,
+   "end": 20.14
+  },
+  {
+   "word": "of",
+   "start": 20.14,
+   "end": 20.32
+  },
+  {
+   "word": "whispered",
+   "start": 20.32,
+   "end": 20.78
+  },
+  {
+   "word": "secrets.",
+   "start": 20.78,
+   "end": 21.12
+  },
+  {
+   "word": "Game",
+   "start": 21.72,
+   "end": 21.9
+  },
+  {
+   "word": "value",
+   "start": 21.9,
+   "end": 22.26
+  },
+  {
+   "word": "600-800.",
+   "start": 22.26,
+   "end": 23.8
+  },
+  {
+   "word": "Now",
+   "start": 23.8,
+   "end": 24
+  },
+  {
+   "word": "at",
+   "start": 24,
+   "end": 24.12
+  },
+  {
+   "word": "500,",
+   "start": 24.12,
+   "end": 24.74
+  },
+  {
+   "word": "who",
+   "start": 24.74,
+   "end": 24.8
+  },
+  {
+   "word": "will",
+   "start": 24.8,
+   "end": 24.94
+  },
+  {
+   "word": "take",
+   "start": 24.94,
+   "end": 25.16
+  },
+  {
+   "word": "it?",
+   "start": 25.16,
+   "end": 25.3
+  },
+  {
+   "word": "Now",
+   "start": 25.9,
+   "end": 26.02
+  },
+  {
+   "word": "at",
+   "start": 26.02,
+   "end": 26.16
+  },
+  {
+   "word": "440,",
+   "start": 26.16,
+   "end": 26.96
+  },
+  {
+   "word": "who",
+   "start": 26.96,
+   "end": 27.16
+  },
+  {
+   "word": "will",
+   "start": 27.16,
+   "end": 27.3
+  },
+  {
+   "word": "take",
+   "start": 27.3,
+   "end": 27.52
+  },
+  {
+   "word": "it?",
+   "start": 27.52,
+   "end": 28.18
+  },
+  {
+   "word": "Now",
+   "start": 28.18,
+   "end": 28.32
+  },
+  {
+   "word": "at",
+   "start": 28.32,
+   "end": 28.46
+  },
+  {
+   "word": "380,",
+   "start": 28.46,
+   "end": 28.86
+  },
+  {
+   "word": "who",
+   "start": 28.86,
+   "end": 28.94
+  },
+  {
+   "word": "will",
+   "start": 28.94,
+   "end": 29.06
+  },
+  {
+   "word": "take",
+   "start": 29.06,
+   "end": 29.28
+  },
+  {
+   "word": "it?",
+   "start": 29.28,
+   "end": 29.9
+  },
+  {
+   "word": "Now",
+   "start": 29.94,
+   "end": 30.04
+  },
+  {
+   "word": "at $320.",
+   "start": 30.04,
+   "end": 31.02
+  },
+  {
+   "word": "Sold",
+   "start": 31.02,
+   "end": 31.34
+  },
+  {
+   "word": "at $320",
+   "start": 31.34,
+   "end": 31.92
+  },
+  {
+   "word": "to",
+   "start": 31.92,
+   "end": 32.12
+  },
+  {
+   "word": "paddle $823.",
+   "start": 32.12,
+   "end": 33.38
+  },
+  {
+   "word": "Lot",
+   "start": 35.12,
+   "end": 35.32
+  },
+  {
+   "word": "2.",
+   "start": 35.32,
+   "end": 36.38
+  },
+  {
+   "word": "Spoon",
+   "start": 36.38,
+   "end": 36.54
+  },
+  {
+   "word": "by",
+   "start": 36.54,
+   "end": 36.74
+  },
+  {
+   "word": "Carrie",
+   "start": 36.74,
+   "end": 37.06
+  },
+  {
+   "word": "Dunn.",
+   "start": 37.06,
+   "end": 37.34
+  },
+  {
+   "word": "New",
+   "start": 37.34,
+   "end": 37.76
+  },
+  {
+   "word": "York,",
+   "start": 37.76,
+   "end": 38.02
+  },
+  {
+   "word": "New",
+   "start": 38.02,
+   "end": 38.1
+  },
+  {
+   "word": "York.",
+   "start": 38.1,
+   "end": 38.56
+  },
+  {
+   "word": "United",
+   "start": 38.56,
+   "end": 38.82
+  },
+  {
+   "word": "States.",
+   "start": 38.82,
+   "end": 39.74
+  },
+  {
+   "word": "Circa",
+   "start": 39.74,
+   "end": 40
+  },
+  {
+   "word": "1780.",
+   "start": 40,
+   "end": 41.02
+  },
+  {
+   "word": "Picture",
+   "start": 41.08,
+   "end": 41.3
+  },
+  {
+   "word": "a",
+   "start": 41.3,
+   "end": 41.48
+  },
+  {
+   "word": "silver",
+   "start": 41.48,
+   "end": 41.78
+  },
+  {
+   "word": "spoon.",
+   "start": 41.78,
+   "end": 42.38
+  },
+  {
+   "word": "It's",
+   "start": 42.38,
+   "end": 42.48
+  },
+  {
+   "word": "gleaming",
+   "start": 42.48,
+   "end": 42.76
+  },
+  {
+   "word": "silver",
+   "start": 42.76,
+   "end": 43.14
+  },
+  {
+   "word": "reflecting",
+   "start": 43.14,
+   "end": 43.58
+  },
+  {
+   "word": "quiet",
+   "start": 43.58,
+   "end": 43.96
+  },
+  {
+   "word": "moments",
+   "start": 43.96,
+   "end": 44.28
+  },
+  {
+   "word": "of",
+   "start": 44.28,
+   "end": 44.44
+  },
+  {
+   "word": "comfort.",
+   "start": 44.44,
+   "end": 45.16
+  },
+  {
+   "word": "Game",
+   "start": 45.16,
+   "end": 45.38
+  },
+  {
+   "word": "value $500",
+   "start": 45.38,
+   "end": 46.16
+  },
+  {
+   "word": "to $700.",
+   "start": 46.16,
+   "end": 47.48
+  },
+  {
+   "word": "Now",
+   "start": 47.48,
+   "end": 47.6
+  },
+  {
+   "word": "at $700,",
+   "start": 47.6,
+   "end": 48.26
+  },
+  {
+   "word": "who",
+   "start": 48.26,
+   "end": 48.32
+  },
+  {
+   "word": "will",
+   "start": 48.32,
+   "end": 48.44
+  },
+  {
+   "word": "take",
+   "start": 48.44,
+   "end": 48.64
+  },
+  {
+   "word": "it?",
+   "start": 48.64,
+   "end": 48.76
+  },
+  {
+   "word": "Now",
+   "start": 49.36,
+   "end": 49.5
+  },
+  {
+   "word": "at $650,",
+   "start": 49.5,
+   "end": 50.42
+  },
+  {
+   "word": "who",
+   "start": 50.42,
+   "end": 50.5
+  },
+  {
+   "word": "will",
+   "start": 50.5,
+   "end": 50.66
+  },
+  {
+   "word": "take",
+   "start": 50.66,
+   "end": 50.82
+  },
+  {
+   "word": "it?",
+   "start": 50.82,
+   "end": 50.84
+  },
+  {
+   "word": "It",
+   "start": 51.94,
+   "end": 52.06
+  },
+  {
+   "word": "dates",
+   "start": 52.06,
+   "end": 52.28
+  },
+  {
+   "word": "from",
+   "start": 52.28,
+   "end": 52.42
+  },
+  {
+   "word": "Circa",
+   "start": 52.42,
+   "end": 52.74
+  },
+  {
+   "word": "1780.",
+   "start": 52.74,
+   "end": 53.86
+  },
+  {
+   "word": "Still",
+   "start": 53.86,
+   "end": 54
+  },
+  {
+   "word": "at $650,",
+   "start": 54,
+   "end": 54.94
+  },
+  {
+   "word": "who",
+   "start": 54.94,
+   "end": 55.04
+  },
+  {
+   "word": "will",
+   "start": 55.04,
+   "end": 55.18
+  },
+  {
+   "word": "take",
+   "start": 55.18,
+   "end": 55.4
+  },
+  {
+   "word": "it?",
+   "start": 55.4,
+   "end": 55.52
+  },
+  {
+   "word": "Now",
+   "start": 56.06,
+   "end": 56.16
+  },
+  {
+   "word": "at $600.",
+   "start": 56.16,
+   "end": 56.6
+  },
+  {
+   "word": "You",
+   "start": 56.6,
+   "end": 57.24
+  },
+  {
+   "word": "came",
+   "start": 57.24,
+   "end": 57.44
+  },
+  {
+   "word": "in",
+   "start": 57.44,
+   "end": 57.56
+  },
+  {
+   "word": "on $600.",
+   "start": 57.56,
+   "end": 58.56
+  },
+  {
+   "word": "Ties",
+   "start": 58.56,
+   "end": 58.76
+  },
+  {
+   "word": "go",
+   "start": 58.76,
+   "end": 58.88
+  },
+  {
+   "word": "to",
+   "start": 58.88,
+   "end": 58.98
+  },
+  {
+   "word": "the",
+   "start": 58.98,
+   "end": 59.1
+  },
+  {
+   "word": "bidder.",
+   "start": 59.1,
+   "end": 59.4
+  },
+  {
+   "word": "Sold",
+   "start": 59.52,
+   "end": 59.78
+  },
+  {
+   "word": "at",
+   "start": 59.78,
+   "end": 59.92
+  },
+  {
+   "word": "600,",
+   "start": 59.92,
+   "end": 60.54
+  },
+  {
+   "word": "paddle",
+   "start": 60.54,
+   "end": 60.76
+  },
+  {
+   "word": "823.",
+   "start": 60.76,
+   "end": 61.36
+  },
+  {
+   "word": "Lot",
+   "start": 63.56,
+   "end": 63.78
+  },
+  {
+   "word": "3.",
+   "start": 63.78,
+   "end": 64.6
+  },
+  {
+   "word": "Key",
+   "start": 64.82,
+   "end": 64.96
+  },
+  {
+   "word": "by",
+   "start": 64.96,
+   "end": 65.2
+  },
+  {
+   "word": "Jacques-Andr\u00e9",
+   "start": 65.2,
+   "end": 65.8
+  },
+  {
+   "word": "Dussersault.",
+   "start": 65.8,
+   "end": 66.46
+  },
+  {
+   "word": "Probably",
+   "start": 66.8,
+   "end": 67.06
+  },
+  {
+   "word": "circa",
+   "start": 67.06,
+   "end": 67.4
+  },
+  {
+   "word": "1550",
+   "start": 67.4,
+   "end": 68.04
+  },
+  {
+   "word": "to",
+   "start": 68.04,
+   "end": 68.18
+  },
+  {
+   "word": "75.",
+   "start": 68.18,
+   "end": 68.42
+  },
+  {
+   "word": "Picture",
+   "start": 69.3,
+   "end": 69.56
+  },
+  {
+   "word": "an",
+   "start": 69.56,
+   "end": 69.74
+  },
+  {
+   "word": "iron",
+   "start": 69.74,
+   "end": 69.96
+  },
+  {
+   "word": "gilt",
+   "start": 69.96,
+   "end": 70.16
+  },
+  {
+   "word": "key",
+   "start": 70.16,
+   "end": 70.46
+  },
+  {
+   "word": "once",
+   "start": 70.46,
+   "end": 70.8
+  },
+  {
+   "word": "turning",
+   "start": 70.8,
+   "end": 71.08
+  },
+  {
+   "word": "secrets",
+   "start": 71.08,
+   "end": 71.44
+  },
+  {
+   "word": "of",
+   "start": 71.44,
+   "end": 71.62
+  },
+  {
+   "word": "a",
+   "start": 71.62,
+   "end": 71.7
+  },
+  {
+   "word": "forgotten",
+   "start": 71.7,
+   "end": 72.06
+  },
+  {
+   "word": "vault.",
+   "start": 72.06,
+   "end": 72.84
+  },
+  {
+   "word": "Game",
+   "start": 72.78,
+   "end": 72.98
+  },
+  {
+   "word": "value",
+   "start": 72.98,
+   "end": 73.28
+  },
+  {
+   "word": "300",
+   "start": 73.28,
+   "end": 73.66
+  },
+  {
+   "word": "to",
+   "start": 73.66,
+   "end": 73.86
+  },
+  {
+   "word": "500.",
+   "start": 73.86,
+   "end": 74.66
+  },
+  {
+   "word": "Now",
+   "start": 74.88,
+   "end": 75.02
+  },
+  {
+   "word": "at",
+   "start": 75.02,
+   "end": 75.1
+  },
+  {
+   "word": "500,",
+   "start": 75.1,
+   "end": 75.74
+  },
+  {
+   "word": "who",
+   "start": 75.74,
+   "end": 75.82
+  },
+  {
+   "word": "will",
+   "start": 75.82,
+   "end": 75.96
+  },
+  {
+   "word": "take",
+   "start": 75.96,
+   "end": 76.2
+  },
+  {
+   "word": "it?",
+   "start": 76.2,
+   "end": 76.32
+  },
+  {
+   "word": "No",
+   "start": 77.08,
+   "end": 77.24
+  },
+  {
+   "word": "bid",
+   "start": 77.24,
+   "end": 77.4
+  },
+  {
+   "word": "heard.",
+   "start": 77.4,
+   "end": 78
+  },
+  {
+   "word": "Shout",
+   "start": 78,
+   "end": 78.18
+  },
+  {
+   "word": "the",
+   "start": 78.18,
+   "end": 78.34
+  },
+  {
+   "word": "word",
+   "start": 78.34,
+   "end": 78.52
+  },
+  {
+   "word": "or",
+   "start": 78.52,
+   "end": 78.66
+  },
+  {
+   "word": "press",
+   "start": 78.66,
+   "end": 78.88
+  },
+  {
+   "word": "any",
+   "start": 78.88,
+   "end": 79.06
+  },
+  {
+   "word": "key.",
+   "start": 79.06,
+   "end": 79.74
+  },
+  {
+   "word": "Still",
+   "start": 79.68,
+   "end": 79.84
+  },
+  {
+   "word": "at",
+   "start": 79.84,
+   "end": 79.94
+  },
+  {
+   "word": "500,",
+   "start": 79.94,
+   "end": 80.46
+  },
+  {
+   "word": "who",
+   "start": 80.46,
+   "end": 80.56
+  },
+  {
+   "word": "will",
+   "start": 80.56,
+   "end": 80.7
+  },
+  {
+   "word": "take",
+   "start": 80.7,
+   "end": 80.92
+  },
+  {
+   "word": "it?",
+   "start": 80.92,
+   "end": 81.06
+  },
+  {
+   "word": "Now",
+   "start": 81.6,
+   "end": 81.74
+  },
+  {
+   "word": "at",
+   "start": 81.74,
+   "end": 81.88
+  },
+  {
+   "word": "460,",
+   "start": 81.88,
+   "end": 82.32
+  },
+  {
+   "word": "who",
+   "start": 82.32,
+   "end": 82.66
+  },
+  {
+   "word": "will",
+   "start": 82.66,
+   "end": 82.8
+  },
+  {
+   "word": "take",
+   "start": 82.8,
+   "end": 82.98
+  },
+  {
+   "word": "it?",
+   "start": 82.98,
+   "end": 83.04
+  },
+  {
+   "word": "The",
+   "start": 85,
+   "end": 85.16
+  },
+  {
+   "word": "clock",
+   "start": 85.16,
+   "end": 85.36
+  },
+  {
+   "word": "sets",
+   "start": 85.36,
+   "end": 85.58
+  },
+  {
+   "word": "the",
+   "start": 85.58,
+   "end": 85.74
+  },
+  {
+   "word": "prices",
+   "start": 85.74,
+   "end": 86.02
+  },
+  {
+   "word": "in",
+   "start": 86.02,
+   "end": 86.2
+  },
+  {
+   "word": "this",
+   "start": 86.2,
+   "end": 86.36
+  },
+  {
+   "word": "room",
+   "start": 86.36,
+   "end": 86.52
+  },
+  {
+   "word": "and",
+   "start": 86.52,
+   "end": 86.7
+  },
+  {
+   "word": "I",
+   "start": 86.7,
+   "end": 86.8
+  },
+  {
+   "word": "must",
+   "start": 86.8,
+   "end": 87.16
+  },
+  {
+   "word": "honor",
+   "start": 87.16,
+   "end": 87.44
+  },
+  {
+   "word": "that.",
+   "start": 87.44,
+   "end": 88.16
+  },
+  {
+   "word": "Still",
+   "start": 88.06,
+   "end": 88.2
+  },
+  {
+   "word": "at $460,",
+   "start": 88.2,
+   "end": 88.76
+  },
+  {
+   "word": "who",
+   "start": 88.76,
+   "end": 88.94
+  },
+  {
+   "word": "will",
+   "start": 88.94,
+   "end": 89.06
+  },
+  {
+   "word": "take",
+   "start": 89.06,
+   "end": 89.28
+  },
+  {
+   "word": "it?",
+   "start": 89.28,
+   "end": 89.44
+  },
+  {
+   "word": "Now",
+   "start": 90,
+   "end": 90.12
+  },
+  {
+   "word": "at $420,",
+   "start": 90.12,
+   "end": 90.6
+  },
+  {
+   "word": "who",
+   "start": 90.6,
+   "end": 91.02
+  },
+  {
+   "word": "will",
+   "start": 91.02,
+   "end": 91.16
+  },
+  {
+   "word": "take",
+   "start": 91.16,
+   "end": 91.4
+  },
+  {
+   "word": "it?",
+   "start": 91.4,
+   "end": 91.52
+  },
+  {
+   "word": "Now",
+   "start": 92.1,
+   "end": 92.22
+  },
+  {
+   "word": "at $380,",
+   "start": 92.22,
+   "end": 92.66
+  },
+  {
+   "word": "who",
+   "start": 92.66,
+   "end": 92.84
+  },
+  {
+   "word": "will",
+   "start": 92.84,
+   "end": 92.96
+  },
+  {
+   "word": "take",
+   "start": 92.96,
+   "end": 93.16
+  },
+  {
+   "word": "it?",
+   "start": 93.16,
+   "end": 93.3
+  },
+  {
+   "word": "Now",
+   "start": 93.84,
+   "end": 93.96
+  },
+  {
+   "word": "at $340,",
+   "start": 93.96,
+   "end": 94.42
+  },
+  {
+   "word": "who",
+   "start": 94.42,
+   "end": 94.62
+  },
+  {
+   "word": "will",
+   "start": 94.62,
+   "end": 94.74
+  },
+  {
+   "word": "take",
+   "start": 94.74,
+   "end": 94.94
+  },
+  {
+   "word": "it?",
+   "start": 94.94,
+   "end": 95.08
+  },
+  {
+   "word": "Now",
+   "start": 95.6,
+   "end": 95.72
+  },
+  {
+   "word": "at $300,",
+   "start": 95.72,
+   "end": 96.42
+  },
+  {
+   "word": "who",
+   "start": 96.42,
+   "end": 96.5
+  },
+  {
+   "word": "will",
+   "start": 96.5,
+   "end": 96.64
+  },
+  {
+   "word": "take",
+   "start": 96.64,
+   "end": 96.86
+  },
+  {
+   "word": "it?",
+   "start": 96.86,
+   "end": 97
+  },
+  {
+   "word": "Now",
+   "start": 97.6,
+   "end": 97.72
+  },
+  {
+   "word": "at $260,",
+   "start": 97.72,
+   "end": 98.24
+  },
+  {
+   "word": "who",
+   "start": 98.24,
+   "end": 98.72
+  },
+  {
+   "word": "will",
+   "start": 98.72,
+   "end": 98.88
+  },
+  {
+   "word": "take",
+   "start": 98.88,
+   "end": 99.1
+  },
+  {
+   "word": "it?",
+   "start": 99.1,
+   "end": 99.26
+  },
+  {
+   "word": "Nothing",
+   "start": 100.72,
+   "end": 100.9
+  },
+  {
+   "word": "from",
+   "start": 100.9,
+   "end": 101.08
+  },
+  {
+   "word": "the",
+   "start": 101.08,
+   "end": 101.2
+  },
+  {
+   "word": "telephone?",
+   "start": 101.2,
+   "end": 102.06
+  },
+  {
+   "word": "A",
+   "start": 102.08,
+   "end": 102.2
+  },
+  {
+   "word": "commission",
+   "start": 102.2,
+   "end": 102.48
+  },
+  {
+   "word": "bid",
+   "start": 102.48,
+   "end": 102.64
+  },
+  {
+   "word": "on",
+   "start": 102.64,
+   "end": 102.74
+  },
+  {
+   "word": "the",
+   "start": 102.74,
+   "end": 102.84
+  },
+  {
+   "word": "book",
+   "start": 102.84,
+   "end": 103
+  },
+  {
+   "word": "takes",
+   "start": 103,
+   "end": 103.22
+  },
+  {
+   "word": "it",
+   "start": 103.22,
+   "end": 103.36
+  },
+  {
+   "word": "at $260.",
+   "start": 103.36,
+   "end": 103.88
+  },
+  {
+   "word": "That's",
+   "start": 105.32,
+   "end": 105.52
+  },
+  {
+   "word": "the",
+   "start": 105.52,
+   "end": 105.62
+  },
+  {
+   "word": "sale",
+   "start": 105.62,
+   "end": 105.86
+  },
+  {
+   "word": "room",
+   "start": 105.86,
+   "end": 106
+  },
+  {
+   "word": "for",
+   "start": 106,
+   "end": 106.14
+  },
+  {
+   "word": "today.",
+   "start": 106.14,
+   "end": 106.78
+  },
+  {
+   "word": "Paddle",
+   "start": 106.78,
+   "end": 107.02
+  },
+  {
+   "word": "823.",
+   "start": 107.02,
+   "end": 108.04
+  },
+  {
+   "word": "You",
+   "start": 108.14,
+   "end": 108.26
+  },
+  {
+   "word": "bought",
+   "start": 108.26,
+   "end": 108.42
+  },
+  {
+   "word": "two",
+   "start": 108.42,
+   "end": 108.64
+  },
+  {
+   "word": "lots",
+   "start": 108.64,
+   "end": 108.84
+  },
+  {
+   "word": "today.",
+   "start": 108.84,
+   "end": 109.6
+  },
+  {
+   "word": "Tomorrow's",
+   "start": 109.66,
+   "end": 109.98
+  },
+  {
+   "word": "lots",
+   "start": 109.98,
+   "end": 110.16
+  },
+  {
+   "word": "open",
+   "start": 110.16,
+   "end": 110.38
+  },
+  {
+   "word": "at",
+   "start": 110.38,
+   "end": 110.5
+  },
+  {
+   "word": "9",
+   "start": 110.5,
+   "end": 110.7
+  },
+  {
+   "word": "Eastern.",
+   "start": 110.7,
+   "end": 110.96
+  },
+  {
+   "word": "Goodbye.",
+   "start": 111.64,
+   "end": 112.3
+  }
+ ],
+ "segments": null,
+ "x_groq": {
+  "id": "req_01m92syjsqee684rxtts9gmx19"
+ }
+}

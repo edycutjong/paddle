@@ -1,0 +1,41 @@
+{
+ "callSid": "CA9124d275bb94300a535e8dc4ee7708c3",
+ "recording_t0_server_wall_s": 1796464181.173439,
+ "fit": {
+  "agentSpeaking_on": 25,
+  "matched_80ms": 24,
+  "resid_ms_p50": 7.2,
+  "resid_ms_p90": 76.1,
+  "agent_threshold_db": -30.4,
+  "caller_threshold_db": -50
+ },
+ "method": "Recording t=0 on the server clock: agentSpeaking:on rows vs energy onsets on the auctioneer channel (same method as METHOD.md).",
+ "interrupts_on_recording_clock": [
+  {
+   "recording_s": 30.61,
+   "utteranceUntilInterrupt": "Now at three twenty",
+   "durationUntilInterruptMs": 688
+  },
+  {
+   "recording_s": 50.85,
+   "utteranceUntilInterrupt": "Now at six fifty, who will ",
+   "durationUntilInterruptMs": 1496
+  },
+  {
+   "recording_s": 56.68,
+   "utteranceUntilInterrupt": "Now at six ",
+   "durationUntilInterruptMs": 618
+  },
+  {
+   "recording_s": 76.9,
+   "utteranceUntilInterrupt": "",
+   "durationUntilInterruptMs": 15
+  },
+  {
+   "recording_s": 83.02,
+   "utteranceUntilInterrupt": "Now at four sixty, who will take",
+   "durationUntilInterruptMs": 1409
+  }
+ ],
+ "note": "recording_s = server wall time (session.json rows[].wall) minus recording_t0_server_wall_s."
+}

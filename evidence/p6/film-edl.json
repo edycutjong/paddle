@@ -1,0 +1,140 @@
+{
+ "film": "Paddle demo video, 2:50 (the YouTube link goes into the README at upload)",
+ "fps": 30,
+ "total_s": 170.541,
+ "callSid": "CA9124d275bb94300a535e8dc4ee7708c3",
+ "scenes": [
+  {
+   "scene": "cold",
+   "film_start_s": 0.0,
+   "film_dur_s": 9.35,
+   "kind": "footage",
+   "page": "/",
+   "recording_s": [
+    25.6,
+    34.95
+   ],
+   "speed": "1x"
+  },
+  {
+   "scene": "title",
+   "film_start_s": 9.35,
+   "film_dur_s": 14.15,
+   "kind": "title",
+   "note": "narrated graphics, no call audio"
+  },
+  {
+   "scene": "who",
+   "film_start_s": 23.5,
+   "film_dur_s": 7.938,
+   "kind": "hold",
+   "page": "/judge",
+   "frozen_frame_at_recording_s": -3.0,
+   "note": "still frame under narration"
+  },
+  {
+   "scene": "start",
+   "film_start_s": 31.438,
+   "film_dur_s": 11.4,
+   "kind": "footage",
+   "page": "/judge",
+   "recording_s": [
+    -1.6,
+    9.8
+   ],
+   "speed": "1x"
+  },
+  {
+   "scene": "lot2intro",
+   "film_start_s": 42.838,
+   "film_dur_s": 5.887,
+   "kind": "hold",
+   "page": "/",
+   "frozen_frame_at_recording_s": 35.0,
+   "note": "still frame under narration"
+  },
+  {
+   "scene": "lot2",
+   "film_start_s": 48.725,
+   "film_dur_s": 28.1,
+   "kind": "footage",
+   "page": "/",
+   "recording_s": [
+    35.0,
+    63.1
+   ],
+   "speed": "1x"
+  },
+  {
+   "scene": "lot3intro",
+   "film_start_s": 76.825,
+   "film_dur_s": 2.633,
+   "kind": "hold",
+   "page": "/",
+   "frozen_frame_at_recording_s": 74.5,
+   "note": "still frame under narration"
+  },
+  {
+   "scene": "lot3a",
+   "film_start_s": 79.458,
+   "film_dur_s": 6.75,
+   "kind": "footage",
+   "page": "/",
+   "recording_s": [
+    74.5,
+    81.25
+   ],
+   "speed": "1x"
+  },
+  {
+   "scene": "lot3b",
+   "film_start_s": 86.208,
+   "film_dur_s": 8.35,
+   "kind": "footage",
+   "page": "/",
+   "recording_s": [
+    81.25,
+    89.6
+   ],
+   "speed": "1x"
+  },
+  {
+   "scene": "lot3c",
+   "film_start_s": 94.558,
+   "film_dur_s": 7.65,
+   "kind": "footage",
+   "page": "/",
+   "recording_s": [
+    97.2,
+    104.85
+   ],
+   "speed": "1x",
+   "time_cut": {
+    "from_recording_s": 89.6,
+    "to_recording_s": 97.2,
+    "skipped_s": 7.6
+   }
+  },
+  {
+   "scene": "how",
+   "film_start_s": 102.208,
+   "film_dur_s": 34.522,
+   "kind": "how",
+   "note": "narrated graphics, no call audio"
+  },
+  {
+   "scene": "evidence",
+   "film_start_s": 136.73,
+   "film_dur_s": 24.352,
+   "kind": "evidence",
+   "note": "narrated graphics, no call audio"
+  },
+  {
+   "scene": "close",
+   "film_start_s": 161.082,
+   "film_dur_s": 9.459,
+   "kind": "close",
+   "note": "narrated graphics, no call audio"
+  }
+ ]
+}
