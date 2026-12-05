@@ -1,0 +1,17 @@
+{
+ "name": "D4-talk-from-start",
+ "params": {
+  "catalogue": "demo",
+  "cap": "150"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "round",
+   "after": 0,
+   "do": "talk70",
+   "note": "item 13d edge (round 2 QA): ~72 s of talk from the round start, so the opening price is cut before any price is heard; after a ceiling the opening price must be uncuttable and the lot must still end"
+  }
+ ],
+ "maxMs": 180000
+}

@@ -264,6 +264,16 @@ test('real call D2: speech that cuts every phrase at 0 ms still ends the lot; th
   assert.equal(h.outcomes[0]?.outcome, 'sold_room', 'the lot ends in a room sale despite speech that never stops');
 });
 
+test('real call D3 lot 2: speech from the round start; after a ceiling the opening price is uncuttable', async () => {
+  const h = harness({ rooms: [100, 100, 100] });
+  await h.toClock(); // 300 sent
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' });
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: '', durationUntilInterruptMs: 0 }); // cut before any price played
+  h.timers.advance(TIMING.frozenCeilingMs + 1);
+  const sent = h.out.filter(m => m.type === 'text').at(-1)!;
+  assert.equal(sent.token, clockPhrase(300)); assert.equal(sent.interruptible, false, 'the opening price cannot be cut again');
+});
+
 test('a bid after an uncuttable step phrase played pays that step price, never the higher frozen one', async () => {
   const h = harness();
   await h.toClock(); h.step(1); // 300 played, 260 sent

@@ -261,15 +261,15 @@ export class Session {
   }
 
   // ---------------------------------------------------------------- the clock
-  private startClock() {
+  private startClock(uncuttable = false) {
     const r = this.r!;
     this.state = 'clock';
     r.idx = 0;
-    this.d.log.add('clock-start', { round: r.k, start: r.plan.ladder[0] });
-    this.tick();
+    this.d.log.add('clock-start', { round: r.k, start: r.plan.ladder[0], uncuttable });
+    this.tick(uncuttable);
   }
 
-  private tick() {
+  private tick(uncuttable = false) {
     const r = this.r!;
     if (this.state !== 'clock' || r.done) return;
     const next = r.plan.ladder[r.idx];
@@ -279,7 +279,7 @@ export class Session {
       return;
     }
     r.idx++;
-    this.say(clockPhrase(next), { price: next, kind: 'clock', gate: true });
+    this.say(clockPhrase(next), { price: next, kind: 'clock', gate: true, interruptible: !uncuttable });
   }
 
   private resumeAt(x: number | null, line: (x: number) => string, interruptible = true) {
@@ -459,7 +459,9 @@ export class Session {
     if (this.state !== 'frozen' && this.state !== 'answer') return;
     const r = this.r!;
     this.d.log.add('no-bid', { why, price: r.frozenPrice });
-    if (r.frozenPrice === null) { this.clearWait(); return this.startClock(); }
+    // No price heard yet (speech from the round's start). After a ceiling the opening price is uncuttable too, or
+    // speech that never stops cuts it at 0 ms every 6 s (P1b real call D3 lot 2: 58 s with no price heard).
+    if (r.frozenPrice === null) { this.clearWait(); return this.startClock(why === 'ceiling'); }
     const first = !this.noBidSaid; this.noBidSaid = true;
     if (why === 'ceiling') {
       // Step from the lowest price heard in full: an uncuttable step phrase may have played after the freeze.
