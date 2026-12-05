@@ -105,9 +105,9 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 | ConversationRelay feature | How Paddle uses it | Code |
 |---|---|---|
 | `<ConversationRelay>` TwiML + WebSocket | `/voice` answers with signed-webhook validation; `/relay` validates the handshake too | `src/twiml.ts`, `src/signature.ts`, `src/relay.ts` |
-| Text tokens with `interruptible` / `preemptible` | each price is one `text` token, interruptible except the step phrase that restarts the clock after a non-bid sound froze it; the outcome and close lines are not interruptible | `src/session.ts` (`say`) |
+| Text tokens with `interruptible` / `preemptible` | each price is one `text` token, interruptible except the phrase that restarts the clock after a non-bid sound froze it (the next step down, or the opening price if none had played); the outcome and close lines are not interruptible | `src/session.ts` (`say`) |
 | `interrupt` → `utteranceUntilInterrupt`, `durationUntilInterruptMs` | the heard-price resolver | `src/heard.ts` |
-| `tokensPlayed` / `speaker-events` | the clock sends the next price once `tokensPlayed` reports the previous one played (a logged `pace-fallback` timer covers a missing report), and a bid is charged the price that actually played | `src/session.ts` |
+| `tokensPlayed` / `speaker-events` | the clock sends the next price once `tokensPlayed` reports the previous one played (a logged `pace-fallback` timer covers a missing report), and a bid is charged the price that actually played (a bid with no interrupt, such as a key press before `tokensPlayed` reports, uses a timing estimate) | `src/session.ts` |
 | `interruptSensitivity`, `hints`, `partialPrompts`, `reportInputDuringAgentSpeech` | "mine" is caught while the agent is speaking | `src/twiml.ts` (`relayAttributes`) |
 | `dtmfDetection` | any keypad key is a bid once the clock is running | `src/session.ts`, `src/bid.ts` |
 | `turnDetection`, `speechTimeout`, `includeInPrompt: turn-state` | turn handling for questions to the auctioneer | `src/twiml.ts` |
@@ -150,7 +150,7 @@ Read the stop latency as it is: half a second between the caller's first sound a
 
 ### Honest limits (9)
 
-1. Every accuracy and latency figure uses synthetic voices over the Voice SDK path: **no PSTN hop and no human voice**. Twilio blocks the account from dialling its own number (error 21216, captured in `evidence/p4/self-dial-21216.json`), so the number itself has not been exercised end to end by this project; the same `/voice` webhook was exercised through browser calls.
+1. Every accuracy and latency figure uses synthetic voices over the Voice SDK path: **no PSTN hop and no human voice**. A REST call from the account's number to itself was rejected with error 21216 (captured in `evidence/p4/self-dial-21216.json`), so the number itself has not been exercised end to end by this project; the same `/voice` webhook was exercised through browser calls.
 2. Heard-price truth is Whisper's transcript, not a human listener's.
 3. The false-SOLD bound is 0 / 33 with an upper 95 % bound of 10.4 %, on the final matcher only. It is not a claim of zero.
 4. 32 calls on eight releases while defects found on them were fixed; the per-release split is in `evidence/p1b/report.json`.
@@ -198,7 +198,7 @@ python3 scripts/bench.py   # recompute evidence/summary.json from the committed 
 npm run ci          # npm audit (prod deps, high) + typecheck + tests
 ```
 
-The workflows under [`.github/workflows/`](.github/workflows) run once the repository is public (they are dormant while it is private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks scan of all 75 commits found no leaks. These have not yet run on GitHub.
+The workflows under [`.github/workflows/`](.github/workflows) run once the repository is public (they are dormant while it is private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks scan of the full history (86 commits, up to e4fac26) found no leaks. These have not yet run on GitHub.
 
 ## 📁 Project Structure
 

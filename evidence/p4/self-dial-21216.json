@@ -1,5 +1,5 @@
 {
- "what": "Twilio REST API: create a call from the project's own number to itself (POST /2010-04-01/Accounts/AC\u2026/Calls.json, From=+14058644630, To=+14058644630, Twiml=<Response><Hangup/></Response>). This is why every measured call uses the Voice JS SDK browser path instead of a scripted phone call.",
+ "what": "Twilio REST API: create a call from the project's own number to itself (POST /2010-04-01/Accounts/AC\u2026/Calls.json, From=+14058644630, To=+14058644630, Twiml=<Response><Hangup/></Response>). The same rejection was first hit while setting up the test rig, before the measured calls, which is why every measured call uses the Voice JS SDK browser path instead of a scripted phone call; this file is a re-capture.",
  "when_utc": "2026-12-05T07:42:57Z",
  "http_status": 400,
  "response": {
