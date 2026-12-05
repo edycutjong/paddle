@@ -450,6 +450,18 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     l.log.add('recording-start', { ok: r.ok, sid: r.sid ?? null, attempts: scrub(r.attempts) });
   }
 
+  /** The hard-cap breaker: any call older than the guard's ceiling is ended, whatever the session thinks it is doing. */
+  function sweep(nowMs = Date.now()) {
+    for (const [sid, l] of live) {
+      if (!l.session || nowMs - l.meta.startedAt <= guard.cfg.callHardCapMs) continue;
+      l.log.add('cost-breaker', { ageMs: nowMs - l.meta.startedAt });
+      store.endCall(sid, 'cost-breaker');
+      try { l.session.dispose(); } catch { /* already gone */ }
+      try { l.out.ws?.close(1008, 'cap'); } catch { /* already gone */ }
+      live.delete(sid); bus.close(sid);
+    }
+  }
+
   /** Background guard work: the Twilio balance floor (every 10 min) and the per-call hard-cap sweep (every 15 s). */
   function startWatchers() {
     const readBalance = deps.balance ?? (() => fetchBalance(cfg.accountSid, cfg.apiKeySid || cfg.accountSid, cfg.apiKeySid ? cfg.apiKeySecret : cfg.authToken));
@@ -465,21 +477,12 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     };
     void checkBalance();
     const t1 = setInterval(() => void checkBalance(), 10 * 60_000);
-    const t2 = setInterval(() => {
-      for (const [sid, l] of live) {
-        if (!l.session || Date.now() - l.meta.startedAt <= guard.cfg.callHardCapMs) continue;
-        l.log.add('cost-breaker', { ageMs: Date.now() - l.meta.startedAt });
-        store.endCall(sid, 'cost-breaker');
-        try { l.session.dispose(); } catch { /* already gone */ }
-        try { l.out.ws?.close(1008, 'cap'); } catch { /* already gone */ }
-        live.delete(sid); bus.close(sid);
-      }
-    }, 15_000);
+    const t2 = setInterval(sweep, 15_000);
     t1.unref(); t2.unref();
     return () => { clearInterval(t1); clearInterval(t2); };
   }
 
-  return { server, live, store, bus, guard, startWatchers };
+  return { server, live, store, bus, guard, startWatchers, sweep };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

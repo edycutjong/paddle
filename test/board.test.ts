@@ -83,7 +83,7 @@ const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'paddle-board-'));
 const cfg: Config = { port: 0, publicBaseUrl: 'https://paddle.example', accountSid: 'AC' + '1'.repeat(32), authToken: 'tok', apiKeySid: 'SK' + '1'.repeat(32),
   apiKeySecret: 'secret', adminToken: 'admin-secret', benchIdentity: 'paddle-bench', dataDir, houseClosed: false, insecureSkipSignature: true,
   paddleSecret: 'test-secret', demoCallers: [], appDataDir: appData, publicPhone: '+14055550100', twimlAppSid: 'AP' + '2'.repeat(32), guard: {} };
-const { server, guard, store, bus } = createServer(cfg, { startRecording: async () => ({ ok: true, attempts: [] }), balance: async () => 20 });
+const { server, guard, store, bus, live, sweep } = createServer(cfg, { startRecording: async () => ({ ok: true, attempts: [] }), balance: async () => 20 });
 await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
 const port = (server.address() as { port: number }).port;
 const local = `http://127.0.0.1:${port}`;
@@ -197,6 +197,19 @@ test('cost breaker: a socket sending more than 400 messages in 10 s is closed wi
     ws.on('close', c => resolve(c)); ws.on('error', reject);
   });
   assert.equal(code, 1008);
+});
+
+test('cost breaker: a call older than the hard cap is ended by the sweep, whatever the session is doing', async () => {
+  store.db.exec("UPDATE calls SET ended_at = started_at WHERE ended_at IS NULL"); // earlier tests left calls open
+  const sid = 'CA' + 'b'.repeat(32);
+  await voice('client:b' + '1'.repeat(24), sid);
+  const l = live.get(sid)!;
+  let disposed = false;
+  l.session = { dispose: () => { disposed = true; } } as never;
+  sweep(Date.now() + 100_000); assert.equal(live.has(sid), true, 'inside the ceiling it is left alone');
+  sweep(Date.now() + 300_000);
+  assert.equal(live.has(sid), false); assert.equal(disposed, true);
+  assert.equal((store.db.prepare('SELECT end_reason FROM calls WHERE call_sid = ?').get(sid) as { end_reason: string }).end_reason, 'cost-breaker');
 });
 
 test('SSE over HTTP: /events streams a ready frame, rejects a bad filter, and the line count stays bounded', async () => {
