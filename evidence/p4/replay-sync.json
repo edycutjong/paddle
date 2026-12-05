@@ -1,0 +1,35 @@
+{
+  "what": "How /about places the server session log of call …e69d1e on the clip of its recording. For each of the four clock phrases that played, offset = server send time minus the start of the word \"Now\" in Whisper's transcript of the agent channel. The page uses the mean offset; max_deviation_s is the largest difference from it. The offset absorbs the delay between the server sending a phrase and its audio starting (not measured separately here), so an event the server RECEIVED, such as the interrupt, is drawn later than it happened relative to the audio by about that delay. Differences between server times (131 ms from the 140 send to the interrupt) do not depend on the offset.",
+  "sources": [
+    "evidence/p1b/calls/A-core/session.json",
+    "evidence/p1b/calls/A-core/whisper-agent.json"
+  ],
+  "phrases": [
+    {
+      "price": 300,
+      "server_send_s": 193.325,
+      "whisper_now_start_s": 24.9,
+      "offset_s": 168.4248
+    },
+    {
+      "price": 260,
+      "server_send_s": 195.484,
+      "whisper_now_start_s": 27.04,
+      "offset_s": 168.444
+    },
+    {
+      "price": 220,
+      "server_send_s": 197.644,
+      "whisper_now_start_s": 29.28,
+      "offset_s": 168.364
+    },
+    {
+      "price": 180,
+      "server_send_s": 199.744,
+      "whisper_now_start_s": 31.34,
+      "offset_s": 168.4042
+    }
+  ],
+  "offset_mean_s": 168.4093,
+  "max_deviation_s": 0.0453
+}

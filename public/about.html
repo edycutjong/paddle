@@ -379,7 +379,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
     <div class="copy">
       <p class="eyebrow">Twilio Voice AI Hackathon · Track 2<span class="ey-npc"> · the voice-first NPC</span></p>
       <h1>The auctioneer that wants you to <em>interrupt.</em></h1>
-      <p class="sub dek">Call in, hear the price fall, and say <i>mine</i> or press any key.</p>
+      <p class="sub dek">Call from your browser, hear the price fall, and say <i>mine</i> or press any key.</p>
       <p class="sub">ConversationRelay reports how much of the price had played when you cut in, and the server, not the model, sells at the last price you fully heard. <b>32 recorded test calls, Whisper-checked: 69 of 69 hammers right</b> (68 exact, 1 tie to the caller), <b>0 overcharges</b>.</p>
       <div class="ctas">
         <a class="btn" href="https://github.com/edycutjong/paddle"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
@@ -556,7 +556,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
     </div>
     <div class="qa">
       <details><summary>Can I dial the number from a phone?</summary><p>It is wired to the same <code>/voice</code> webhook as the browser button, but a self-dial from this account was rejected (Twilio error 21216), so the handset path is untested. The browser button is the tested path.</p></details>
-      <details><summary>What if I cough, or say “uh-huh”?</summary><p>On the final matcher, 0 of 33 synthetic non-bid clips caused a SOLD; one was a cough, one an “uh-huh”. The 95 % upper bound is 10.4 %: not a claim of zero.</p></details>
+      <details><summary>What if I cough, or say “uh-huh”?</summary><p>On the final matcher, 0 of 33 synthetic non-bid clips caused a SOLD; one was a cough, one an “uh-huh”. The Wilson 95 % upper bound is 10.4 %: not a claim of zero.</p></details>
       <details><summary>Who else is bidding?</summary><p>The room. If nobody cuts in before the clock reaches the room's reserve, the room takes the lot. The room bidders are characters.</p></details>
       <details><summary>Is it real money?</summary><p>No. Estimates are game values and the lots are objects from The Met's Open Access collection (CC0).</p></details>
       <details><summary>How were the numbers measured?</summary><p>32 recorded test calls on the deployed server, with synthetic caller voices, not people on phones. Ground truth is Whisper's transcript of the auctioneer's recorded channel. <a href="/evidence">Method and every table</a>.</p></details>
