@@ -263,6 +263,18 @@ test('exactly once: a second "mine" and a keypad press after the sale are ignore
   assert.equal(h.outcomes.length, 1);
 });
 
+test('leave: "no" or silence after the question resumes the clock at the frozen price', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1);
+  h.llm.script['I have to go.'] = ['leave', ''];
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty, who will take it', durationUntilInterruptMs: 1500 });
+  h.msg({ type: 'prompt', voicePrompt: 'I have to go.', last: true, turnState: 'end' });
+  await flush(); h.played();
+  h.timers.advance(TIMING.noBidMs + 1);
+  assert.equal(h.lastText(), LINES.noBid(260, true));
+  assert.equal(h.outcomes.length, 0);
+});
+
 test('leave: the first "I have to go" asks; only a "yes" closes the call', async () => {
   const h = harness();
   await h.toClock(); h.step(1);
@@ -271,6 +283,9 @@ test('leave: the first "I have to go" asks; only a "yes" closes the call', async
   h.msg({ type: 'prompt', voicePrompt: 'I have to go.', last: true, turnState: 'end' });
   await flush();
   assert.equal(h.lastText(), LINES.leaveAsk);
+  h.timers.advance(2500); // the question is still playing: no "No bid heard" may cut in (real call E)
+  assert.equal(h.lastText(), LINES.leaveAsk);
+  h.played(); h.timers.advance(600);
   h.msg({ type: 'prompt', voicePrompt: 'Yes.', last: true, turnState: 'end' });
   assert.match(h.lastText(), /^That's the saleroom for today, paddle two fourteen\./);
 });

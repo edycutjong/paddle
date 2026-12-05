@@ -131,6 +131,8 @@ export class Session {
   /** When the audio already queued at ConversationRelay should have finished (estimate; reset on interrupt). */
   private audioFreeAt = 0;
   private noBidSaid = false;
+  /** Hold the no-bid window while a question to the caller is still playing. */
+  private quietHold = false;
   private leaveAsked = false;
   private capHit = false;
   private wonThisCall = 0;
@@ -235,6 +237,11 @@ export class Session {
       case 'hammer': return this.gavel();
       case 'room': return this.later(() => this.startLot((this.r?.k ?? 0) + 1), 600);
       case 'close': return this.end();
+      case 'leave-ask':
+        this.quietHold = false;
+        if (this.state !== 'frozen') return;
+        this.ceilingTimer = this.later(() => this.noBid('ceiling'), this.t.frozenCeilingMs);
+        return this.armQuiet();
     }
   }
 
@@ -369,11 +376,12 @@ export class Session {
 
   private armQuiet() {
     this.cancel(this.quietTimer); this.quietTimer = null;
-    if (this.state !== 'frozen' || this.speechInProgress() || this.candidateTimer) return;
+    if (this.quietHold || this.state !== 'frozen' || this.speechInProgress() || this.candidateTimer) return;
     this.quietTimer = this.later(() => { this.quietTimer = null; this.noBid('quiet'); }, this.t.noBidMs);
   }
 
   private clearWait() {
+    this.quietHold = false;
     for (const h of [this.quietTimer, this.ceilingTimer, this.candidateTimer, this.waitTimer]) this.cancel(h);
     this.quietTimer = this.ceilingTimer = this.candidateTimer = this.waitTimer = null;
   }
@@ -530,10 +538,12 @@ export class Session {
       if (res.intent === 'leave') {
         this.leaveAsked = true;
         this.state = 'frozen';
-        this.say(LINES.leaveAsk, { kind: 'leave-ask' });
-        this.cancel(this.ceilingTimer);
-        this.ceilingTimer = this.later(() => this.noBid('ceiling'), this.t.frozenCeilingMs);
-        return this.armQuiet();
+        // The reply window opens when the question has PLAYED (real call E: the 1.2 s timer ran from the send and
+        // "No bid heard" cut in before the caller could answer).
+        this.quietHold = true;
+        this.say(LINES.leaveAsk, { kind: 'leave-ask', gate: true });
+        this.cancel(this.ceilingTimer); this.ceilingTimer = null;
+        return;
       }
       if (res.intent === 'dispute' && this.lastSale?.heardText) {
         this.say(`The house log shows the clock had said: ${this.lastSale.heardText}. `, { kind: 'evidence' });
