@@ -14,7 +14,7 @@ const cfg: Config = { port: 0, publicBaseUrl: 'https://paddle.example', accountS
   apiKeySid: '', apiKeySecret: '', adminToken: 'admin-secret', benchIdentity: 'paddle-bench', dataDir, houseClosed: false,
   insecureSkipSignature: false, paddleSecret: 'test-secret', demoCallers: [], appDataDir: new URL('../data', import.meta.url).pathname };
 const recordingCalls: string[] = [];
-const { server } = createServer(cfg, { startRecording: async (_a, callSid) => { recordingCalls.push(callSid); return { ok: true, sid: 'RE' + '0'.repeat(32), attempts: [{ atMs: 0, status: 201 }] }; } });
+const { server, live } = createServer(cfg, { startRecording: async (_a, callSid) => { recordingCalls.push(callSid); return { ok: true, sid: 'RE' + '0'.repeat(32), attempts: [{ atMs: 0, status: 201 }] }; } });
 await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
 const port = (server.address() as { port: number }).port;
 const local = `http://127.0.0.1:${port}`;
@@ -85,4 +85,21 @@ test('a signed handshake opens a session; setup is logged and the admin API serv
 test('/healthz', async () => {
   const j = await (await fetch(`${local}/healthz`)).json() as { ok: boolean; relay: string };
   assert.equal(j.ok, true); assert.equal(j.relay, 'wss://paddle.example/relay');
+});
+
+test('a status callback after the call ended is logged to its file without re-creating a live entry', async () => {
+  const sid = 'CA' + '7'.repeat(32);
+  const params = { CallSid: sid, RecordingStatus: 'completed' };
+  const r = await postForm('/recording-status', params, sign('tok', 'https://paddle.example/recording-status', params));
+  assert.equal(r.status, 204);
+  assert.equal(live.has(sid), false, 'nothing would ever delete it');
+  await new Promise(res => setTimeout(res, 50));
+  assert.match(fs.readFileSync(path.join(dataDir, 'sessions', `${sid}.jsonl`), 'utf8'), /recording-status/);
+});
+
+test('the house log keeps at most 500 rows in memory however many unsigned requests arrive', async () => {
+  for (let i = 0; i < 520; i++) await postForm('/voice', { CallSid: CALL });
+  const h = await (await fetch(local + '/admin/house', { headers: { authorization: 'Bearer admin-secret' } })).json() as { dropped: number; rows: unknown[] };
+  assert.equal(h.rows.length, 500);
+  assert.ok(h.dropped >= 20);
 });

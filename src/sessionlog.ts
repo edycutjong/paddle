@@ -32,8 +32,14 @@ export class SessionLog {
   readonly rows: LogRow[] = [];
   private file: string | null;
   readonly callSid: string;
-  constructor(dir: string | null, callSid: string) {
+  /** Rows kept in memory (the file, when there is one, keeps them all). The house log is fed by unsigned requests,
+   *  so it must not grow without bound on a 256 MB machine. */
+  private readonly maxRows: number;
+  /** Rows dropped from memory by the cap. */
+  dropped = 0;
+  constructor(dir: string | null, callSid: string, maxRows = Infinity) {
     this.callSid = callSid;
+    this.maxRows = maxRows;
     this.file = null;
     if (dir && /^CA[0-9a-f]{32}$/.test(callSid)) {
       fs.mkdirSync(dir, { recursive: true });
@@ -43,6 +49,7 @@ export class SessionLog {
   add(k: string, o: Record<string, unknown> = {}): LogRow {
     const row: LogRow = { ...stamp(), k, ...scrub(o) };
     this.rows.push(row);
+    if (this.rows.length > this.maxRows) { this.rows.shift(); this.dropped++; }
     if (this.file) fs.appendFile(this.file, JSON.stringify(row) + '\n', () => {});
     return row;
   }

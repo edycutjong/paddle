@@ -41,7 +41,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     ? providersFromEnv().map(p => ({ ...p, key: 'invalid-key-for-the-llm-down-test' })) : providersFromEnv()));
   const gavelFile = new URL('../public/audio/gavel.mp3', import.meta.url).pathname;
   const live = new Map<string, Live>();
-  const houseLog = new SessionLog(null, 'house');
+  const houseLog = new SessionLog(null, 'house', 500);
   const started = Date.now();
 
   function liveFor(callSid: string): Live {
@@ -52,6 +52,9 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
     }
     return l;
   }
+  /** Status callbacks (recording, call status, connect action) often arrive after the call's entry was disposed: log them
+   *  to the call's file without re-creating a live entry that nothing would ever delete. */
+  const logFor = (callSid: string): SessionLog => live.get(callSid)?.log ?? new SessionLog(sessionsDir, callSid);
 
   function readBody(req: http.IncomingMessage, limit = 64 * 1024): Promise<string> {
     return new Promise((resolve, reject) => {
@@ -105,6 +108,8 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
         const profile: Profile = isBench && isProfile(p.profile) ? p.profile : 'baseline';
         const mode = isBench && p.script === 'probe' ? 'probe' : 'public';
         const l = p.CallSid ? liveFor(p.CallSid) : null;
+        // A caller who hangs up before ConversationRelay connects never opens the socket: drop the entry after a minute.
+        if (l && !l.session && !l.disposeTimer) l.disposeTimer = setTimeout(() => { if (!l.session) live.delete(l.log.callSid); }, 60000);
         l?.log.add('http-voice', { from, callStatus: p.CallStatus, direction: p.Direction, profile, mode });
         if (cfg.houseClosed) return send(res, 200, 'text/xml', sayHangupTwiml(CLOSED_LINE));
         // Paddle identity: HMAC of the caller (E.164 or client id). The raw number never reaches the database.
@@ -121,7 +126,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
       if (req.method === 'POST' && (u.pathname === '/connect-action' || u.pathname === '/recording-status' || u.pathname === '/call-status')) {
         const p = await twilioForm(req, res, pq); if (!p) return;
         const k = u.pathname.slice(1);
-        if (p.CallSid) liveFor(p.CallSid).log.add(k, { params: p });
+        if (p.CallSid) logFor(p.CallSid).add(k, { params: p });
         if (k === 'connect-action' && p.CallSid) {
           let reason = 'connect-action';
           try { reason = (JSON.parse(p.HandoffData || '{}') as { reason?: string }).reason || reason; } catch { /* not JSON */ }
@@ -145,7 +150,7 @@ export function createServer(cfg: Config, deps: ServerDeps = { startRecording: s
           const rows = live.get(sid)?.log.rows ?? readSessionFile(sessionsDir, sid);
           return rows ? json(res, 200, { callSid: sid, rows }) : json(res, 404, { error: 'not found' });
         }
-        if (u.pathname === '/admin/house') return json(res, 200, houseLog.rows);
+        if (u.pathname === '/admin/house') return json(res, 200, { dropped: houseLog.dropped, rows: houseLog.rows });
       }
       json(res, 404, { error: 'not found' });
     } catch (e) {
