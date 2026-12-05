@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>paddle bench caller</title><body><script src="/twilio.min.js"></script><script>
+// Headless bench caller: the "microphone" is a WebAudio stream that plays a pre-mixed track at known offsets.
+window.L = []; const log = (...a) => window.L.push([performance.now(), ...a]);
+let ctx, dest, buf, call;
+const realGUM = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+navigator.mediaDevices.getUserMedia = async c => (c && c.audio ? dest.stream : realGUM(c));
+window.init = async (token, wavUrl, params) => {
+  ctx = new AudioContext({ sampleRate: 48000 }); dest = ctx.createMediaStreamDestination();
+  if (wavUrl) buf = await ctx.decodeAudioData(await (await fetch(wavUrl)).arrayBuffer());
+  await ctx.resume();
+  const device = new Twilio.Device(token, { codecPreferences: ['pcmu', 'opus'], edge: 'ashburn', logLevel: 'error' });
+  device.on('error', e => log('device-error', String(e.code || ''), String(e.message || e)));
+  call = await device.connect({ params });
+  call.on('accept', () => { window.callSid = call.parameters.CallSid; log('accept'); window.accepted = true; });
+  call.on('disconnect', () => { log('disconnect'); window.done = true; });
+  call.on('error', e => log('call-error', String(e.code || ''), String(e.message || e)));
+};
+// go(): send the sync digit and start the track in the same instant; digits[] = [[msAfterGo, digit], ...]
+window.go = digits => {
+  const t0 = performance.now(); call.sendDigits('9'); log('go');
+  if (buf) { const src = ctx.createBufferSource(); src.buffer = buf; src.connect(dest); src.start(); }
+  for (const [ms, d] of digits || []) setTimeout(() => { call.sendDigits(d); log('digit', d, performance.now() - t0); }, ms);
+  return t0;
+};
+window.hangup = () => { try { call.disconnect(); } catch (e) {} };
+</script>

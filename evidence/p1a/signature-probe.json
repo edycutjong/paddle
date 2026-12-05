@@ -1,0 +1,27 @@
+{
+ "probe": "signature",
+ "base": "https://paddle-saleroom.fly.dev",
+ "at": "2026-12-05T00:03:33.278Z",
+ "cases": {
+  "voice_unsigned": {
+   "status": 403,
+   "conversationRelay": false
+  },
+  "voice_forged": {
+   "status": 403,
+   "conversationRelay": false
+  },
+  "voice_signed_for_internal_http_url": {
+   "status": 403,
+   "conversationRelay": false
+  },
+  "voice_signed_for_public_url": {
+   "status": 200,
+   "conversationRelay": true
+  },
+  "relay_unsigned": 403,
+  "relay_forged": 403,
+  "relay_signed_wss": 101
+ },
+ "pass": true
+}
