@@ -170,7 +170,7 @@ svg.dial{display:block;width:100%;height:auto;overflow:visible}
 .term li.w-srv code{color:var(--before);font-style:normal}
 .term li.k-interrupt{background:rgba(226,65,44,.09)}
 .term li.k-interrupt .dir,.term li.k-interrupt code{color:#F59A8C}
-.term.armed li{opacity:.28}
+.term.armed li{opacity:.5}
 .term.armed li.done{opacity:1}
 .term li.now{background:rgba(244,169,60,.12)}
 .term footer{padding:10px 16px 12px;border-top:1px solid var(--rule);font:12.5px/1.5 var(--font-data);color:var(--muted)}
@@ -207,7 +207,7 @@ svg.dial{display:block;width:100%;height:auto;overflow:visible}
 .sticker strong{font:700 44px/1 var(--font-display);font-variant-numeric:lining-nums}
 .platecap{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
 .platecap .lot{font:600 12px var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--paper-soft);grid-row:span 2}
-.platecap h3{font:italic 700 34px/1.05 var(--font-display)}
+.platecap .ptitle{margin:0;font:italic 700 34px/1.05 var(--font-display)}
 .platecap p{margin:0;font-size:14.5px;color:var(--paper-soft)}
 .platecap .est .sold::before{content:"· "}
 .est{grid-column:2;font:15px var(--font-data);color:var(--ink-card)}
@@ -325,6 +325,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
   .playhead,.prog{left:0}
   .ll{font-size:10px;top:-15px}.ll .llx{display:none}
   .ey-npc{display:none}
+  .dialbox{max-width:290px}
   .term li .ts{min-height:24px;display:flex;align-items:center}
   .est .sold{display:block}.est .sold::before{content:none}
   .lotcap{flex-direction:column;gap:4px}
@@ -377,7 +378,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
     <div class="copy">
       <p class="eyebrow">Twilio Voice AI Hackathon · Track 2<span class="ey-npc"> · the voice-first NPC</span></p>
       <h1>The auctioneer that wants you to <em>interrupt.</em></h1>
-      <p class="sub">Say <i>mine</i>, or press any key once the clock runs. ConversationRelay reports how much of the price had played when you cut in, and the server, not the model, sells at the last price you fully heard. <b>32 recorded test calls: 69 of 69 hammers right</b> (68 exact, 1 tie to the caller), <b>0 overcharges</b>.</p>
+      <p class="sub">Say <i>mine</i>, or press any key once the clock runs. ConversationRelay reports how much of the price had played when you cut in, and the server, not the model, sells at the last price you fully heard. <b>32 recorded test calls, Whisper-checked: 69 of 69 hammers right</b> (68 exact, 1 tie to the caller), <b>0 overcharges</b>.</p>
       <div class="ctas">
         <a class="btn" href="https://github.com/edycutjong/paddle"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
         <a class="btn" href="/pitch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>Pitch deck</a>
@@ -433,13 +434,13 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
         <img src="/site/lot-199408.jpg" width="599" height="559" loading="lazy" alt="Lot 1: a gold pocket watch by Robert Roskell, 1820–21, from The Met's Open Access collection.">
         <div class="sticker" id="sticker" aria-hidden="true"><small>SOLD</small><strong>180</strong><small>PADDLE 835</small></div>
       </div>
-      <figcaption class="platecap"><span class="lot">Lot 1</span><h3>Pocket watch</h3><p>Robert Roskell, 1820–21 · The Metropolitan Museum of Art, Open Access (CC0)</p><span class="est">Estimate 300–500 (game value) <span class="sold">sold at 180 to paddle 835</span></span></figcaption>
+      <figcaption class="platecap"><span class="lot">Lot 1</span><p class="ptitle">Pocket watch</p><p>Robert Roskell, 1820–21 · The Metropolitan Museum of Art, Open Access (CC0)</p><span class="est">Estimate 300–500 (game value) <span class="sold">sold at 180 to paddle 835</span></span></figcaption>
     </figure>
     <div>
       <p class="eyebrow" id="rules">House rules · how a lot sells</p>
       <h2>You pay for what you <em>heard.</em> Not for what was sent.</h2>
       <ol class="steps">
-        <li><span>Call. The auctioneer reads the lot's catalogue card: <b>three Met Open Access lots a day</b>.</span></li>
+        <li><span>Call. The auctioneer reads the lot's catalogue card: <b>three Met lots a day</b>.</span></li>
         <li><span>The clock falls, one price per phrase: <i>“Now at one eighty, who will take it?”</i></span></li>
         <li><span>Say <b>mine</b>, or press any key once the clock is running.</span></li>
         <li><span>The server prices the sale from what had played. Cut in inside a price and the tie goes to you.</span></li>
@@ -454,7 +455,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
   <div class="wrap">
     <p class="eyebrow">The wire · the same call on the WebSocket, up to the hammer</p>
     <h2>The interrupt reached the server 131 ms after “one forty” was sent. <em>None of it had played.</em></h2>
-    <p class="lede">The caller said “mine” over the last word of “Now at one eighty, who will take it?” The server had already sent the next price, but the interrupt reported <code>durationUntilInterruptMs: 0</code>, so it charged the last price played in full: 180. “Mine” starts 0.8 s before the interrupt arrives. That gap is speech detection, and it can only lower a price: the clock only goes down.</p>
+    <p class="lede">The caller said “mine” over the last word of “Now at one eighty, who will take it?” The server had already sent the next price, but the interrupt reported <code>durationUntilInterruptMs: 0</code>, so it charged the last price played in full: 180. The dial moves when the server got the interrupt, a beat after “mine” begins. A later interrupt can only lower a price: the clock only goes down.</p>
     <div class="wiregrid">
       <div class="term" id="term">
         <header><i></i><i></i><i></i><span>wss /relay · call …e69d1e · lot 1</span></header>
@@ -463,7 +464,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
       </div>
       <div class="screens">
         <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i>&nbsp;paddle-saleroom.fly.dev · the live board</div><img src="/site/board-live.webp" width="1440" height="1000" loading="lazy" alt="The live board during a test call: the dial running at 320 with an amber trail, the heard tape of phrases, and the catalogue card for lot 1, a gilt-bronze key from The Met."></div>
-        <figcaption>The live board in a two-caller test run of the deployed build (another session, not lot 1): one clock per caller, the heard tape under the dial, the lot's card from The Met.</figcaption></figure>
+        <figcaption>The live board in a two-caller test run of the deployed build (another session, whose lot 1 was a gilt-bronze key): one clock per caller, the heard tape under the dial, the lot's card from The Met.</figcaption></figure>
         <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i>&nbsp;/judge · call from the browser</div><img src="/site/judge-sold.webp" width="1280" height="1000" loading="lazy" alt="The judge page during a browser call: the keypad, the hang-up button, and the dial stopped at 320 with the word Sold."></div>
         <figcaption>/judge in the same run: the browser call, sold at 320. Any key bids once the clock runs.</figcaption></figure>
       </div>
@@ -475,7 +476,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
   <div class="wrap">
     <div class="rgrid">
       <div class="r"><span class="big"><span data-count="69">69</span><span class="of">/69</span></span><p>sales priced right against a Whisper transcript of the recording: 68 exact, plus 1 tie billed to the caller; 0 overcharges</p><span class="src">evidence/summary.json</span></div>
-      <div class="r"><span class="big"><span>0</span><span class="of">/33</span></span><p>false SOLD on synthetic coughs, “uh-huh”, questions and room talk (final matcher; 95 % upper bound 10.4 %)</p><span class="src">evidence/summary-final-matcher.json</span></div>
+      <div class="r"><span class="big"><span>0</span><span class="of">/33</span></span><p>non-bid clips sold: questions with “mine” in them, “mind”, “hmm”, a cough, “uh-huh”, room talk (final matcher; 95 % upper bound 10.4 %)</p><span class="src">evidence/summary-final-matcher.json</span></div>
       <div class="r"><span class="big"><span data-count="530">530</span><small>ms</small></span><p>from the caller's first sound to the auctioneer going quiet, p50 over 57 bids</p><span class="src">evidence/summary.json</span></div>
       <div class="r"><span class="big"><span data-count="167">167</span><small>tests</small></span><p>with no network; 17 of them replay recorded calls offline through the state machine</p><span class="src">npm test · npm run replay</span></div>
     </div>
@@ -497,14 +498,14 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
         <div class="guard">
           <div><b>Numeral guard</b>No digits or number words (“one” as a pronoun is fine); code spells prices. <span class="no"><s>“two hundred”</s></span></div>
           <div><b>Sale guard</b>A line that matches a sale phrase is swapped for a code template. <span class="no"><s>“sold to you”</s></span></div>
-          <div><b>Card guard</b>An answer to a question must cite the lot's card, or say the card does not record it.</div>
+          <div><b>Card guard</b>Answers must cite the lot's card, or say the card does not record it.</div>
         </div>
         <div class="chips"><span class="chip">test/guard.test.ts</span><span class="chip">per-call model budget</span><span class="chip">one deadline per ask</span></div>
       </article>
       <article class="card c2">
         <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 10c-5 0-5 4-5 7s-2 7-4 7c2 0 4 4 4 7s0 7 5 7M34 10c5 0 5 4 5 7s2 7 4 7c-2 0-4 4-4 7s0 7-5 7"/><path d="M19 24h10"/></svg>
         <h3>One price, one interruptible token.</h3>
-        <p>Each price phrase is its own <code>text</code> token with <code>interruptible: true</code> (except the step phrase after a non-bid freeze). The hammer line goes out <code>interruptible: false</code>, so nothing cuts a sale in half.</p>
+        <p>Each price phrase is its own <code>text</code> token with <code>interruptible: true</code> (except the phrase that restarts the clock after a non-bid freeze). The hammer line goes out <code>interruptible: false</code>, so nothing cuts a sale in half.</p>
         <div class="chips"><span class="chip">type:"text"</span><span class="chip">interruptible</span></div>
       </article>
       <article class="card c3">
@@ -522,7 +523,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
       <article class="card c5">
         <svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 15h2M23 15h2M30 15h2M16 22h2M23 22h2M30 22h2M16 29h2M23 29h2M30 29h2M23 36h2"/></svg>
         <h3>Keys, coughs and dropped sockets.</h3>
-        <p>Any key is a bid once the clock runs. A synthetic cough is not (0/33, final matcher). If the WebSocket drops, the clock freezes and resumes at the last price heard when ConversationRelay reconnects (unit-tested).</p>
+        <p>Any key is a bid once the clock runs. Non-bid sounds are not (0 of 33 sold, final matcher). If the WebSocket drops, the clock freezes and resumes at the last price heard when ConversationRelay reconnects (unit-tested).</p>
         <div class="chips"><span class="chip">dtmfDetection</span><span class="chip">interruptSensitivity: high</span><span class="chip">applicationReconnect</span></div>
       </article>
     </div>
@@ -534,10 +535,10 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
     <div>
       <p class="eyebrow">Conditions of sale</p>
       <h2>What these numbers do <em>not</em> prove.</h2>
-      <p class="lede">Four of the README's nine honest limits, word for word. The other five are in the README.</p>
+      <p class="lede">Four of the README's nine honest limits, word for word; the other five are there too.</p>
     </div>
     <ol class="clauses">
-      <li>Every accuracy and latency figure uses synthetic voices over the Voice SDK path: <b>no PSTN hop and no human voice</b>. Twilio blocks the account from dialling its own number (error 21216, captured in <code>evidence/p4/self-dial-21216.json</code>), so the number itself has not been exercised end to end by this project; the same <code>/voice</code> webhook was exercised through browser calls.<cite>README · Honest limits 1</cite></li>
+      <li>Every accuracy and latency figure uses synthetic voices over the Voice SDK path: <b>no PSTN hop and no human voice</b>. A REST call from the account&#x27;s number to itself was rejected with error 21216 (captured in <code>evidence/p4/self-dial-21216.json</code>), so the number itself has not been exercised end to end by this project; the same <code>/voice</code> webhook was exercised through browser calls.<cite>README · Honest limits 1</cite></li>
       <li>Heard-price truth is Whisper&#x27;s transcript, not a human listener&#x27;s.<cite>README · Honest limits 2</cite></li>
       <li>The false-SOLD bound is 0 / 33 with an upper 95 % bound of 10.4 %, on the final matcher only. It is not a claim of zero.<cite>README · Honest limits 3</cite></li>
       <li>No external playtesters yet.<cite>README · Honest limits 9</cite></li>
@@ -552,12 +553,12 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
       <h2>Questions a bidder would <em>ask.</em></h2>
     </div>
     <div class="qa">
-      <details><summary>Can I dial the number from a phone?</summary><p>It is wired to the same <code>/voice</code> webhook as the browser button, but this account cannot dial its own number (Twilio error 21216), so the handset path is untested. The browser button is the tested path.</p></details>
+      <details><summary>Can I dial the number from a phone?</summary><p>It is wired to the same <code>/voice</code> webhook as the browser button, but a self-dial from this account was rejected (Twilio error 21216), so the handset path is untested. The browser button is the tested path.</p></details>
       <details><summary>What if I cough, or say “uh-huh”?</summary><p>On the final bid matcher, 0 of 33 non-bid sounds caused a SOLD. With 33 trials the 95 % upper bound is still 10.4 %: not a claim of zero.</p></details>
       <details><summary>Who else is bidding?</summary><p>The room. If nobody cuts in before the clock reaches the room's reserve, the room takes the lot. The room bidders are characters.</p></details>
       <details><summary>Is it real money?</summary><p>No. Estimates are game values and the lots are objects from The Met's Open Access collection (CC0). Your paddle keeps its record across calls from the same browser.</p></details>
       <details><summary>How were the numbers measured?</summary><p>32 recorded test calls on the deployed server, with synthetic caller voices, not people on phones. Ground truth is Whisper's transcript of the auctioneer's recorded channel. <a href="/evidence">Method and every table</a>.</p></details>
-      <details><summary>Why half a second to go quiet?</summary><p>Stop latency is p50 530 ms over 57 bids, from the caller's first sound to the end of the auctioneer's audio. We have not broken it down by stage. The price does not depend on it: it is charged from what had played.</p></details>
+      <details><summary>Why half a second to go quiet?</summary><p>p50 530 ms over 57 bids, from the caller's first sound to the end of the auctioneer's audio, not broken down by stage. The price comes from what had played, not from when you spoke.</p></details>
     </div>
   </div>
 </section>
@@ -679,7 +680,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
   function stopGhost() { if (!ghost) return; cancelAnimationFrame(ghost); ghost = 0; lanes.classList.remove('ghost'); quiet(false); }
   function runGhost() {
     const t0 = performance.now();
-    term.classList.add('armed'); lanes.classList.add('playing', 'ghost'); quiet(true);
+    lanes.classList.add('playing', 'ghost'); quiet(true);
     ps.textContent = 'silent replay of the recorded call · press for sound';
     const step = now => {
       const t = Math.min(R.clip, (now - t0) / 1000);

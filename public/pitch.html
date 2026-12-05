@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paddle">
 <meta property="og:title" content="Paddle · pitch deck">
-<meta property="og:description" content="The auctioneer that wants you to interrupt: 69/69 hammers matched Whisper’s transcript of the recording on 32 test calls.">
+<meta property="og:description" content="Interrupt the AI auctioneer, pay the last price you heard. 32 test calls: 68 of 69 hammers matched a Whisper transcript exactly; 1 tie went to the caller.">
 <meta name="author" content="edycutjong">
 <meta property="og:url" content="https://paddle-saleroom.fly.dev/pitch">
 <meta property="og:image" content="https://paddle-saleroom.fly.dev/static/og-image.png?v=p2a3">
@@ -134,7 +134,7 @@ svg.dial{display:block;width:100%;height:100%;overflow:visible}
 .br{position:absolute;top:0;font:600 21px var(--font-body);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
 .br.a{left:0;color:var(--before)}
 .br.b{left:1280px;color:var(--muted)}
-.br.c{left:870px;color:var(--after);letter-spacing:.2em}
+.br.c{left:870px;color:#F59A8C;letter-spacing:.2em}
 .src{position:absolute;left:150px;bottom:110px;font:21px var(--font-data);color:var(--muted)}
 .proofterm{position:absolute;left:150px;bottom:84px;min-width:1010px}
 .proofterm header{font-size:17px;padding:12px 22px}
@@ -152,7 +152,7 @@ svg.dial{display:block;width:100%;height:100%;overflow:visible}
 .ll{position:absolute;top:-40px;font:22px var(--font-data);color:var(--muted);white-space:nowrap;transform:translateX(5px)}
 .ll.g{font-style:italic}
 .shout{position:absolute;top:50%;font:italic 700 60px/1 var(--font-display);color:var(--before);text-shadow:0 0 26px rgba(244,169,60,.5);transform:translate(-112%,-50%);white-space:nowrap}
-.soldmark{position:absolute;bottom:-40px;font:600 20px var(--font-body);letter-spacing:.18em;color:var(--after);white-space:nowrap;transform:translateX(5px)}
+.soldmark{position:absolute;bottom:-40px;font:600 20px var(--font-body);letter-spacing:.18em;color:#F59A8C;white-space:nowrap;transform:translateX(5px)}
 .ph{position:absolute;top:-14px;bottom:56px;left:190px;width:3px;background:var(--ink);box-shadow:0 0 16px rgba(243,236,221,.7);opacity:0;pointer-events:none}
 .playing .ph{opacity:1}
 .callrow{position:absolute;left:150px;right:150px;bottom:104px;display:flex;align-items:center;gap:36px}
@@ -160,6 +160,12 @@ svg.dial{display:block;width:100%;height:100%;overflow:visible}
 .play .ic{width:38px;height:38px;border-radius:50%;background:var(--ink-card);display:grid;place-items:center}
 .play .ic svg{width:15px;height:15px;fill:var(--ink)}
 .callrow p{margin:0;font-size:22px;color:var(--muted);line-height:1.4}
+.lotcard{position:relative;margin:0 0 0 auto;display:flex;align-items:center;gap:22px;background:var(--card);color:var(--ink-card);padding:14px 30px 14px 14px;transform:rotate(-2.5deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);flex:none}
+.lotcard img{display:block;width:118px;height:118px;object-fit:cover}
+.lotcard figcaption{font:italic 700 34px/1.1 var(--font-display)}
+.lotcard b{display:block;font:600 15px var(--font-body);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#B8321F;margin-bottom:4px}
+.lotcard span{display:block;margin-top:8px;font:19px var(--font-data);font-style:normal;font-variant-ligatures:none}
+.lotcard .dot{position:absolute;top:-16px;right:-16px;width:42px;height:42px;border-radius:50%;background:var(--after);box-shadow:0 6px 16px rgba(0,0,0,.45)}
 
 /* ── 5 architecture ── */
 svg.arch{display:block;width:1620px;height:auto;margin-top:84px;overflow:visible}
@@ -383,14 +389,14 @@ document.addEventListener('DOMContentLoaded', () => {
 <div class="notes-bank" aria-hidden="true">
   <aside class="speaker-notes" data-for="1">Paddle is a phone auction on Twilio ConversationRelay. The price falls on a clock; you buy by cutting the auctioneer off. The terminal card is the real moment from lot 1 of a recorded test call: the interrupt arrives with nothing of the next price played, and the resolver charges 180, the last price heard in full.</aside>
   <aside class="speaker-notes" data-for="2">Interruption is where a voice agent is tested. When the caller cuts in, the agent must stop, know exactly what the caller heard, and act on it. Miss the first and it talks over the caller; miss the second and it bills a price it sent but the caller never heard; leave the third to a model and the price is a guess. ConversationRelay gives us the first two as interruptible tokens and the played-text reports; the third is ours, in code. An auction makes the result checkable, because the price is a number and the call is recorded.</aside>
-  <aside class="speaker-notes" data-for="3">The rule. On lot 1 the caller heard three hundred, two sixty, two twenty and one eighty in full, then said mine. The server had already sent one forty. The two wire lines are the proof: the interrupt arrived 131 milliseconds after that send with an empty utteranceUntilInterrupt, so none of one forty had played, and the resolver charged one eighty under rule A2. Ties inside a price go to the caller.</aside>
+  <aside class="speaker-notes" data-for="3">The rule. On lot 1 the caller heard three hundred, two sixty, two twenty and one eighty, and said mine over the last word of that phrase. The server had already sent one forty. The two wire lines are the proof: the interrupt arrived 131 milliseconds after that send with an empty utteranceUntilInterrupt, so none of one forty had played, and the resolver charged one eighty under rule A2. Ties inside a price go to the caller.</aside>
   <aside class="speaker-notes" data-for="4">Press P or the button to hear it: Twilio’s two-channel recording of that same call. The caller is a synthetic voice from macOS say, through the Voice JS SDK, not a person on a phone. Watch the caller lane: mine lands over the tail of who will take it, then silence where one forty would have been, then sold.</aside>
-  <aside class="speaker-notes" data-for="5">Architecture. ConversationRelay handles speech in and out and the interruption: Deepgram nova-3-general transcribes, ConversationRelay’s default voice speaks, and a Google failover for both is configured in the TwiML. Our server, one machine on Fly in Virginia, owns the clock, the heard-price resolver, the guards and the SQLite paddle record. The language model, gpt-oss-20b on Groq with a Qwen fallback, only writes patter and answers from the lot card.</aside>
-  <aside class="speaker-notes" data-for="6">Turn-taking beyond the bid. Ask a question mid-chant and the clock freezes while the answer comes from the lot’s card: p50 1.26 seconds over 15 questions. Any key is a bid once the clock is running (dtmfDetection). If the WebSocket to our server drops, ConversationRelay can reconnect (applicationReconnect) and the clock resumes at the last price the caller heard; that path is unit-tested, not yet seen on a live call. A cough or an uh-huh does not sell: 0 false sales in 33 synthetic non-bid trials on the final matcher.</aside>
-  <aside class="speaker-notes" data-for="7">Receipts, all from recorded test calls with synthetic callers on the deployed server. Every hammer price matched what Whisper’s transcript of the recording says was heard; one was a genuine tie, billed in the caller’s favour, and there were 0 overcharges. 0 false sales in 33 trials on the final matcher, which still allows a 95 % upper bound of 10.4 %. 530 ms median to go quiet; the price never depends on it.</aside>
+  <aside class="speaker-notes" data-for="5">Architecture. ConversationRelay handles speech in and out and the interruption: Deepgram nova-3-general transcribes, ConversationRelay’s default TTS provider, ElevenLabs, speaks, and a Google failover for both is configured in the TwiML. Our server, one machine on Fly in Virginia, owns the clock, the heard-price resolver, the guards and the SQLite paddle record. The language model, gpt-oss-20b on Groq with a Qwen fallback, only writes patter and answers from the lot card.</aside>
+  <aside class="speaker-notes" data-for="6">Turn-taking beyond the bid. Ask a question mid-chant and the clock freezes while the answer comes from the lot’s card: p50 1.26 seconds over 15 questions. Any key is a bid once the clock is running (dtmfDetection). If the WebSocket to our server drops, ConversationRelay can reconnect (applicationReconnect) and the clock resumes at the last price the caller heard; that path is unit-tested; ConversationRelay reconnected once on a recorded call, during the intro, and a mid-clock resume has not been seen live. Non-bid sounds do not sell: 0 false sales in 33 synthetic non-bid clips on the final matcher (questions with mine in them, mind, hmm, a cough, uh-huh, room talk).</aside>
+  <aside class="speaker-notes" data-for="7">Receipts, all from recorded test calls with synthetic callers on the deployed server. 68 of 69 hammer prices matched what Whisper’s transcript of the recording says was heard; the other was a genuine tie, billed in the caller’s favour, and there were 0 overcharges. 0 false sales in 33 trials on the final matcher, which still allows a 95 % upper bound of 10.4 %. 530 ms median to go quiet; the price is charged from what had played, not from when the caller spoke.</aside>
   <aside class="speaker-notes" data-for="8">Every line the model writes is checked in code before it is spoken: no digits or number words, no sale phrases, and facts only from the lot’s card. In the guard’s unit test, an invented “solid silver” is replaced by “The card says gold.” The number is open to anyone, so the house is guarded: per-caller and minute limits, a balance floor, a kill switch, and signed webhooks.</aside>
   <aside class="speaker-notes" data-for="9">What we have not proven, summarised from the README’s honest limits. No phone network hop and no human voices in the measurements; the ground truth is Whisper, not a person listening; and no outside playtesters yet. The clause numbers are the README’s own limit numbers; all nine limits are in the repository.</aside>
-  <aside class="speaker-notes" data-for="10">Call it from the browser at the judge page: no phone and no US number needed. The phone number is wired to the same webhook but has not been tested from a handset, because Twilio does not let the account call its own number (error 21216). The code is at github.com/edycutjong/paddle. Next: human voices on real phones, and outside playtesters.</aside>
+  <aside class="speaker-notes" data-for="10">Call it from the browser at the judge page: no phone and no US number needed. The phone number is wired to the same webhook but has not been tested from a handset, because a self-dial attempt from the account was rejected (error 21216). The code is at github.com/edycutjong/paddle. Next: human voices on real phones, and outside playtesters.</aside>
 </div>
 <div class="notes-panel" id="notes" hidden aria-live="polite"></div>
 <div class="viewport" id="viewport">
@@ -401,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <section>
     <div class="s-cover" role="group" aria-roledescription="slide" aria-label="Slide 1 of 10">
       <div>
-        <p class="eyebrow rv">Twilio Voice AI Hackathon · Track 2</p>
+        <p class="eyebrow rv">Track 2 · a falling-price auction on a live Twilio call</p>
         <h1 class="rv rv2">The auctioneer that wants you to <em>interrupt.</em></h1>
         <div class="term rv rv3"><header><i></i><i></i><i></i><span>call …e69d1e</span></header><ol><li class="dw dw-in"><span class="rt">8.626</span><span class="dd" aria-hidden="true">←</span><code>interrupt · utteranceUntilInterrupt “” · durationUntilInterruptMs 0</code></li><li class="dw dw-srv"><span class="rt">8.627</span><span class="dd" aria-hidden="true">·</span><code>resolver · heard 180 · sent 140 · rule A2</code></li></ol></div>
       </div>
@@ -453,7 +459,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="ph" id="ph"></span>
       </div>
       <div class="callrow"><button class="play" id="play" type="button" aria-pressed="false"><span class="ic"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg></span>Play the call</button>
-        <p id="pst">Twilio’s two-channel recording. Caller: a synthetic voice (macOS <code>say</code>).</p></div>
+        <p id="pst">Twilio’s recording. Caller: synthetic voice (macOS <code>say</code>).</p>
+        <figure class="lotcard"><img src="/site/lot-199408.jpg" width="599" height="559" alt="Lot 1: a gold pocket watch by Robert Roskell, 1820–21, from The Met Open Access collection."><figcaption><b>Lot 1</b>Pocket watch<span>sold at 180</span></figcaption><i class="dot" aria-hidden="true"></i></figure></div>
     </div>
   </section>
 
@@ -469,7 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <text class="nt" x="28" y="100">Caller</text><text class="ns" x="28" y="282">phone</text><text class="ns" x="28" y="322">browser</text>
         <rect class="node" x="330" y="10" width="450" height="420" rx="4"/>
         <text class="nt" x="360" y="100">Twilio</text><text class="nt" x="360" y="152">ConversationRelay</text>
-        <text class="ns" x="360" y="282">STT Deepgram nova-3-general</text><text class="ns" x="360" y="322">TTS default voice</text><text class="ns" x="360" y="362">Failover: Google · configured</text>
+        <text class="ns" x="360" y="282">STT Deepgram nova-3-general</text><text class="ns" x="360" y="322">TTS ElevenLabs (default)</text><text class="ns" x="360" y="362">Failover: Google · configured</text>
         <rect class="node hot" x="920" y="10" width="370" height="420" rx="4"/>
         <text class="nt" x="950" y="100">Paddle server</text>
         <text class="ns amber" x="950" y="282">price clock · resolver</text><text class="ns amber" x="950" y="322">guards · SQLite</text>
@@ -487,20 +494,20 @@ document.addEventListener('DOMContentLoaded', () => {
       <h2 class="h2 rv">Interrupt <em>however</em> you like.</h2>
       <div class="moves rv rv2">
         <div class="mv"><h3>Ask</h3><p>clock freezes, card answers</p><span class="chip">p50 1.26 s · n 15</span></div>
-        <div class="mv"><h3>Any key</h3><p>bids once the clock runs</p><span class="chip">dtmfDetection</span></div>
-        <div class="mv"><h3>Socket drops</h3><p>resumes at the price heard</p><span class="chip">applicationReconnect</span><span class="chip plain">unit-tested</span></div>
-        <div class="mv"><h3>Cough, “uh-huh”</h3><p>no sale</p><span class="chip">0/33</span></div>
+        <div class="mv"><h3>Any key</h3><p>bids once clock runs</p><span class="chip">dtmfDetection</span></div>
+        <div class="mv"><h3>Socket drops</h3><p>resumes at price heard</p><span class="chip">applicationReconnect</span><span class="chip plain">unit-tested</span></div>
+        <div class="mv"><h3>“Mind”, a cough</h3><p>no sale</p><span class="chip">0/33 non-bids</span></div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="s-receipts" role="group" aria-roledescription="slide" aria-label="Slide 7 of 10">
-      <h2 class="h2 rv">69 of 69 hammers priced <em>right.</em></h2>
-      <p class="sub7 rv rv2">32 recorded test calls, synthetic callers.</p>
+      <h2 class="h2 rv">69/69 hammers priced <em>right.</em></h2>
+      <p class="sub7 rv rv2">32 recorded calls, synthetic callers, Whisper-checked.</p>
       <div class="rgrid rv rv3">
-        <div class="r"><span class="big">0</span><p>overcharges</p><span class="scope">68 exact · 1 tie to the caller</span></div>
-        <div class="r"><span class="big">0<span class="of">/33</span></span><p>false SOLDs</p><span class="scope">final matcher · 95 % bound 10.4 %</span></div>
+        <div class="r"><span class="big">0</span><p>overcharges</p><span class="scope">68 exact · 1 tie to caller</span></div>
+        <div class="r"><span class="big">0<span class="of">/33</span></span><p>non-bids sold</p><span class="scope">final matcher · 95 % bound 10.4 %</span></div>
         <div class="r"><span class="big">530<small>ms</small></span><p>caller speaks → auctioneer quiet</p><span class="scope">p50 · n 57</span></div>
       </div>
     </div>
@@ -522,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="s-conditions paper" role="group" aria-roledescription="slide" aria-label="Slide 9 of 10">
       <h2 class="h2 rv">Conditions of <em>sale.</em></h2>
       <ol class="clauses rv rv2">
-        <li data-n="1"><span>Every accuracy and latency figure uses synthetic voices over the Voice SDK path: <b>no PSTN hop and no human voice</b>.</span></li>
+        <li data-n="1"><span>Every accuracy and latency figure uses synthetic voices over the Voice SDK path: <b>no PSTN hop and no human voice</b>. …</span></li>
         <li data-n="2"><span>Heard-price truth is Whisper’s transcript, not a human listener’s.</span></li>
         <li data-n="9"><span>No external playtesters yet.</span></li>
       </ol>
