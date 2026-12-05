@@ -1,0 +1,118 @@
+{
+ "scenario": {
+  "name": "X02",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "nth": 2,
+    "after": 1100,
+    "do": "how-old",
+    "note": "item 7: question mid-chant"
+   },
+   {
+    "lot": 1,
+    "on": "kind",
+    "kind": "answer",
+    "after": 500,
+    "do": "mine",
+    "note": "item 7b: \"mine\" during the answer sells at the frozen price, rule A2, no tie wording"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "nth": 11,
+    "after": 2400,
+    "do": "dtmf:5",
+    "note": "items 5 + 13c: keypad in the silent room-grace gap after the floor phrase played (no interrupt possible): priced at the last confirmed-played phrase, flagged no-interrupt"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "nth": 9,
+    "after": 2400,
+    "do": "dtmf:7",
+    "note": "items 5 + 13c: second keypad gap bid (lot 3 ladder stops at its 180 reserve: floor phrase is the 9th)"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA1c23913b0c2d2253f38b5b2789938666",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 7: question mid-chant",
+   "do": "how-old",
+   "triggerWall": 1796437275190.611,
+   "targetWall": 1796437276290.611,
+   "firedWall": 1796437276292,
+   "lateMs": 1
+  },
+  {
+   "step": 1,
+   "note": "item 7b: \"mine\" during the answer sells at the frozen price, rule A2, no tie wording",
+   "do": "mine",
+   "triggerWall": 1796437277913.009,
+   "targetWall": 1796437278413.009,
+   "firedWall": 1796437278415,
+   "lateMs": 2
+  },
+  {
+   "step": 2,
+   "note": "items 5 + 13c: keypad in the silent room-grace gap after the floor phrase played (no interrupt possible): priced at the last confirmed-played phrase, flagged no-interrupt",
+   "do": "dtmf:5",
+   "triggerWall": 1796437313110.462,
+   "targetWall": 1796437315510.462,
+   "firedWall": 1796437315514,
+   "lateMs": 4
+  },
+  {
+   "step": 3,
+   "note": "items 5 + 13c: second keypad gap bid (lot 3 ladder stops at its 180 reserve: floor phrase is the 9th)",
+   "do": "dtmf:7",
+   "triggerWall": 1796437347272.253,
+   "targetWall": 1796437349672.253,
+   "firedWall": 1796437349674,
+   "lateMs": 2
+  }
+ ],
+ "stepsFired": 4,
+ "stepsTotal": 4,
+ "browserLog": [
+  [
+   1801.199999988079,
+   "accept"
+  ],
+  [
+   28626.29999999702,
+   "clip",
+   "how-old",
+   28626.29999999702
+  ],
+  [
+   30749.29999999702,
+   "clip",
+   "mine",
+   30749.29999999702
+  ],
+  [
+   67848.19999998808,
+   "digit",
+   "5",
+   67848.19999998808
+  ],
+  [
+   102007.59999999404,
+   "digit",
+   "7",
+   102007.59999999404
+  ],
+  [
+   115143.79999999702,
+   "disconnect"
+  ]
+ ]
+}

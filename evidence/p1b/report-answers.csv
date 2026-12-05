@@ -11,6 +11,7 @@ firstSentenceMs,intent,name,provider,release,ttftMs
 ,unclear,D-background-cap,groq/gpt-oss-20b,8,442
 ,unclear,D-background-cap,,7,336
 635,chatter,D2-background,groq/gpt-oss-20b,10,633
+462,chatter,D3-long-background,groq/gpt-oss-20b,11,460
 292,haggle,E-dispute-leave,groq/gpt-oss-20b,7,269
 ,leave,E-dispute-leave,groq/gpt-oss-20b,7,171
 202,question,F01,groq/gpt-oss-20b,8,182
@@ -53,3 +54,5 @@ firstSentenceMs,intent,name,provider,release,ttftMs
 ,leave,G05,groq/gpt-oss-20b,9,302
 326,haggle,G05,groq/gpt-oss-20b,9,273
 ,leave,G05,groq/gpt-oss-20b,9,292
+292,question,X01,groq/gpt-oss-20b,11,282
+331,question,X02,groq/gpt-oss-20b,12,296

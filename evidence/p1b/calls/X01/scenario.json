@@ -1,0 +1,103 @@
+{
+ "scenario": {
+  "name": "X01",
+  "params": {
+   "catalogue": "demo"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "nth": 2,
+    "after": 1100,
+    "do": "how-old",
+    "note": "item 7: question mid-chant"
+   },
+   {
+    "lot": 1,
+    "on": "kind",
+    "kind": "answer",
+    "after": 500,
+    "do": "mine",
+    "note": "item 7b: \"mine\" during the answer sells at the frozen price, rule A2, no tie wording"
+   },
+   {
+    "lot": 2,
+    "on": "clock",
+    "nth": 11,
+    "after": 2400,
+    "do": "dtmf:5",
+    "note": "items 5 + 13c: keypad in the silent room-grace gap after the floor phrase played (no interrupt possible): priced at the last confirmed-played phrase, flagged no-interrupt"
+   },
+   {
+    "lot": 3,
+    "on": "clock",
+    "nth": 11,
+    "after": 2400,
+    "do": "dtmf:7",
+    "note": "items 5 + 13c: second keypad gap bid"
+   }
+  ],
+  "maxMs": 240000
+ },
+ "sid": "CA07a0dffd1618a5479b62f859eaefc2ed",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 7: question mid-chant",
+   "do": "how-old",
+   "triggerWall": 1796437003102.814,
+   "targetWall": 1796437004202.814,
+   "firedWall": 1796437004205,
+   "lateMs": 2
+  },
+  {
+   "step": 1,
+   "note": "item 7b: \"mine\" during the answer sells at the frozen price, rule A2, no tie wording",
+   "do": "mine",
+   "triggerWall": 1796437005806.967,
+   "targetWall": 1796437006306.967,
+   "firedWall": 1796437006309,
+   "lateMs": 2
+  },
+  {
+   "step": 2,
+   "note": "items 5 + 13c: keypad in the silent room-grace gap after the floor phrase played (no interrupt possible): priced at the last confirmed-played phrase, flagged no-interrupt",
+   "do": "dtmf:5",
+   "triggerWall": 1796437044263.185,
+   "targetWall": 1796437046663.185,
+   "firedWall": 1796437046671,
+   "lateMs": 8
+  }
+ ],
+ "stepsFired": 3,
+ "stepsTotal": 4,
+ "browserLog": [
+  [
+   1737.7000000029802,
+   "accept"
+  ],
+  [
+   30333,
+   "clip",
+   "how-old",
+   30333
+  ],
+  [
+   32436.40000000596,
+   "clip",
+   "mine",
+   32436.40000000596
+  ],
+  [
+   72798.79999999702,
+   "digit",
+   "5",
+   72798.79999999702
+  ],
+  [
+   121843.70000000298,
+   "disconnect"
+  ]
+ ]
+}

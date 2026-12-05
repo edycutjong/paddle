@@ -24,6 +24,7 @@ True,1210,e40979,mine2,,2,Mine.,649,460,649,3,649,,53.09,7,A2,True,3,590,
 True,,d054a3,talk20,False,7,"So, anyway,",842,300,841,1,,item 13d 24 s of background speech,25.24,8,A2,False,0,730,
 True,,66a5aa,talk20,False,5,"So, anyway,",613,300,612,1,,item 13d 24 s of background speech,24.77,7,A2,False,0,520,
 False,,2526f8,talk20,False,7,So in,490,300,489,1,,item 13d: 20 s of continuous background speech from the first clock phrase; the lot must still end in SOLD or a room sale (6 s frozen ceiling),24.7,10,A2,False,0,,
+True,,63c1f3,talk70,,1,So in,499,260,498,1,,item 13d: ~72 s of continuous background speech from the 2nd clock phrase; the ceiling must step the clock down (uncuttable step phrase) until the lot ends,27.79,11,A2,False,0,450,
 True,1010,c2d667,mine,,1,Mine.,461,220,461,1,461,bid,30.57,7,A2,True,0,410,
 True,,c2d667,dispute,False,3,I said,491,260,490,2,,dispute after a sale,53.3,7,A2,False,1,410,960
 True,,c2d667,leave,False,3,I have,444,260,443,2,,leave asked,57.62,7,A2,False,2,380,1500
@@ -134,3 +135,10 @@ False,1210,3e774a,mine,,0,Mine.,462,460,462,3,462,"item 4: bid fired 2050 ms aft
 True,1150,f11d68,mine,,4,Mine.,539,220,538,1,539,item 4: bid fired 2300 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window),30.25,10,A2+tie,True,0,490,
 True,1260,f11d68,mine,,0,Mine.,645,260,644,2,645,item 4: bid fired 2400 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window),52.62,10,A2,True,1,570,
 True,1260,f11d68,mine,,3,Mine.,577,420,576,3,577,item 4: bid fired 2500 ms after clock phrase 2 was sent (T03 bracketed the half-spoken-price window),74.35,10,A2,True,2,500,
+True,,efc2ed,how-old,False,2,How old,572,260,572,1,,item 7: question mid-chant,28.68,11,A2,False,0,490,1040
+True,1870,efc2ed,mine,,2,Mine.,1522,260,1522,1,1522,"item 7b: ""mine"" during the answer sells at the frozen price, rule A2, no tie wording",30.77,11,unaligned,True,1,1340,
+,,efc2ed,dtmf:5,,8,,,,,2,,"items 5 + 13c: keypad in the silent room-grace gap after the floor phrase played (no interrupt possible): priced at the last confirmed-played phrase, flagged no-interrupt",,11,,False,2,,
+True,,938666,how-old,False,1,How old,626,260,625,1,,item 7: question mid-chant,26.8,12,A2,False,0,550,1230
+True,1810,938666,mine,,2,Mine.,898,260,897,1,898,"item 7b: ""mine"" during the answer sells at the frozen price, rule A2, no tie wording",28.91,12,unaligned,True,1,850,
+,,938666,dtmf:5,,4,,,,,2,,"items 5 + 13c: keypad in the silent room-grace gap after the floor phrase played (no interrupt possible): priced at the last confirmed-played phrase, flagged no-interrupt",,12,,True,2,,
+,,938666,dtmf:7,,2,,,,,3,,items 5 + 13c: second keypad gap bid (lot 3 ladder stops at its 180 reserve: floor phrase is the 9th),,12,,True,3,,

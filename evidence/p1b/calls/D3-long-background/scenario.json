@@ -1,0 +1,50 @@
+{
+ "scenario": {
+  "name": "D3-long-background",
+  "params": {
+   "catalogue": "demo",
+   "cap": "150"
+  },
+  "steps": [
+   {
+    "lot": 1,
+    "on": "clock",
+    "nth": 2,
+    "after": 1200,
+    "do": "talk70",
+    "note": "item 13d: ~72 s of continuous background speech from the 2nd clock phrase; the ceiling must step the clock down (uncuttable step phrase) until the lot ends"
+   }
+  ],
+  "maxMs": 180000
+ },
+ "sid": "CA666df84f60cbb336267c5d06e763c1f3",
+ "fired": [
+  {
+   "step": 0,
+   "note": "item 13d: ~72 s of continuous background speech from the 2nd clock phrase; the ceiling must step the clock down (uncuttable step phrase) until the lot ends",
+   "do": "talk70",
+   "triggerWall": 1796436830137.672,
+   "targetWall": 1796436831337.672,
+   "firedWall": 1796436831339,
+   "lateMs": 1
+  }
+ ],
+ "stepsFired": 1,
+ "stepsTotal": 1,
+ "browserLog": [
+  [
+   1879.4000000059605,
+   "accept"
+  ],
+  [
+   29724.5,
+   "clip",
+   "talk70",
+   29724.5
+  ],
+  [
+   160709,
+   "disconnect"
+  ]
+ ]
+}
