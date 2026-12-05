@@ -10,8 +10,8 @@ export const GREETING =
 export const CLOSED_LINE = 'The saleroom is closed right now. The board and the evidence stay open online. Goodbye.';
 
 /** Probe profiles the automated bench caller may select (P1a measurements). Anything else gets the baseline. */
-export type Profile = 'baseline' | 'failover-explicit' | 'failover-empty' | 'no-turn-detection';
-export const PROFILES: readonly Profile[] = ['baseline', 'failover-explicit', 'failover-empty', 'no-turn-detection'];
+export type Profile = 'baseline' | 'no-failover' | 'failover-empty' | 'no-turn-detection';
+export const PROFILES: readonly Profile[] = ['baseline', 'no-failover', 'failover-empty', 'no-turn-detection'];
 
 export function isProfile(s: unknown): s is Profile {
   return typeof s === 'string' && (PROFILES as readonly string[]).includes(s);
@@ -55,14 +55,15 @@ export function relayAttributes(profile: Profile): Record<string, string> {
   return a;
 }
 
+/** Explicit en-US backups (Twilio recommends naming them): Google TTS + Google telephony STT. P1a item 10: a call
+ *  with this element connected and ran on the primary providers (evidence/p1a/), so it is in the baseline. */
+export const FAILOVER_XML = '<Failover><Language code="en-US" ttsProvider="google" voice="en-US-Neural2-J" ' +
+  'transcriptionProvider="google" speechModel="telephony"/></Failover>';
+
 function failoverXml(profile: Profile): string {
   if (profile === 'failover-empty') return '<Failover/>';
-  if (profile === 'failover-explicit') {
-    // Explicit backups (Twilio recommends naming them): Google TTS + Google telephony STT for en-US.
-    return '<Failover><Language code="en-US" ttsProvider="google" voice="en-US-Neural2-J" ' +
-      'transcriptionProvider="google" speechModel="telephony"/></Failover>';
-  }
-  return '';
+  if (profile === 'no-failover') return '';
+  return FAILOVER_XML;
 }
 
 export function relayTwiml(o: RelayTwimlOptions): string {

@@ -44,12 +44,12 @@ test('/voice rejects a missing, forged or wrong-URL signature with 403', async (
 });
 
 test('only the bench identity may pick a probe profile', async () => {
-  const bench = { CallSid: CALL, From: 'client:paddle-bench', profile: 'failover-explicit', script: 'probe' };
+  const bench = { CallSid: CALL, From: 'client:paddle-bench', profile: 'no-failover', script: 'probe' };
   const x1 = await (await postForm('/voice', bench, sign('tok', 'https://paddle.example/voice', bench))).text();
-  assert.match(x1, /<Failover>/); assert.match(x1, /value="probe"/);
+  assert.doesNotMatch(x1, /Failover/); assert.match(x1, /value="probe"/);
   const other = { ...bench, From: 'client:someone' };
   const x2 = await (await postForm('/voice', other, sign('tok', 'https://paddle.example/voice', other))).text();
-  assert.doesNotMatch(x2, /Failover/); assert.match(x2, /value="public"/);
+  assert.match(x2, /<Failover>/, 'everyone else gets the baseline'); assert.match(x2, /value="public"/);
 });
 
 test('the WebSocket handshake is refused without a valid signature', async () => {

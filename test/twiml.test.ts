@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { relayTwiml, relayAttributes, sayHangupTwiml, isProfile, GREETING, xmlEscape } from '../src/twiml.ts';
+import { relayTwiml, relayAttributes, sayHangupTwiml, isProfile, GREETING, xmlEscape, FAILOVER_XML } from '../src/twiml.ts';
 
 const base = { relayUrl: 'wss://paddle.example/relay', actionUrl: 'https://paddle.example/connect-action', params: { mode: 'public', profile: 'baseline' } };
 
@@ -13,7 +13,7 @@ test('baseline TwiML carries the measured P0c profile plus the adopted session f
     'url="wss://paddle.example/relay"', '<Connect action="https://paddle.example/connect-action">']) {
     assert.ok(x.includes(a), a);
   }
-  assert.ok(!x.includes('Failover'), 'no Failover until P1a item 10 proves it connects');
+  assert.ok(x.includes(FAILOVER_XML), 'explicit en-US backup (P1a item 10 connected)');
   assert.ok(!x.includes('ignoreBackchannel'), 'ignoreBackchannel is unmeasured on one-word bids');
   assert.ok(x.includes('<Parameter name="mode" value="public"/>'));
 });
@@ -27,8 +27,8 @@ test('greeting teaches the bid first, then discloses the AI and the recording', 
 
 test('failover probe profiles', () => {
   assert.ok(relayTwiml({ ...base, profile: 'failover-empty' }).includes('<Failover/>'));
-  const x = relayTwiml({ ...base, profile: 'failover-explicit' });
-  assert.match(x, /<Failover><Language code="en-US" ttsProvider="google" voice="en-US-Neural2-J" transcriptionProvider="google" speechModel="telephony"\/><\/Failover>/);
+  assert.ok(!relayTwiml({ ...base, profile: 'no-failover' }).includes('Failover'));
+  assert.match(FAILOVER_XML, /<Failover><Language code="en-US" ttsProvider="google" voice="en-US-Neural2-J" transcriptionProvider="google" speechModel="telephony"\/><\/Failover>/);
 });
 
 test('no-turn-detection profile drops only turn detection and its timeout', () => {
@@ -45,7 +45,7 @@ test('values are XML-escaped', () => {
 });
 
 test('isProfile only accepts known profiles', () => {
-  assert.ok(isProfile('failover-explicit'));
+  assert.ok(isProfile('no-failover'));
   assert.ok(!isProfile('anything'));
   assert.ok(!isProfile(undefined));
 });
