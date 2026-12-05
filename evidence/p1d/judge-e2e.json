@@ -8,8 +8,8 @@
    "hover": true
   }
  },
- "paddleA": 148,
- "paddleB": 860,
+ "paddleA": 323,
+ "paddleB": 832,
  "item15_distinct_own_lines": true,
  "item14_same_paddle_second_call": true,
  "aSold": {
@@ -29,40 +29,40 @@
  },
  "log": [
   {
-   "t": "2026-12-05T04:11:14.760Z",
+   "t": "2026-12-05T04:25:42.388Z",
    "who": "A",
    "what": "live",
-   "lot": "PADDLE 148 · ON THE LINE"
+   "lot": "PADDLE 323 · ON THE LINE"
   },
   {
-   "t": "2026-12-05T04:11:14.761Z",
+   "t": "2026-12-05T04:25:42.391Z",
    "who": "B",
    "what": "live",
-   "lot": "PADDLE 860 · ON THE LINE"
+   "lot": "PADDLE 832 · ON THE LINE"
   },
   {
-   "t": "2026-12-05T04:11:14.761Z",
+   "t": "2026-12-05T04:25:42.391Z",
    "who": "both",
    "what": "distinct own lines (item 15)",
-   "paddleA": 148,
-   "paddleB": 860,
+   "paddleA": 323,
+   "paddleB": 832,
    "distinct": true
   },
   {
-   "t": "2026-12-05T04:11:44.389Z",
+   "t": "2026-12-05T04:26:10.178Z",
    "who": "board",
    "what": "public board with two live lines",
-   "count": "line 1 of 2 · every caller has a private clock",
-   "lot": "LOT 1 · PADDLE 148",
+   "count": "line 1 of 2 · every caller has their own clock",
+   "lot": "LOT 1 · PADDLE 323",
    "state": "CLOCK RUNNING"
   },
   {
-   "t": "2026-12-05T04:11:47.548Z",
+   "t": "2026-12-05T04:26:13.354Z",
    "who": "A",
    "what": "pressed key 5"
   },
   {
-   "t": "2026-12-05T04:11:48.051Z",
+   "t": "2026-12-05T04:26:13.857Z",
    "who": "A",
    "what": "sold",
    "price": "200",
@@ -77,28 +77,28 @@
    "title": "Key"
   },
   {
-   "t": "2026-12-05T04:11:48.138Z",
+   "t": "2026-12-05T04:26:13.961Z",
    "who": "B",
    "what": "still its own line while A sold",
-   "lot": "LOT 1 · PADDLE 860",
+   "lot": "LOT 1 · PADDLE 832",
    "state": "CLOCK RUNNING",
    "price": "320"
   },
   {
-   "t": "2026-12-05T04:11:49.750Z",
+   "t": "2026-12-05T04:26:15.572Z",
    "who": "A",
    "what": "first call over",
    "call": "Call ended"
   },
   {
-   "t": "2026-12-05T04:11:51.591Z",
+   "t": "2026-12-05T04:26:17.863Z",
    "who": "A",
    "what": "second call",
-   "lot": "PADDLE 148 · ON THE LINE",
+   "lot": "PADDLE 323 · ON THE LINE",
    "samePaddle": true
   },
   {
-   "t": "2026-12-05T04:12:02.905Z",
+   "t": "2026-12-05T04:26:29.174Z",
    "who": "A",
    "what": "in-call hover feedback",
    "keypad key": {

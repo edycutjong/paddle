@@ -102,6 +102,7 @@ section.lists h2.h { margin-top: 0; }
 .rows .tie { color: var(--before); font: 400 13px/1 var(--font-data); margin-left: 6px; }
 .rows.bargains li { grid-template-columns: 108px 1fr 96px; }
 .empty-note { color: var(--muted); padding: 14px 8px; }
+.rows li.note { display: block; }
 
 /* ---- footer numbers strip ---- */
 footer.strip { display: flex; gap: 20px 40px; align-items: flex-start; flex-wrap: wrap; padding: 18px 48px 28px; border-top: 1px solid var(--rule); }
@@ -117,7 +118,7 @@ footer.strip .scope { flex-basis: 100%; font-size: 13px; color: var(--muted); }
 main.page { max-width: 1100px; margin: 0 auto; padding: 24px 48px 48px; }
 main.page h1 { font: 700 clamp(36px, 6vw, 64px)/1.05 var(--font-display); margin: 8px 0 14px; }
 .lede { font-size: 20px; color: var(--ink); max-width: 46ch; }
-.number { font: 700 clamp(40px, 8vw, 88px)/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; margin: 22px 0 6px; }
+.number { white-space: nowrap; font: 700 clamp(30px, 9vw, 88px)/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; margin: 22px 0 6px; }
 .number a { text-decoration: none; }
 .callgrid { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "call dial" "tips dial"; gap: 24px 40px; margin-top: 28px; align-items: start; }
 .callgrid > .callbox { grid-area: call; }

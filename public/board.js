@@ -46,10 +46,10 @@ function renderLists() {
   document.getElementById('dayline').textContent = `Catalogue day ${today.day} · 3 lots · the catalogue changes at 9 a.m. ET`;
   hs.append(h('li', { class: 'head' }, h('span', { text: 'Time ET' }), h('span', { text: 'Paddle' }), h('span', { text: 'Lot' }), h('span', { text: 'Hammer' })));
   if (!today.hammers.length) {
-    hs.append(h('li', {}, h('span', { class: 'empty-note', style: false, text: 'No hammer yet today. Be the first.' })));
-    if (today.lastDay) hs.append(h('li', {}, h('a', { href: `/?day=${today.lastDay}`, class: 'tap', text: `See the last real results (${today.lastDay})` })));
+    hs.append(h('li', { class: 'note' }, h('span', { class: 'empty-note', text: 'No hammer yet today. Be the first.' })));
+    if (today.lastDay) hs.append(h('li', { class: 'note' }, h('a', { href: `/?day=${today.lastDay}`, class: 'tap', text: `See the last real results (${today.lastDay})` })));
   } else for (const hm of today.hammers) hs.append(row(hm));
-  if (!today.bargains.length) bs.append(h('li', {}, h('span', { class: 'empty-note', text: 'No bargain yet. A bargain is a hammer under the estimate.' })));
+  if (!today.bargains.length) bs.append(h('li', { class: 'note' }, h('span', { class: 'empty-note', text: 'No bargain yet. A bargain is a hammer under the estimate.' })));
   else for (const b of today.bargains) bs.append(h('li', {}, h('span', { class: 'd', text: `paddle ${b.paddle}` }), h('span', {}, `${b.lotNo} · ${b.title}`), h('span', { class: 'd', text: `${b.under} under estimate` })));
 }
 
