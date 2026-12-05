@@ -3,7 +3,7 @@
 // → FROZEN on interrupt or keypad → line → next round or CLOSING → END.
 // The clock is deterministic code: no language model ever sets or speaks a price. The heard-price resolver arrives in
 // P1b; until then a bid freezes the clock, the raw evidence is logged, and the auctioneer says the clock stopped.
-import { clockPhrase, priceWords } from './words.ts';
+import { clockPhrase, priceWords, norm } from './words.ts';
 import type { SessionLog } from './sessionlog.ts';
 
 export interface Outbound { send(msg: Record<string, unknown>): void }
@@ -11,15 +11,25 @@ export interface Outbound { send(msg: Record<string, unknown>): void }
 export interface Timers {
   set(fn: () => void, ms: number): unknown;
   clear(h: unknown): void;
+  now(): number;
 }
-export const realTimers: Timers = { set: (fn, ms) => setTimeout(fn, ms), clear: h => clearTimeout(h as NodeJS.Timeout) };
+export const realTimers: Timers = {
+  set: (fn, ms) => setTimeout(fn, ms), clear: h => clearTimeout(h as NodeJS.Timeout), now: () => performance.now(),
+};
 
 export interface RoundSpec { start: number; step: number; phrases: number }
 
 export interface SessionPlan {
   mode: 'public' | 'probe';
   rounds: RoundSpec[];
+  /** Minimum time between two clock sends. */
   cadenceMs: number;
+  /** 'played': send the next phrase only once ConversationRelay reports the previous one played (`info tokensPlayed`),
+   *  so nothing queues behind the caller's ear. 'timer': fixed cadence (P0c). P1a measured phrases of 1.5–1.96 s
+   *  against a 1.5 s timer: by the floor the caller heard the clock 5.3 s behind what had been sent. */
+  pacing: 'played' | 'timer';
+  /** 'played' pacing: send anyway if no tokensPlayed confirms the phrase within this long (logged). */
+  playedFallbackMs: number;
   /** public: start the first round this long after setup if no speaker event says the greeting ended. */
   greetingFallbackMs: number;
   /** probe: rounds start at syncAnchor + leadMs + k * periodMs (the bench caller's DTMF is the anchor). */
@@ -30,14 +40,15 @@ export interface SessionPlan {
 }
 
 export const PUBLIC_PLAN: SessionPlan = {
-  mode: 'public', rounds: [{ start: 300, step: 40, phrases: 7 }], cadenceMs: 1500,
+  mode: 'public', rounds: [{ start: 300, step: 40, phrases: 7 }], cadenceMs: 1000, pacing: 'played', playedFallbackMs: 4500,
   greetingFallbackMs: 11000, leadMs: 0, periodMs: 0, syncFallbackMs: 0,
 };
 
 export function probePlan(rounds = 8): SessionPlan {
   const r: RoundSpec[] = [];
-  for (let k = 0; k < rounds; k++) r.push({ start: 500 - 20 * k, step: [20, 40, 25, 50][k % 4], phrases: 8 });
-  return { mode: 'probe', rounds: r, cadenceMs: 1500, greetingFallbackMs: 0, leadMs: 1500, periodMs: 17000,
+  for (let k = 0; k < rounds; k++) r.push({ start: 500 - 20 * k, step: [20, 40, 25, 50][k % 4], phrases: 7 });
+  return { mode: 'probe', rounds: r, cadenceMs: 1000, pacing: 'played', playedFallbackMs: 4500, greetingFallbackMs: 0,
+    leadMs: 1500, periodMs: 18000,
     syncFallbackMs: 14000 };
 }
 
@@ -55,6 +66,8 @@ export class RelaySession {
   state: State = 'greeting';
   round = -1;
   private phraseIdx = 0;
+  /** The clock/intro phrase waiting for its tokensPlayed confirmation ('played' pacing). */
+  private pending: { round: number; idx: number; text: string; t: number } | null = null;
   private timers = new Set<unknown>();
   private anchor: number | null = null;
   readonly sent: { round: number; seq: number; price: number | null; text: string; t: number }[] = [];
@@ -96,7 +109,7 @@ export class RelaySession {
 
   private sync(src: string) {
     if (this.anchor !== null) return;
-    this.anchor = performance.now();
+    this.anchor = this.timers_.now();
     this.log.add('sync-anchor', { src });
     this.plan.rounds.forEach((_, k) => this.later(() => this.startRound(k), this.plan.leadMs + k * this.plan.periodMs));
     this.later(() => this.close(), this.plan.leadMs + this.plan.rounds.length * this.plan.periodMs);
@@ -106,19 +119,44 @@ export class RelaySession {
     if (this.state === 'closing' || this.state === 'ended') return;
     const spec = this.plan.rounds[k];
     if (!spec) return this.close();
-    this.round = k; this.phraseIdx = 0; this.state = 'clock';
+    this.round = k; this.phraseIdx = 0; this.state = 'clock'; this.pending = null;
     this.log.add('round-start', { round: k, spec });
-    this.say(this.plan.mode === 'public' ? LINES.testLot : LINES.probeLot(k), { interruptible: true, kind: 'intro' });
-    this.later(() => this.tick(k), this.plan.cadenceMs);
+    const intro = this.plan.mode === 'public' ? LINES.testLot : LINES.probeLot(k);
+    this.say(intro, { interruptible: true, kind: 'intro' });
+    this.scheduleNext(k, intro);
   }
 
-  private tick(k: number) {
-    if (this.state !== 'clock' || this.round !== k) return;
+  /** After a send: wait for the cadence (timer pacing) or the phrase's tokensPlayed (played pacing). */
+  private scheduleNext(k: number, text: string) {
+    const idx = this.phraseIdx;
+    if (this.plan.pacing === 'timer') return this.later(() => this.tick(k, idx), this.plan.cadenceMs);
+    this.pending = { round: k, idx, text, t: this.timers_.now() };
+    this.later(() => {
+      if (this.pending && this.pending.round === k && this.pending.idx === idx) {
+        this.log.add('pace-fallback', { round: k, idx, text });
+        this.pending = null;
+        this.tick(k, idx);
+      }
+    }, this.plan.playedFallbackMs);
+  }
+
+  private onPlayed(value: string) {
+    const p = this.pending;
+    if (!p || !value || !norm(p.text).endsWith(norm(value))) return;
+    this.pending = null;
+    const since = this.timers_.now() - p.t;
+    this.log.add('phrase-played', { round: p.round, idx: p.idx, sinceSendMs: Math.round(since * 10) / 10 });
+    this.later(() => this.tick(p.round, p.idx), this.plan.cadenceMs - since);
+  }
+
+  private tick(k: number, idx: number) {
+    if (this.state !== 'clock' || this.round !== k || this.phraseIdx !== idx) return;
     const spec = this.plan.rounds[k];
     if (this.phraseIdx >= spec.phrases) return this.endRound(k, 'floor');
     const price = spec.start - spec.step * this.phraseIdx++;
-    this.say(clockPhrase(price), { price, interruptible: true, kind: 'clock' });
-    this.later(() => this.tick(k), this.plan.cadenceMs);
+    const text = clockPhrase(price);
+    this.say(text, { price, interruptible: true, kind: 'clock' });
+    this.scheduleNext(k, text);
   }
 
   private endRound(k: number, why: 'floor' | 'bid') {
@@ -153,15 +191,15 @@ export class RelaySession {
         if (this.state === 'clock') this.freeze('interrupt', m);
         else this.log.add('interrupt-outside-clock', { state: this.state });
         return;
-      case 'agentSpeaking':
-      case 'speakerEvent': {
-        // Shape is logged raw (P1a item 3). If it reads as "agent stopped" during the greeting, start the clock.
-        const s = JSON.stringify(m).toLowerCase();
-        if (this.state === 'greeting' && this.plan.mode === 'public' && /"(off|stop|stopped|end|ended|false)"/.test(s)) {
-          this.greetingDone('speaker-event');
+      case 'info':
+        // Shapes measured in P1a (item 3): {type:'info', name:'agentSpeaking'|'clientSpeaking', value:'on'|'off'},
+        // {type:'info', name:'tokensPlayed', value:'<one sentence>'} sent when that sentence has finished playing,
+        // {type:'info', name:'configUpdated', value:{...}}.
+        if (m.name === 'agentSpeaking' && m.value === 'off' && this.state === 'greeting' && this.plan.mode === 'public') {
+          this.greetingDone('agent-speaking-off');
         }
+        if (m.name === 'tokensPlayed' && typeof m.value === 'string') this.onPlayed(m.value);
         return;
-      }
       default:
         return;
     }
@@ -170,6 +208,7 @@ export class RelaySession {
   private freeze(src: 'dtmf' | 'interrupt', m: Record<string, unknown>) {
     const k = this.round;
     this.state = 'frozen';
+    this.pending = null;
     const lastSent = [...this.sent].reverse().find(s => s.round === k && s.price !== null);
     this.log.add('freeze', { round: k, src, lastSentPrice: lastSent?.price ?? null,
       utteranceUntilInterrupt: m.utteranceUntilInterrupt ?? null, durationUntilInterruptMs: m.durationUntilInterruptMs ?? null });

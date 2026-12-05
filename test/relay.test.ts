@@ -7,6 +7,7 @@ import { SessionLog } from '../src/sessionlog.ts';
 function fakeTimers() {
   let now = 0; let id = 0; const q = new Map<number, { at: number; fn: () => void }>();
   const t: Timers & { advance(ms: number): void } = {
+    now: () => now,
     set: (fn, ms) => { q.set(++id, { at: now + ms, fn }); return id; },
     clear: h => { q.delete(h as number); },
     advance(ms) {
@@ -29,8 +30,11 @@ function harness(plan = PUBLIC_PLAN) {
   return { s, out, timers, log, texts };
 }
 
-test('public call: after the greeting the clock chants code-spelled prices at 1.5 s, one phrase per send', () => {
-  const h = harness(); h.s.begin();
+const TIMER_PLAN = { ...PUBLIC_PLAN, pacing: 'timer' as const, cadenceMs: 1500 };
+const played = (value: string) => ({ type: 'info', name: 'tokensPlayed', value });
+
+test('timer pacing (P0c): after the greeting the clock chants code-spelled prices at 1.5 s, one phrase per send', () => {
+  const h = harness(TIMER_PLAN); h.s.begin();
   h.timers.advance(PUBLIC_PLAN.greetingFallbackMs - 1); assert.equal(h.out.length, 0, 'nothing talks over the greeting');
   h.timers.advance(1); assert.equal(h.texts()[0], LINES.testLot);
   h.timers.advance(1500); assert.equal(h.texts()[1], 'Now at three hundred, who will take it? ');
@@ -40,10 +44,28 @@ test('public call: after the greeting the clock chants code-spelled prices at 1.
   assert.ok(clock.every(m => m.interruptible === true && m.preemptible === false && m.last === true));
 });
 
-test('a speaker event that says the agent stopped ends the greeting early', () => {
+test('played pacing: the next price is sent only after ConversationRelay reports the previous phrase played', () => {
   const h = harness(); h.s.begin();
-  h.s.onMessage({ type: 'agentSpeaking', value: 'off' });
-  assert.equal(h.texts()[0], LINES.testLot);
+  h.s.onMessage({ type: 'info', name: 'agentSpeaking', value: 'off' });
+  assert.equal(h.texts()[0], LINES.testLot, 'greeting ended by the measured agentSpeaking-off shape');
+  h.timers.advance(3000); assert.equal(h.texts().length, 1, 'no price while the intro is still playing');
+  h.s.onMessage(played('Lot one is a test lot from the house.'));
+  h.timers.advance(10); assert.equal(h.texts().length, 1, 'a non-final sentence does not release the clock');
+  h.s.onMessage(played(' The clock starts at three hundred.'));
+  h.timers.advance(0); assert.equal(h.texts()[1], 'Now at three hundred, who will take it? ');
+  h.s.onMessage(played('Now at three hundred, who will take it?'));
+  h.timers.advance(999); assert.equal(h.texts().length, 2, 'minimum cadence respected');
+  h.timers.advance(1); assert.equal(h.texts()[2], 'Now at two sixty, who will take it? ');
+  h.s.onMessage(played('Now at three hundred, who will take it?'));
+  h.timers.advance(2000); assert.equal(h.texts().length, 3, 'a stale tokensPlayed does not advance the clock');
+  assert.ok(h.log.rows.some(r => r.k === 'phrase-played'));
+});
+
+test('played pacing falls back to a timer (logged) if tokensPlayed never arrives', () => {
+  const h = harness(); h.s.begin(); h.timers.advance(PUBLIC_PLAN.greetingFallbackMs);
+  h.timers.advance(PUBLIC_PLAN.playedFallbackMs - 1); assert.equal(h.texts().length, 1);
+  h.timers.advance(1); assert.equal(h.texts().length, 2);
+  assert.ok(h.log.rows.some(r => r.k === 'pace-fallback'));
 });
 
 test('no bid: the clock reaches the floor in ≤12 phrases, says so, closes, then ends with JSON-string handoffData', () => {
@@ -58,7 +80,7 @@ test('no bid: the clock reaches the floor in ≤12 phrases, says so, closes, the
 });
 
 test('interrupt mid-clock freezes it: no further price is sent, the evidence is logged', () => {
-  const h = harness(); h.s.begin(); h.timers.advance(PUBLIC_PLAN.greetingFallbackMs + 1500 * 3);
+  const h = harness(TIMER_PLAN); h.s.begin(); h.timers.advance(PUBLIC_PLAN.greetingFallbackMs + 1500 * 3);
   const before = h.texts().filter(t => t.startsWith('Now at')).length;
   h.s.onMessage({ type: 'interrupt', utteranceUntilInterrupt: 'Lot one is a test lot. Now at three hundred, who will take it? Now at two six', durationUntilInterruptMs: 3100 });
   h.timers.advance(10000);
@@ -69,7 +91,7 @@ test('interrupt mid-clock freezes it: no further price is sent, the evidence is 
 });
 
 test('keypad bid during the clock freezes it; a second input is logged but changes nothing', () => {
-  const h = harness(); h.s.begin(); h.timers.advance(PUBLIC_PLAN.greetingFallbackMs + 1500 * 2);
+  const h = harness(TIMER_PLAN); h.s.begin(); h.timers.advance(PUBLIC_PLAN.greetingFallbackMs + 1500 * 2);
   h.s.onMessage({ type: 'dtmf', digit: '5' }); h.s.onMessage({ type: 'interrupt', utteranceUntilInterrupt: 'x' });
   assert.equal(h.log.rows.filter(r => r.k === 'freeze').length, 1);
   assert.equal(h.log.rows.filter(r => r.k === 'in-interrupt').length, 1, 'raw interrupt still logged (P1a item 4)');
@@ -86,7 +108,8 @@ test('probe: the first DTMF is the sync anchor, rounds run on a fixed schedule, 
   h.s.onMessage({ type: 'dtmf', digit: '9' });
   assert.ok(h.log.rows.some(r => r.k === 'sync-anchor' && r.src === 'dtmf'));
   h.timers.advance(plan.leadMs); assert.equal(h.texts()[0], 'Lot one. ');
-  h.timers.advance(1500 * 2);
+  h.s.onMessage(played('Lot one.')); h.timers.advance(1000);
+  assert.equal(h.texts()[1], 'Now at five hundred, who will take it? ');
   h.s.onMessage({ type: 'dtmf', digit: '1' });
   h.timers.advance(400); assert.ok(h.texts().includes(LINES.stopped));
   h.timers.advance(plan.periodMs); assert.ok(h.texts().includes('Lot two. '));
