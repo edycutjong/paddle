@@ -1,0 +1,18 @@
+{
+ "name": "D3-long-background",
+ "params": {
+  "catalogue": "demo",
+  "cap": "150"
+ },
+ "steps": [
+  {
+   "lot": 1,
+   "on": "clock",
+   "nth": 2,
+   "after": 1200,
+   "do": "talk70",
+   "note": "item 13d: ~72 s of continuous background speech from the 2nd clock phrase; the ceiling must step the clock down (uncuttable step phrase) until the lot ends"
+  }
+ ],
+ "maxMs": 180000
+}

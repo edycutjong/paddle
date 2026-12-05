@@ -242,6 +242,43 @@ test('item 13d: 20 s of continuous background speech still reaches an outcome (6
   assert.equal(h.outcomes[0]?.outcome, 'sold_room');
 });
 
+test('real call D2: speech that cuts every phrase at 0 ms still ends the lot; the step phrase cannot be cut', async () => {
+  const h = harness({ rooms: [100, 100, 100] });
+  await h.toClock(); h.step(1); // 300 played, 260 sent
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' }); // the talker never stops
+  const cutNow = () => h.msg({ type: 'interrupt', utteranceUntilInterrupt: '', durationUntilInterruptMs: 0 });
+  cutNow();
+  h.msg({ type: 'prompt', voicePrompt: 'So anyway I told him the train', last: false, turnState: 'interim' });
+  for (let i = 0; i < 12 && h.outcomes.length === 0; i++) {
+    h.timers.advance(TIMING.frozenCeilingMs + 1);
+    const sent = h.out.filter(m => m.type === 'text').at(-1)!;
+    if (h.outcomes.length) break;
+    assert.equal(sent.interruptible, false, 'the ceiling step phrase is sent uncuttable');
+    h.msg({ type: 'prompt', voicePrompt: 'and he said it is always late on Tuesdays', last: false, turnState: 'interim' });
+    h.timers.advance(400); h.played(); // the uncuttable step plays in full; the talker is still going
+    if (h.outcomes.length) break;
+    h.timers.advance(TIMING.roomGraceMs + 1);
+    if (h.outcomes.length) break;
+    if (h.lastText().startsWith('Now at')) cutNow(); // the next interruptible phrase is cut at 0 ms again
+  }
+  assert.equal(h.outcomes[0]?.outcome, 'sold_room', 'the lot ends in a room sale despite speech that never stops');
+});
+
+test('a bid after an uncuttable step phrase played pays that step price, never the higher frozen one', async () => {
+  const h = harness();
+  await h.toClock(); h.step(1); // 300 played, 260 sent
+  h.msg({ type: 'interrupt', utteranceUntilInterrupt: '', durationUntilInterruptMs: 0 }); // frozen at 300
+  h.msg({ type: 'info', name: 'clientSpeaking', value: 'on' }); // the talker never stops
+  h.timers.advance(TIMING.frozenCeilingMs + 1); // ceiling: "No bid heard ... Now at two sixty" (uncuttable)
+  h.msg({ type: 'prompt', voicePrompt: 'so anyway', last: false, turnState: 'interim' }); // talk mid-phrase: freezes at 300
+  h.timers.advance(TIMING.waitInterruptMs + 50);
+  h.played(); // "Now at two sixty, who will take it?" finished playing: the caller heard 260 in full
+  h.msg({ type: 'prompt', voicePrompt: 'Mine!', last: true, turnState: 'end' });
+  await flush();
+  assert.equal(h.outcomes[0]?.outcome, 'sold_caller');
+  assert.equal(h.outcomes[0]?.hammerPrice, 260);
+});
+
 test('a bid during the intro: "the clock hasn\'t started yet", then the clock starts; no sale without a price', async () => {
   const h = harness();
   h.s.begin(); h.msg({ type: 'info', name: 'agentSpeaking', value: 'off' });

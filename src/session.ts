@@ -42,7 +42,9 @@ export type Timing = typeof TIMING;
 type State = 'greeting' | 'intro' | 'clock' | 'frozen' | 'answer' | 'hammer' | 'closing' | 'ended';
 
 export interface SentRow {
-  seq: number; price: number | null; text: string; t: number; kind: string; played?: boolean;
+  seq: number; price: number | null; text: string; t: number; kind: string; played?: boolean; playedAt?: number;
+  /** Sent interruptible: an interrupt can cut it. An uncuttable phrase keeps playing through one. */
+  cuttable?: boolean;
   /** Cut by an interrupt before it played (CR drops queued audio): never part of what the caller heard. */
   dropped?: boolean;
 }
@@ -162,7 +164,7 @@ export class Session {
     const interruptible = o.interruptible ?? true;
     this.d.out.send({ type: 'text', token: text, last: true, interruptible, preemptible: false });
     const row = this.d.log.add('out-text', { round: this.r?.k ?? null, seq: this.seq, price: o.price ?? null, text, kind: o.kind, interruptible });
-    const s: SentRow = { seq: this.seq++, price: o.price ?? null, text, t: this.now(), kind: o.kind };
+    const s: SentRow = { seq: this.seq++, price: o.price ?? null, text, t: this.now(), kind: o.kind, cuttable: interruptible };
     void row;
     this.audioFreeAt = Math.max(this.now(), this.audioFreeAt) + estSpeechMs(text);
     this.r?.sent.push(s);
@@ -251,7 +253,7 @@ export class Session {
     const v = norm(value);
     if (!v) return;
     const row = [...(this.r?.sent || [])].reverse().find(s => !s.played && norm(s.text).endsWith(v));
-    if (row) row.played = true;
+    if (row) { row.played = true; row.playedAt = this.now(); }
     if (!p || !norm(p.text).endsWith(v)) return;
     this.pending = null;
     this.d.log.add('phrase-played', { seq: p.seq, kind: p.kind, sinceSendMs: Math.round((this.now() - p.t) * 10) / 10 });
@@ -280,7 +282,7 @@ export class Session {
     this.say(clockPhrase(next), { price: next, kind: 'clock', gate: true });
   }
 
-  private resumeAt(x: number | null, line: (x: number) => string) {
+  private resumeAt(x: number | null, line: (x: number) => string, interruptible = true) {
     const r = this.r!;
     this.clearWait();
     if (x === null) return this.startClock();
@@ -288,7 +290,14 @@ export class Session {
     r.frozenPrice = null; r.heard = null; r.interrupt = null;
     const i = r.plan.ladder.indexOf(x);
     r.idx = i >= 0 ? i + 1 : r.idx;
-    this.say(line(x), { price: x, kind: 'clock', gate: true });
+    this.say(line(x), { price: x, kind: 'clock', gate: true, interruptible });
+  }
+
+  /** The lowest price this round's caller has heard IN FULL (a clock phrase CR confirmed played, never one cut). */
+  private lowestPlayed(by = Infinity): number | null {
+    const ps = (this.r?.sent || []).filter(x => x.played && (x.playedAt ?? 0) <= by && !x.dropped && x.price !== null && x.kind === 'clock')
+      .map(x => x.price!);
+    return ps.length ? Math.min(...ps) : null;
   }
 
   // ---------------------------------------------------------------- inbound
@@ -357,8 +366,10 @@ export class Session {
     }
     // Everything sent after the phrase being heard, and not confirmed played, was dropped by the interrupt (P1b real
     // call D: a phrase sent in the same instant the interrupt arrived later counted as "heard").
+    // Only a CR interrupt cuts audio: a freeze on a prompt or keypad with no interrupt drops nothing (the phrase in
+    // flight keeps playing and counts once CR confirms it played).
     const cutFrom = heard.matchedSeq ?? -1;
-    for (const x of r.sent) if (x.seq > cutFrom && !x.played && x.price !== null) x.dropped = true;
+    if ('text' in src) for (const x of r.sent) if (x.seq > cutFrom && !x.played && x.price !== null && x.cuttable !== false) x.dropped = true;
     if (!wasAnswer || r.frozenPrice === null) r.sentPrice = lastSent?.price ?? null;
     r.frozenPrice = wasIntro ? null : heard.price;
     r.heard = heard;
@@ -451,14 +462,19 @@ export class Session {
     if (r.frozenPrice === null) { this.clearWait(); return this.startClock(); }
     const first = !this.noBidSaid; this.noBidSaid = true;
     if (why === 'ceiling') {
-      const i = r.plan.ladder.indexOf(r.frozenPrice);
+      // Step from the lowest price heard in full: an uncuttable step phrase may have played after the freeze.
+      const base = Math.min(r.frozenPrice, this.lowestPlayed() ?? r.frozenPrice);
+      const i = r.plan.ladder.indexOf(base);
       const next = r.plan.ladder[i + 1];
       if (next === undefined || next < r.plan.roomPrice) {
         // Nothing lower to offer the caller: the room buys at the frozen price.
         this.clearWait(); this.state = 'clock';
-        return this.roomSale(r.frozenPrice);
+        return this.roomSale(base);
       }
-      return this.resumeAt(next, x => LINES.noBidStep(x, first));
+      // Speech that never stops cuts every phrase at 0 ms (P1b real call D2: four ceilings, the price re-froze each
+      // time). So the step phrase is NOT interruptible: the caller hears the new price in full and the ladder moves.
+      // A bid during it still arrives as a prompt and is priced by the no-interrupt rule.
+      return this.resumeAt(next, x => LINES.noBidStep(x, first), false);
     }
     this.resumeAt(r.frozenPrice, x => LINES.noBid(x, first));
   }
@@ -476,8 +492,12 @@ export class Session {
     this.askId++;
     r.done = true;
     this.state = 'hammer';
-    const price = r.frozenPrice;
-    const tie = r.heard?.rule === 'A2+tie';
+    // A2: the last price heard in full at the moment of the bid. An uncuttable step phrase can finish playing after a
+    // freeze, so the caller may have heard a lower price than the one frozen: they pay the lower.
+    const lp = this.lowestPlayed(tBid);
+    const price = lp !== null && lp < r.frozenPrice! ? lp : r.frozenPrice!;
+    if (price !== r.frozenPrice) this.d.log.add('price-lowered-to-played', { frozen: r.frozenPrice, played: price });
+    const tie = r.heard?.rule === 'A2+tie' && price === r.frozenPrice;
     this.say(tie ? LINES.tie(price, this.d.paddleNo) : LINES.clean(price, this.d.paddleNo), { interruptible: false, kind: 'hammer', gate: true });
     this.wonThisCall++;
     this.lastSale = { price, heardText: r.interrupt?.text ?? '' };

@@ -31,6 +31,9 @@ for burst, gap in ((0.22, 0.12), (0.16, 0.0)):
         x = rnd.uniform(-1, 1); prev = 0.6 * prev + 0.4 * x
         pcm.append(int(9000 * env * prev))
     pcm += [0] * int(RATE * gap)
+# talk70: talk20 three times over with no gap, ~72 s of speech that never stops (item 13d beyond one ceiling cycle)
+src = wave.open(os.path.join(OUT, 'talk20.wav')); fr = src.readframes(src.getnframes()); params = src.getparams(); src.close()
+o = wave.open(os.path.join(OUT, 'talk70.wav'), 'wb'); o.setparams(params); o.writeframes(fr * 3); o.close()
 w = wave.open(os.path.join(OUT, 'cough.wav'), 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(struct.pack('<%dh' % len(pcm), *pcm)); w.close()
 for f in sorted(os.listdir(OUT)):
     w = wave.open(os.path.join(OUT, f)); print(f, round(w.getnframes() / RATE, 2), 's')
