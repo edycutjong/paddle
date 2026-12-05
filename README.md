@@ -3,7 +3,7 @@
   <h1>Paddle 🔨</h1>
   <p><em>A phone auction you win by interrupting. The price falls, you shout "mine!", and you pay the last price you fully heard.</em></p>
 
-  <img src="docs/assets/readme-hero-animated.svg" alt="Paddle — a phone auction you win by interrupting: the price clock counts down and you pay the last price you fully heard. The bulb stops on 180 the instant you shout Mine! Every lower price you never heard goes dark." width="100%">
+  <img src="docs/assets/readme-hero-animated.svg" alt="Paddle — a phone auction you win by interrupting: the price clock counts down and you pay the last price you fully heard. You shout Mine! and the bulb jumps back to 180, the last price you heard. Every lower price goes dark." width="100%">
 
   <br/>
 
