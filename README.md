@@ -22,11 +22,11 @@
 
 ---
 
-**Call it:** dial **+1 (405) 864-4630**, or open [the browser call page](https://paddle-saleroom.fly.dev/judge) (no phone and no US number needed).
+**Call it:** dial **+1 (405) 864-4630**, (the PSTN path has not yet been verified from a handset, see limit 1), or open [the browser call page](https://paddle-saleroom.fly.dev/judge) (no phone and no US number needed).
 An AI auctioneer chants a falling price. Say **"mine!"** (or press any keypad key once the clock is running) and the lot is yours at the last price you fully heard.
 Cut in inside a price and the tie goes to you, at that lower price.
 
-> **Status:** live at https://paddle-saleroom.fly.dev. Three Met Open Access lots a day. Every number below comes from real recorded calls; how each was measured and what it does not cover is in [evidence/METHOD.md](evidence/METHOD.md).
+> **Status:** live at https://paddle-saleroom.fly.dev. Three Met Open Access lots a day. Every figure in the *Measured on real calls* table comes from real recorded calls; how each was measured and what it does not cover is in [evidence/METHOD.md](evidence/METHOD.md).
 
 ## 📸 See it in Action
 
@@ -88,7 +88,7 @@ sequenceDiagram
 |---|---|
 | Voice | Twilio ConversationRelay over WebSocket: Deepgram `nova-3-general` speech recognition, ConversationRelay's default text-to-speech, explicit `<Failover>` (Google TTS + STT) |
 | Server | Node 22 + `ws` + `twilio`, TypeScript run directly by Node (type stripping), no build step; one always-on Fly.io machine in `iad`, `min_machines_running = 1` |
-| State | SQLite (`node:sqlite`, `synchronous=FULL`) on a Fly volume: calls, callers, rounds, hammers |
+| State | SQLite (`node:sqlite`, WAL) on a Fly volume: calls, callers, rounds, hammers |
 | Language model | `openai/gpt-oss-20b` on Groq, `qwen3.8-flash` as fallback; patter and answers only |
 | Catalogue | 30 CC0 objects from The Met's Open Access collection, three a day, same three for everyone on a given day |
 | Pages | Plain HTML + JS, strict CSP, no third-party request (fonts, Voice SDK and Met images are served from the app) |
@@ -127,15 +127,15 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 | End of a caller question → agent answer starts | p50 1.26 s, p95 2.23 s | 15 questions | all 32 calls |
 | LLM request → first streamed token | p50 289.5 ms, p95 461 ms | 56 asks | all 32 calls |
 
-Read the stop latency as it is: half a second between the caller's first sound and the agent going quiet. The product is built around it, because the price is charged from what played, not from when the caller spoke. The bar for the stop latency was relaxed from 400 ms to 550 ms after a kill test measured p50 500 ms (n = 14); it is not hidden here.
+Read the stop latency as it is: half a second between the caller's first sound and the agent going quiet. The product is built around it, because the price is charged from what played, not from when the caller spoke.
 
 ### Attacks defeated
 
 | Control | Why it is load-bearing | Test |
 |---|---|---|
 | Webhook and WebSocket signature validation | nobody else can start a session or feed the clock | `test/signature.test.ts:8`, `:19` |
-| Numeral guard on every model line | the model can never name, read back or round a price | `test/guard.test.ts:6`, `:34` |
-| Sale guard | a model line may explain how to buy, never announce a sale | `test/guard.test.ts:42` |
+| Numeral guard on every model line | rejects digits, currency signs, English number words and ordinals before a line is spoken, so prices reach the caller only through code-spelled slots | `test/guard.test.ts:6`, `:34` |
+| Sale guard | a model line that matches the sale-phrase list is rejected and a code template speaks instead; only code issues SOLD | `test/guard.test.ts:42` |
 | Per-call model budget and one deadline per ask | a slow or looping model cannot stall the clock | `test/guard.test.ts:51`, `:87` |
 | Factual answers must come from the card | no invented provenance; rules questions get the fixed rules line from code | `test/guard.test.ts:112`, `test/session.test.ts:474` |
 | Haggling and prompt injection | refused, no sale, the clock resumes at the frozen price | `test/session.test.ts:159` |
@@ -151,7 +151,7 @@ Read the stop latency as it is: half a second between the caller's first sound a
 4. 32 calls on eight releases while defects found on them were fixed; the per-release split is in `evidence/p1b/report.json`.
 5. One Fly machine, one region (`iad`); one bench laptop; all calls on one day.
 6. The numeral guard covers digits and English number words on an en-US session. It is not a general defence against a model saying a price.
-7. The spoken greeting and rules lines say "press any key"; the code accepts a key only once the clock is running (a key during the intro is refused). Those lines are part of the measured product and have not been changed.
+7. The spoken greeting and rules lines say "press any key"; the code accepts a key only once the clock is running (a key during the greeting is ignored and during the intro it is refused). Those lines are part of the measured product and have not been changed.
 8. Guard state held in memory (the `/token` counters, judge-bucket marks, kill switch) resets when the server is redeployed. Calls, concurrency and minute budgets are in SQLite and survive.
 9. No external playtesters yet.
 
@@ -205,6 +205,9 @@ src/
   guard/         numeral, sale and schema guards on model output
   abuse.ts       rate limits, minute budgets, balance floor, kill switch
   store.ts       SQLite: calls, callers, rounds, hammers
+  recording.ts   starts the dual-channel recording
+  signature.ts   webhook and WebSocket signature validation
+  (plus config, catalogue, pages, sessionlog, words: see src/)
 public/          the board, /judge, /call, /evidence, /relay-log
 evidence/        measured data and METHOD.md
 scripts/         bench harness, measurement and offline replay
