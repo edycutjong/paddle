@@ -25,7 +25,7 @@
 
 ---
 
-**Call it:** dial **+1 (405) 864-4630**, (the PSTN path has not yet been verified from a handset, see limit 1), or open [the browser call page](https://paddle-saleroom.fly.dev/judge) (no phone and no US number needed).
+**Call it:** dial **+1 (405) 864-4630**, (the PSTN path has not yet been verified from a handset, see limit 1), or open [the browser call page](https://paddle-saleroom.fly.dev/judge) (no phone and no US number needed). Judges: step-by-step in [TESTING.md](TESTING.md).
 An AI auctioneer chants a falling price. Say **"mine!"** (or press any keypad key once the clock is running) and the lot is yours at the last price you fully heard.
 Cut in inside a price and the tie goes to you, at that lower price.
 
