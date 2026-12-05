@@ -192,7 +192,11 @@ npm run replay      # 17 real-call fixtures through the state machine, language 
 python3 scripts/bench.py   # recompute evidence/summary.json from the committed CSVs
 ```
 
-The CI workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same checks once the repository is public.
+```sh
+npm run ci          # npm audit (prod deps, high) + typecheck + tests
+```
+
+The workflows under [`.github/workflows/`](.github/workflows) run once the repository is public (they are dormant while it is private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks scan of all 75 commits found no leaks. These have not yet run on GitHub.
 
 ## 📁 Project Structure
 

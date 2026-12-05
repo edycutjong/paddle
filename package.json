@@ -12,7 +12,9 @@
     "start": "node src/server.ts",
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "replay": "node --test test/replay.test.ts"
+    "replay": "node --test test/replay.test.ts",
+    "audit": "npm audit --omit=dev --audit-level=high",
+    "ci": "npm run audit && npm run typecheck && npm test"
   },
   "dependencies": {
     "twilio": "^5.4.0",

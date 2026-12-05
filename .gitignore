@@ -11,3 +11,8 @@ evidence/**/*.wav
 var/
 scripts/bench/clips/
 !.env.example
+
+# Playwright / Lighthouse artefacts (not used here, kept out if added)
+/test-results/
+/playwright-report/
+.lighthouseci/

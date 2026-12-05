@@ -5,9 +5,12 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+# Every job is dormant while the repository is private (no paid Actions minutes) and runs once it is public.
 jobs:
-  test:
-    # Dormant while the repository is private (no paid Actions minutes); runs once it is public.
+  quality:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
@@ -19,3 +22,22 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+  security:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+  image:
+    if: ${{ !github.event.repository.private }}
+    needs: [quality, security]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the production image (same Dockerfile Fly builds)
+        run: docker build -t paddle:ci .
