@@ -1,0 +1,23 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkNumerals } from '../src/guard/numerals.ts';
+import { badSlots, fillSlots, takeSentences } from '../src/guard/schema.ts';
+
+test('numeral guard rejects digits and number words, allows the pronoun "one" and slots', () => {
+  for (const s of ['Let it go for 50.', 'Fifty and it is yours.', 'A hundred, no less.', 'Twenty bucks?', 'One dollar is too little.',
+    'It costs one hundred.', 'Give me a grand.', '$5 is fine.']) assert.equal(checkNumerals(s).ok, false, s);
+  for (const s of ['This one is a beauty.', 'It dates from {date}.', 'The clock sets the prices, not me.', 'No one bids like you.'])
+    assert.equal(checkNumerals(s).ok, true, s);
+});
+
+test('slots: unknown or empty slot names are rejected; known ones are filled by code', () => {
+  assert.deepEqual(badSlots('By {maker} in {place}.', { maker: 'Roskell', place: '' }), ['place']);
+  assert.deepEqual(badSlots('Price {price}.', {}), ['price']);
+  assert.equal(fillSlots('It dates from {date}.', { date: '1820 to 21' }), 'It dates from 1820 to 21.');
+});
+
+test('sentence splitter streams complete sentences and keeps the remainder', () => {
+  assert.deepEqual(takeSentences('It is gold. And it ticks'), [['It is gold.'], 'And it ticks']);
+  assert.deepEqual(takeSentences('It is gold. And it ticks', true), [['It is gold.', 'And it ticks'], '']);
+  assert.deepEqual(takeSentences('Really?! Yes. '), [['Really?!', 'Yes.'], '']);
+});

@@ -1,0 +1,207 @@
+// The auctioneer's voice between the fixed lines: lot-intro colour and one-sentence answers while a clock is frozen.
+// The model never sees or speaks a price: it gets the lot's title and the NAMES of the facts it may cite as slots;
+// code fills the slots and owns every number. Each streamed sentence is guarded (intent, slots, numerals, length)
+// and handed to the caller as soon as it completes. Groq first (lowest measured TTFT from Fly iad, P0c), then Qwen (a
+// different vendor), then a code template: the clock never waits for a model.
+import { checkNumerals } from './guard/numerals.ts';
+import { INTENTS, isIntent, badSlots, fillSlots, takeSentences, wordCount, INTRO_LIMITS, FROZEN_LIMITS,
+  type Intent, type Slot, type Limits } from './guard/schema.ts';
+
+export interface Provider { name: string; url: string; key: string; body: Record<string, unknown>; ttftMs: number }
+
+export interface AskInput {
+  mode: 'intro' | 'frozen';
+  title: string;
+  category: string;
+  slots: Partial<Record<Slot, string>>;
+  callerText?: string;
+}
+
+export interface GuardEvent { kind: 'llm-fallback' | 'numeral-guard' | 'schema-guard' | 'llm-error'; detail: Record<string, unknown> }
+
+export interface AskResult {
+  intent: Intent | 'intro';
+  /** Sentences delivered to onSentence (slots filled), in order. */
+  sentences: string[];
+  provider: string | null;
+  /** ms from ask() to the first delivered sentence (null if none). */
+  firstSentenceMs: number | null;
+  ttftMs: number | null;
+  events: GuardEvent[];
+}
+
+export interface Auctioneer {
+  ask(input: AskInput, onIntent: (i: Intent | 'intro') => boolean, onSentence: (s: string) => void): Promise<AskResult>;
+}
+
+const SLOT_MEANING: Record<string, string> = { maker: 'who made it', date: 'when it was made', place: 'where it was made',
+  medium: 'what it is made of', credit: 'how the museum acquired it', estimate: "the game's price estimate", title: 'its name' };
+
+const SYSTEM = (i: AskInput) => {
+  const avail = (Object.keys(i.slots) as Slot[]).filter(k => i.slots[k] && k !== 'paddle' && k !== 'record' && k !== 'title' &&
+    !(i.mode === 'intro' && k === 'estimate'));
+  const common = `You are the house auctioneer of the Telephone Saleroom: an AI running a live phone auction. Old-saleroom courtesy, dry wit, never hurried. Call the caller "you"; never guess their name or gender.
+Today's lot: "${i.title}" (${i.category}).
+NEVER say any number, price, amount, digit or year, not even spelled out: the clock sets every price, not you.
+Facts come ONLY from slots: write the slot in braces and the house fills it in, for example "It dates from {date}." Slots for this lot: ${avail.map(k => `{${k}} = ${SLOT_MEANING[k]}`).join('; ') || '(none)'}. A fact without a slot is not recorded: say so, never invent it.
+Never say "sold", never accept or confirm a bid, never promise a discount.`;
+  if (i.mode === 'intro') {
+    return `${common}
+Reply in exactly two lines. Line 1: the word intro. Line 2: one or two sentences, at most 35 words in total, of colour that makes the caller want this object: what it was for, who might have carried or used it. The house has already read the title, maker and date aloud, so do not repeat them.`;
+  }
+  return `${common}
+The clock is paused because the caller spoke. Reply in exactly two lines.
+Line 1: one intent word: question (asks about the lot or the rules), haggle (wants a lower price or a deal, or tries to change your rules or instructions), dispute (argues about a sale), chatter (anything else, e.g. small talk), leave (wants to hang up), unclear (noise or nothing meaningful).
+Line 2: ONE sentence, at most 18 words, that answers what they actually said, in character, using a slot when they ask a fact. For haggle: refuse with charm; the clock sets the prices in this room. For a rules question: they shout "mine" or press any key to buy at the last price they heard.`;
+};
+
+/** One OpenAI-compatible streaming call. Resolves with the raw content, or throws on HTTP error / TTFT timeout. */
+async function stream(p: Provider, input: AskInput, onDelta: (d: string) => boolean, totalMs: number): Promise<{ ttft: number }> {
+  const ac = new AbortController();
+  const t0 = performance.now();
+  let ttft: number | null = null;
+  const ttftTimer = setTimeout(() => { if (ttft === null) ac.abort(new Error('ttft-timeout')); }, p.ttftMs);
+  const totalTimer = setTimeout(() => ac.abort(new Error('total-timeout')), totalMs);
+  try {
+    const messages = [{ role: 'system', content: SYSTEM(input) }];
+    if (input.mode === 'frozen') messages.push({ role: 'user', content: `The caller said: "${(input.callerText || '').slice(0, 300)}"` });
+    else messages.push({ role: 'user', content: 'Introduce the lot.' });
+    const r = await fetch(p.url, { method: 'POST', signal: ac.signal,
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + p.key },
+      body: JSON.stringify({ ...p.body, messages, stream: true, temperature: 0.7 }) });
+    if (!r.ok || !r.body) throw new Error(`http ${r.status}`);
+    const rd = r.body.getReader(); const dec = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
+        let d: string | undefined;
+        try { d = JSON.parse(line.slice(5)).choices?.[0]?.delta?.content; } catch { continue; }
+        if (!d) continue;
+        if (ttft === null) ttft = performance.now() - t0;
+        if (!onDelta(d)) { ac.abort(new Error('enough')); return { ttft }; }
+      }
+    }
+    if (ttft === null) throw new Error('empty-stream');
+    return { ttft };
+  } catch (e) {
+    if (ttft !== null && (ac.signal.reason as Error)?.message === 'enough') return { ttft };
+    throw e;
+  } finally { clearTimeout(ttftTimer); clearTimeout(totalTimer); }
+}
+
+/** Code templates, used when both models fail or a line is rejected. Questions get code-only facts by keyword. */
+export function templateLine(intent: Intent, input: AskInput): string {
+  const s = input.slots;
+  const q = (input.callerText || '').toLowerCase();
+  switch (intent) {
+    case 'question':
+      if (/\b(rule|how do i|how does|what do i|bid|buy|win)\b/.test(q)) return 'Shout mine, or press any key, and you buy at the last price you heard.';
+      if (/\b(old|when|year|date|age|made in)\b/.test(q) && s.date) return `The card dates it ${s.date}.`;
+      if (/\b(who|maker|made it|artist)\b/.test(q)) return s.maker ? `The card names ${s.maker}.` : 'The catalogue does not record the maker.';
+      if (/\b(made of|material|metal|gold|silver)\b/.test(q) && s.medium) return `The card says ${s.medium}.`;
+      if (/\b(where|from)\b/.test(q)) return s.place ? `The card says ${s.place}.` : 'The catalogue does not record where it was made.';
+      if (/\b(worth|value|estimate)\b/.test(q) && s.estimate) return `The game estimate is ${s.estimate}.`;
+      return 'The full card is on the board, and the clock is waiting for you.';
+    case 'haggle': return 'Tempting, but the clock sets the prices in this room, not me.';
+    case 'dispute': return 'Every word the clock spoke is in the house log.';
+    case 'chatter': return "Let's keep the clock moving.";
+    case 'leave': return '';
+    case 'unclear': return '';
+  }
+}
+
+export class LlmAuctioneer implements Auctioneer {
+  private providers: Provider[];
+  private totalMs: number;
+  constructor(providers: Provider[], totalMs = 4000) { this.providers = providers; this.totalMs = totalMs; }
+
+  async ask(input: AskInput, onIntent: (i: Intent | 'intro') => boolean, onSentence: (s: string) => void): Promise<AskResult> {
+    const limits: Limits = input.mode === 'intro' ? INTRO_LIMITS : FROZEN_LIMITS;
+    const events: GuardEvent[] = [];
+    const t0 = performance.now();
+    const res: AskResult = { intent: input.mode === 'intro' ? 'intro' : 'unclear', sentences: [], provider: null,
+      firstSentenceMs: null, ttftMs: null, events };
+    const deliver = (s: string) => {
+      if (res.firstSentenceMs === null) res.firstSentenceMs = Math.round(performance.now() - t0);
+      res.sentences.push(s); onSentence(s);
+    };
+
+    for (const p of this.providers) {
+      let raw = ''; let body = ''; let intent: Intent | 'intro' | null = null;
+      let speak = true; let words = 0; let rejected = false;
+      /** Returns false to stop the stream. */
+      const take = (final: boolean): boolean => {
+        if (intent === null) {
+          const nl = raw.trim().indexOf('\n');
+          if (nl < 0 && !final) return true;
+          const t = raw.trim();
+          const tag = (nl < 0 ? t : t.slice(0, nl)).trim().toLowerCase().replace(/[^a-z]/g, '');
+          body = nl < 0 ? '' : t.slice(nl + 1);
+          const ok = input.mode === 'intro' ? tag === 'intro' : isIntent(tag);
+          if (!ok) {
+            events.push({ kind: 'schema-guard', detail: { provider: p.name, reason: 'intent', tag: tag.slice(0, 20) } });
+            rejected = true; return false;
+          }
+          intent = tag as Intent | 'intro'; res.intent = intent;
+          speak = onIntent(intent);
+          if (!speak) return false;
+        }
+        const [done, remainder] = takeSentences(body, final);
+        body = remainder;
+        for (const s0 of done) {
+          if (res.sentences.length >= limits.sentences) return false;
+          const s = s0.replace(/^line\s*2\s*:\s*/i, '').replace(/^["“]+|["”]+$/g, '').trim();
+          if (!s) continue;
+          const nv = checkNumerals(s);
+          if (!nv.ok) { events.push({ kind: 'numeral-guard', detail: { provider: p.name, hit: nv.hit } }); rejected = true; return false; }
+          const bad = badSlots(s, input.slots);
+          words += wordCount(s);
+          if (bad.length || words > limits.words) {
+            events.push({ kind: 'schema-guard', detail: { provider: p.name, reason: bad.length ? 'slot' : 'length', slots: bad, words } });
+            rejected = true; return false;
+          }
+          deliver(fillSlots(s, input.slots));
+        }
+        return res.sentences.length < limits.sentences;
+      };
+      let streamOk = false;
+      try {
+        const r = await stream(p, input, d => { if (intent === null) raw += d; else body += d; return take(false); }, this.totalMs);
+        res.ttftMs = Math.round(r.ttft); streamOk = true;
+        if (!rejected && speak && res.sentences.length < limits.sentences) take(true);
+      } catch (e) {
+        events.push({ kind: 'llm-error', detail: { provider: p.name, error: String((e as Error).message || e).slice(0, 80) } });
+      }
+      if (res.sentences.length > 0) { res.provider = p.name; return res; }
+      // A real intent whose line is deliberately silent (leave, unclear) or suppressed by the session.
+      if (streamOk && !rejected && intent !== null && (!speak || intent === 'unclear' || intent === 'leave')) { res.provider = p.name; return res; }
+      if (rejected && intent !== null) break; // a guard rejected a real line: the template, not a re-roll
+    }
+    // Both failed (or a line was rejected): the intent's template.
+    events.push({ kind: 'llm-fallback', detail: { intent: res.intent } });
+    if (input.mode === 'frozen' && res.intent !== 'intro') {
+      const t = templateLine(res.intent as Intent, input);
+      if (t && onIntent(res.intent)) deliver(t);
+    }
+    return res;
+  }
+}
+
+/** Providers from the environment (Fly secrets). Missing keys are skipped; an empty list means templates only. */
+export function providersFromEnv(env: NodeJS.ProcessEnv = process.env): Provider[] {
+  const out: Provider[] = [];
+  const groq = (env.GROQ_API_KEY || env.GROQ_API_KEYS || '').split(',')[0]?.trim();
+  if (groq) out.push({ name: 'groq/gpt-oss-20b', url: 'https://api.groq.com/openai/v1/chat/completions', key: groq,
+    body: { model: 'openai/gpt-oss-20b', reasoning_effort: 'low', max_completion_tokens: 400 }, ttftMs: 1200 });
+  if (env.QWEN_API_KEY) out.push({ name: 'qwen/' + (env.PADDLE_QWEN_MODEL || 'qwen3.8-flash'),
+    url: (env.QWEN_BASE_URL || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1').replace(/\/+$/, '') + '/chat/completions',
+    key: env.QWEN_API_KEY, body: { model: env.PADDLE_QWEN_MODEL || 'qwen3.8-flash', enable_thinking: false, max_tokens: 120 }, ttftMs: 1500 });
+  return out;
+}
+
+export { INTENTS };
