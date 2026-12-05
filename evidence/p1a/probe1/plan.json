@@ -1,0 +1,73 @@
+{
+ "seed": 11,
+ "lead": 1500,
+ "period": 18000,
+ "actions": [
+  "none",
+  "dtmf",
+  "mine",
+  "none",
+  "dtmf",
+  "mine",
+  "dtmf",
+  "mine"
+ ],
+ "events": [
+  {
+   "round": 0,
+   "action": "none",
+   "d_ms": 7705,
+   "at_ms": 9205
+  },
+  {
+   "round": 1,
+   "action": "dtmf",
+   "d_ms": 11092,
+   "at_ms": 30592
+  },
+  {
+   "round": 2,
+   "action": "mine",
+   "d_ms": 8585,
+   "at_ms": 46085,
+   "voice": "Daniel",
+   "clip_ms": 710
+  },
+  {
+   "round": 3,
+   "action": "none",
+   "d_ms": 7701,
+   "at_ms": 63201
+  },
+  {
+   "round": 4,
+   "action": "dtmf",
+   "d_ms": 8160,
+   "at_ms": 81660
+  },
+  {
+   "round": 5,
+   "action": "mine",
+   "d_ms": 11004,
+   "at_ms": 102504,
+   "voice": "Karen",
+   "clip_ms": 664
+  },
+  {
+   "round": 6,
+   "action": "dtmf",
+   "d_ms": 5555,
+   "at_ms": 115055
+  },
+  {
+   "round": 7,
+   "action": "mine",
+   "d_ms": 5512,
+   "at_ms": 133012,
+   "voice": "Karen",
+   "clip_ms": 664
+  }
+ ],
+ "digits": "30592:1,81660:1,115055:1",
+ "total_ms": 151500
+}

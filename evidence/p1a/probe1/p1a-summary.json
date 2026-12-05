@@ -1,0 +1,485 @@
+{
+ "call": {
+  "sid": "CAf1e5165a37b3aed1e249085dd06ed431",
+  "status": "completed",
+  "direction": "inbound",
+  "duration": "163",
+  "price": null,
+  "price_unit": "USD",
+  "start_time": "Sat, 05 Dec 2026 00:08:28 +0000",
+  "end_time": "Sat, 05 Dec 2026 00:11:11 +0000",
+  "answered_by": null
+ },
+ "recordings": [
+  {
+   "sid": "RE9c99207d3499f94bae11df1e8413e033",
+   "status": "completed",
+   "channels": 2,
+   "duration": "163",
+   "price": null,
+   "price_unit": "USD",
+   "source": "StartCallRecordingAPI",
+   "start_time": "Sat, 05 Dec 2026 00:08:29 +0000",
+   "track": null
+  }
+ ],
+ "item3_shapes": {
+  "setup": {
+   "keys": [
+    "accountSid",
+    "applicationSid",
+    "callSid",
+    "callStatus",
+    "callType",
+    "callerName",
+    "connectionType",
+    "customParameters",
+    "direction",
+    "forwardedFrom",
+    "from",
+    "parentCallSid",
+    "sessionId",
+    "to",
+    "type"
+   ],
+   "example": {
+    "type": "setup",
+    "parentCallSid": "",
+    "forwardedFrom": "",
+    "callerName": "",
+    "direction": "inbound",
+    "callType": "CLIENT",
+    "callStatus": "RINGING",
+    "applicationSid": "AP[app]",
+    "connectionType": "initial"
+   }
+  },
+  "info:configUpdated": {
+   "keys": [
+    "name",
+    "type",
+    "value"
+   ],
+   "example": {
+    "keys": [
+     "session"
+    ]
+   }
+  },
+  "info:agentSpeaking": {
+   "keys": [
+    "name",
+    "type",
+    "value"
+   ],
+   "example": "on"
+  },
+  "info:tokensPlayed": {
+   "keys": [
+    "name",
+    "type",
+    "value"
+   ],
+   "example": "Telephone saleroom."
+  },
+  "dtmf": {
+   "keys": [
+    "digit",
+    "type"
+   ],
+   "example": {
+    "type": "dtmf",
+    "digit": "9"
+   }
+  },
+  "interrupt": {
+   "keys": [
+    "durationUntilInterruptMs",
+    "type",
+    "utteranceUntilInterrupt"
+   ],
+   "example": {
+    "type": "interrupt",
+    "utteranceUntilInterrupt": "Now at three twenty, who will take it",
+    "durationUntilInterruptMs": 1444
+   }
+  },
+  "info:clientSpeaking": {
+   "keys": [
+    "name",
+    "type",
+    "value"
+   ],
+   "example": "on"
+  },
+  "prompt": {
+   "keys": [
+    "lang",
+    "last",
+    "turnState",
+    "type",
+    "voicePrompt"
+   ],
+   "example": {
+    "type": "prompt",
+    "voicePrompt": "Mine.",
+    "lang": "en-US",
+    "last": false,
+    "turnState": "start"
+   }
+  }
+ },
+ "item3_messages_within_5ms_of_interrupt": [
+  [
+   "in-dtmf",
+   "in-info:agentSpeaking=off",
+   "in-info:tokensPlayed=Now at three",
+   "in-interrupt"
+  ],
+  [
+   "in-info:clientSpeaking=on",
+   "in-info:agentSpeaking=off",
+   "in-info:tokensPlayed=Now at three",
+   "in-interrupt",
+   "in-prompt"
+  ],
+  [
+   "in-dtmf",
+   "in-info:agentSpeaking=off",
+   "in-info:tokensPlayed=Now at three",
+   "in-interrupt"
+  ],
+  [
+   "in-info:clientSpeaking=on",
+   "in-info:agentSpeaking=off",
+   "in-info:tokensPlayed=Now at two ",
+   "in-interrupt",
+   "in-prompt"
+  ],
+  [
+   "in-dtmf",
+   "in-info:agentSpeaking=off",
+   "in-info:tokensPlayed=Now at ",
+   "in-interrupt"
+  ],
+  [
+   "in-info:clientSpeaking=on",
+   "in-info:agentSpeaking=off",
+   "in-info:tokensPlayed=Now at ",
+   "in-interrupt",
+   "in-prompt"
+  ]
+ ],
+ "item13_send_to_agent_speaking_on_ms": {
+  "n": 39,
+  "p50": 216.1,
+  "p90": 232.6,
+  "min": 196.1,
+  "max": 240.0
+ },
+ "clock_play_ms_agentSpeaking_on_to_tokensPlayed": {
+  "n": 33,
+  "p50": 1776.5,
+  "p90": 2029.8,
+  "min": 1521.9,
+  "max": 2098.0
+ },
+ "clock_cycle_send_to_tokensPlayed_ms": {
+  "n": 33,
+  "p50": 2012.2,
+  "p90": 2258.9,
+  "min": 1718.0,
+  "max": 2299.1
+ },
+ "item13_gap_ms": {
+  "n": 31,
+  "p50": 215.4,
+  "p90": 226.5,
+  "min": 198.1,
+  "max": 238.1
+ },
+ "item13_gap_share_of_clock_time": 0.109,
+ "item4_dtmf": [
+  {
+   "round": 1,
+   "interrupt_after_ms": 1.5,
+   "utterance": "Now at three twenty, who will take it"
+  },
+  {
+   "round": 4,
+   "interrupt_after_ms": 2.1,
+   "utterance": "Now at three sixty, who"
+  },
+  {
+   "round": 6,
+   "interrupt_after_ms": 2.7,
+   "utterance": "Now at "
+  }
+ ],
+ "item5_recording": {
+  "agent_channel": 1,
+  "offset_fit_residual_ms": {
+   "n": 55,
+   "p50": 12.9,
+   "p90": 50.2,
+   "min": 0.0,
+   "max": 89.8
+  },
+  "phrases": [
+   {
+    "round": 0,
+    "price": 500,
+    "audio_ms": 1320,
+    "price_word_end_ms": 830,
+    "whisper": "now at 500 who will take it"
+   },
+   {
+    "round": 0,
+    "price": 480,
+    "audio_ms": 1350,
+    "price_word_end_ms": 790,
+    "whisper": "now at 480 who will take it"
+   },
+   {
+    "round": 0,
+    "price": 460,
+    "audio_ms": 1550,
+    "price_word_end_ms": 990,
+    "whisper": "now at 460 who will take it"
+   },
+   {
+    "round": 0,
+    "price": 440,
+    "audio_ms": 1750,
+    "price_word_end_ms": 1060,
+    "whisper": "now at 440 who will take it"
+   },
+   {
+    "round": 0,
+    "price": 420,
+    "audio_ms": 1540,
+    "price_word_end_ms": 930,
+    "whisper": "now at 420 who will take it"
+   },
+   {
+    "round": 0,
+    "price": 400,
+    "audio_ms": 1630,
+    "price_word_end_ms": 1000,
+    "whisper": "now at 400 who will take it"
+   },
+   {
+    "round": 0,
+    "price": 380,
+    "audio_ms": 1220,
+    "price_word_end_ms": 680,
+    "whisper": "now at 380 who will take it"
+   },
+   {
+    "round": 1,
+    "price": 480,
+    "audio_ms": 1320,
+    "price_word_end_ms": 700,
+    "whisper": "now at 480 who will take it now"
+   },
+   {
+    "round": 1,
+    "price": 440,
+    "audio_ms": 1750,
+    "price_word_end_ms": 820,
+    "whisper": "at 440 who will take it now"
+   },
+   {
+    "round": 1,
+    "price": 400,
+    "audio_ms": 1630,
+    "price_word_end_ms": 1000,
+    "whisper": "at 400 who will take it now"
+   },
+   {
+    "round": 1,
+    "price": 360,
+    "audio_ms": 1470,
+    "price_word_end_ms": 570,
+    "whisper": "at 360 who will take it"
+   },
+   {
+    "round": 2,
+    "price": 460,
+    "audio_ms": 1650,
+    "price_word_end_ms": 1080,
+    "whisper": "now at 460 who will take it"
+   },
+   {
+    "round": 2,
+    "price": 435,
+    "audio_ms": 1480,
+    "price_word_end_ms": 910,
+    "whisper": "now at 435 who will take it"
+   },
+   {
+    "round": 2,
+    "price": 410,
+    "audio_ms": 1740,
+    "price_word_end_ms": 1090,
+    "whisper": "now at 410 who will take it"
+   },
+   {
+    "round": 3,
+    "price": 440,
+    "audio_ms": 1350,
+    "price_word_end_ms": 810,
+    "whisper": "at 440 who will take it"
+   },
+   {
+    "round": 3,
+    "price": 390,
+    "audio_ms": 1280,
+    "price_word_end_ms": 720,
+    "whisper": "now at 390 who will take it"
+   },
+   {
+    "round": 3,
+    "price": 340,
+    "audio_ms": 1270,
+    "price_word_end_ms": 760,
+    "whisper": "now at 340 who will take it"
+   },
+   {
+    "round": 3,
+    "price": 290,
+    "audio_ms": 1270,
+    "price_word_end_ms": 700,
+    "whisper": "now at 290 who will take it"
+   },
+   {
+    "round": 3,
+    "price": 240,
+    "audio_ms": 1250,
+    "price_word_end_ms": 680,
+    "whisper": "now at 240 who will take it"
+   },
+   {
+    "round": 3,
+    "price": 190,
+    "audio_ms": 1510,
+    "price_word_end_ms": 800,
+    "whisper": "now at 190 who will take it"
+   },
+   {
+    "round": 3,
+    "price": 140,
+    "audio_ms": 1190,
+    "price_word_end_ms": 660,
+    "whisper": "now at 140 who will take it"
+   },
+   {
+    "round": 4,
+    "price": 420,
+    "audio_ms": 1340,
+    "price_word_end_ms": 690,
+    "whisper": "at 420 who will take it now"
+   },
+   {
+    "round": 4,
+    "price": 400,
+    "audio_ms": 1630,
+    "price_word_end_ms": 560,
+    "whisper": "at 400 who will take it now"
+   },
+   {
+    "round": 4,
+    "price": 380,
+    "audio_ms": 1220,
+    "price_word_end_ms": 600,
+    "whisper": "at 380 who will take it"
+   },
+   {
+    "round": 5,
+    "price": 400,
+    "audio_ms": 1410,
+    "price_word_end_ms": 870,
+    "whisper": "now at 400 who will take it"
+   },
+   {
+    "round": 5,
+    "price": 360,
+    "audio_ms": 1470,
+    "price_word_end_ms": 850,
+    "whisper": "now at 360 who will take it"
+   },
+   {
+    "round": 5,
+    "price": 320,
+    "audio_ms": 1310,
+    "price_word_end_ms": 750,
+    "whisper": "now at 320 who will take it"
+   },
+   {
+    "round": 5,
+    "price": 280,
+    "audio_ms": 1510,
+    "price_word_end_ms": 930,
+    "whisper": "now at 280 who will take it"
+   },
+   {
+    "round": 5,
+    "price": 240,
+    "audio_ms": 1250,
+    "price_word_end_ms": 700,
+    "whisper": "now at 240 who will take it"
+   },
+   {
+    "round": 6,
+    "price": 380,
+    "audio_ms": 1350,
+    "price_word_end_ms": 790,
+    "whisper": "at 380 who will take it"
+   },
+   {
+    "round": 6,
+    "price": 355,
+    "audio_ms": 1530,
+    "price_word_end_ms": 910,
+    "whisper": "now at 355 who will take it"
+   },
+   {
+    "round": 7,
+    "price": 360,
+    "audio_ms": 1480,
+    "price_word_end_ms": 580,
+    "whisper": "now at 360 who will take it"
+   },
+   {
+    "round": 7,
+    "price": 310,
+    "audio_ms": 1740,
+    "price_word_end_ms": 1110,
+    "whisper": "now at 310 who will take it"
+   }
+  ],
+  "audio_ms": {
+   "n": 33,
+   "p50": 1470.0,
+   "p90": 1722.0,
+   "min": 1190,
+   "max": 1750
+  },
+  "price_word_end_from_audio_onset_ms": {
+   "n": 33,
+   "p50": 800.0,
+   "p90": 1048.0,
+   "min": 560,
+   "max": 1110
+  },
+  "price_word_end_from_send_ms": {
+   "n": 33,
+   "p50": 1016.1,
+   "p90": 1264.1,
+   "min": 776.1,
+   "max": 1326.1
+  },
+  "phrases_over_1500ms": 13
+ },
+ "n_clock_phrases": 39
+}

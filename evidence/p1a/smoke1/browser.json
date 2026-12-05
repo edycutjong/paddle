@@ -1,0 +1,23 @@
+{
+ "sid": "CAf4df7ba403d41c9551e9b90f9401d934",
+ "acceptWall": 1796429064235,
+ "goWall": 1796429066238,
+ "params": {
+  "profile": "baseline"
+ },
+ "digits": "",
+ "log": [
+  [
+   1841.2999999970198,
+   "accept"
+  ],
+  [
+   4053.5,
+   "go"
+  ],
+  [
+   34474.70000000298,
+   "disconnect"
+  ]
+ ]
+}
