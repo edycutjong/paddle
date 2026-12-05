@@ -44,7 +44,7 @@ server. The agent evals (`evidence/p1b/evals-*.json`) are separate runs against 
 
 Directory names are scenario names. `A`, `C-old` and `D-old-c6` are earlier runs of A-core, C-llm-down and
 D-background-cap on older builds. The audio itself stays out of git: Twilio stores each recording under the SID in
-`recordings.json`. One exception: an 11.1 s excerpt of call A-core, played on `/about` (`public/site/lot1-e69d1e.mp3`).
+`recordings.json`. One exception: an 11.1 s excerpt of call A-core, played on `/about` and `/pitch` (`public/site/lot1-e69d1e.mp3`).
 
 ## Definitions
 

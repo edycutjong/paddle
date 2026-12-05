@@ -1,6 +1,36 @@
 {
  "what": "The test harness log: every scripted ElevenLabs clip it played into the /judge page microphone during the filmed call, each fired by an event in the server log (clock = a price line sent; played = ConversationRelay reported the line played).",
  "clock": "fired_wall_ms is the harness machine clock. approx_recording_s assumes that clock agrees with the server clock (both NTP); the caller channel of the recording (whisper-caller.json) is the authoritative timing.",
+ "clips": {
+  "mine": {
+   "text": "Mine!",
+   "tts": "ElevenLabs text-to-speech",
+   "model": "eleven_multilingual_v2",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "generated_utc": "2026-12-05T09:41:06Z"
+  },
+  "how-old": {
+   "text": "How old is it?",
+   "tts": "ElevenLabs text-to-speech",
+   "model": "eleven_multilingual_v2",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "generated_utc": "2026-12-05T09:41:28Z"
+  },
+  "uh-huh": {
+   "text": "Uh-huh.",
+   "tts": "ElevenLabs text-to-speech",
+   "model": "eleven_multilingual_v2",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "generated_utc": "2026-12-05T09:41:07Z"
+  },
+  "haggle": {
+   "text": "Oh, come on, let me have it for fifty.",
+   "tts": "ElevenLabs text-to-speech",
+   "model": "eleven_multilingual_v2",
+   "voice_id": "cgSgspJ2msm6clMCkdW9",
+   "generated_utc": "2026-12-05T09:41:08Z"
+  }
+ },
  "harness": "puppeteer-core driving headless Chrome on the live /judge page: it pressed Call the saleroom (Twilio Voice JS SDK) and a WebAudio microphone shim played each clip into the call when the server log showed the trigger event.",
  "onset_method": "caller_channel_onset_s: Twilio recording, caller channel, 10 ms RMS windows, first window above 10 % of the loudest window within 1 s of the harness time.",
  "harness_minus_recording_median_s": 0.12,
