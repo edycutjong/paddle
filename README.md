@@ -1,12 +1,15 @@
 <div align="center">
+  <img src="docs/assets/icon.svg" width="96" height="96" alt="Paddle mark: a bidder's paddle whose face is the saleroom clock, stopped on a red sold dot">
   <h1>Paddle 🔨</h1>
   <p><em>A phone auction you win by interrupting. The price falls, you shout "mine!", and you pay the last price you fully heard.</em></p>
 
+  <img src="docs/assets/readme-hero-animated.svg" alt="Paddle — a phone auction you win by interrupting: the price clock counts down and you pay the last price you fully heard. The bulb stops on 180 the instant you shout Mine! Every lower price you never heard goes dark." width="100%">
+
   <br/>
 
-  [![Call the saleroom](https://img.shields.io/badge/📞_Call-+1_(405)_864--4630-b8860b?style=for-the-badge)](tel:+14058644630)
-  [![Live Saleroom](https://img.shields.io/badge/🚀_Live-Saleroom-06b6d4?style=for-the-badge)](https://paddle-saleroom.fly.dev/)
-  [![Call from your browser](https://img.shields.io/badge/🎙️_Call-From_the_browser-ef4444?style=for-the-badge)](https://paddle-saleroom.fly.dev/judge)
+  [![Call the saleroom](https://img.shields.io/badge/📞_Call-+1_(405)_864--4630-F4A93C?style=for-the-badge)](tel:+14058644630)
+  [![Live Saleroom](https://img.shields.io/badge/🚀_Live-Saleroom-12291F?style=for-the-badge)](https://paddle-saleroom.fly.dev/)
+  [![Call from your browser](https://img.shields.io/badge/🎙️_Call-From_the_browser-2C4639?style=for-the-badge)](https://paddle-saleroom.fly.dev/judge)
   [![Built for Twilio](https://img.shields.io/badge/Twilio-Voice_AI_Hackathon-f22f46?style=for-the-badge)](https://twilio.devpost.com/)
 
   <br/>
