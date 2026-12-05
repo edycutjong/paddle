@@ -100,7 +100,7 @@ export function roundPlan(lot: Lot, callSid: string, teaching: boolean, roomOver
   return { lot, ladder, roomPrice: Math.max(lot.floor, Math.min(room, lot.start)), teaching, roomBidder };
 }
 
-export interface DemoSeedLot { id: number; start: number; step: number; floor: number; room: number }
+export interface DemoSeedLot { id: number; start: number; step: number; floor: number; room: number; estLow?: number; estHigh?: number }
 
 /** The demo seed (data/demo-seed.json): fixed lots, starts and room reserves, applied only to allow-listed callers. */
 export function demoLots(pool: PoolObject[], seed: DemoSeedLot[], day: string): { lots: Lot[]; rooms: number[] } {
@@ -108,7 +108,7 @@ export function demoLots(pool: PoolObject[], seed: DemoSeedLot[], day: string): 
     const obj = pool.find(o => o.id === s.id);
     if (!obj) throw new Error(`demo seed object ${s.id} not in pool`);
     const gv = gameValues(s.id);
-    return { day, lotNo: i + 1, obj, estLow: gv.estLow, estHigh: gv.estHigh, start: s.start, step: s.step, floor: s.floor };
+    return { day, lotNo: i + 1, obj, estLow: s.estLow ?? gv.estLow, estHigh: s.estHigh ?? gv.estHigh, start: s.start, step: s.step, floor: s.floor };
   });
   return { lots, rooms: seed.map(s => s.room) };
 }

@@ -7,9 +7,10 @@ export const SLOTS = ['title', 'maker', 'date', 'place', 'medium', 'credit', 'es
 export type Slot = typeof SLOTS[number];
 
 export interface Limits { sentences: number; words: number }
-/** Lot intro colour: ≤2 sentences, ≤40 words. While a clock is frozen: ≤1 sentence, ≤20 words (a one-second question
+/** Lot intro colour: 1 sentence, ≤25 words (P1b real call A: a 2-sentence, 40-word colour line played 12.8 s and
+ *  pushed the clock behind the caller's ear; the spec's ≤2/≤40 is tightened). While a clock is frozen: ≤1 sentence, ≤20 words (a one-second question
  *  never buys fifteen seconds of patter). */
-export const INTRO_LIMITS: Limits = { sentences: 2, words: 40 };
+export const INTRO_LIMITS: Limits = { sentences: 1, words: 25 };
 export const FROZEN_LIMITS: Limits = { sentences: 1, words: 20 };
 
 export const wordCount = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;

@@ -38,8 +38,9 @@ const SLOT_MEANING: Record<string, string> = { maker: 'who made it', date: 'when
   medium: 'what it is made of', credit: 'how the museum acquired it', estimate: "the game's price estimate", title: 'its name' };
 
 const SYSTEM = (i: AskInput) => {
+  // The intro may only cite what it is made of; answers may cite any card fact.
   const avail = (Object.keys(i.slots) as Slot[]).filter(k => i.slots[k] && k !== 'paddle' && k !== 'record' && k !== 'title' &&
-    !(i.mode === 'intro' && k === 'estimate'));
+    (i.mode !== 'intro' || k === 'medium'));
   const common = `You are the house auctioneer of the Telephone Saleroom: an AI running a live phone auction. Old-saleroom courtesy, dry wit, never hurried. Call the caller "you"; never guess their name or gender.
 Today's lot: "${i.title}" (${i.category}).
 NEVER say any number, price, amount, digit or year, not even spelled out: the clock sets every price, not you.
@@ -47,7 +48,7 @@ Facts come ONLY from slots: write the slot in braces and the house fills it in, 
 Never say "sold", never accept or confirm a bid, never promise a discount.`;
   if (i.mode === 'intro') {
     return `${common}
-Reply in exactly two lines. Line 1: the word intro. Line 2: one or two sentences, at most 35 words in total, of colour that makes the caller want this object: what it was for, who might have carried or used it. The house has already read the title, maker and date aloud, so do not repeat them.`;
+Reply in exactly two lines. Line 1: the word intro. Line 2: ONE sentence, at most 22 words, that makes the caller want this object. Use imagination, never history: begin with "Picture" or "Imagine" and say what it might have been used for. Never claim who owned it, where it has been, or anything else not in a slot. The house has already read the title, maker and date aloud: do not repeat them.`;
   }
   return `${common}
 The clock is paused because the caller spoke. Reply in exactly two lines.

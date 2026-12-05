@@ -91,3 +91,10 @@ test('no-interrupt rule: never the in-flight phrase unless its price words are c
   assert.equal(noInterruptPrice(sent, 3100).by, 'timing');
   assert.equal(noInterruptPrice([], 1000).price, null);
 });
+
+test('real call A (P1b): "Still at two " after two forty was heard is a clean A2 at 240, not a tie', () => {
+  const sent = [...intro, clock(300), clock(280), clock(260), clock(240), line('It dates from 19th century. '),
+    { seq: seq++, price: 240, text: 'Still at two forty, who will take it? ' }];
+  const h = resolve(sent, 'Still at two ');
+  assert.deepEqual([h.price, h.rule, h.ambiguous], [240, 'A2', false]);
+});

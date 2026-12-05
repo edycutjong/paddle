@@ -113,7 +113,8 @@ function decide(sent: SentPhrase[], pws: PW[], start: number, flat: { w: string;
     break;
   }
   const base = { alignedFrom: sent[start].seq, alignedWords: n, partialLast: partial };
-  if (tie) return { price: tie.price, rule: 'A2+tie', ambiguous: true, matchedSeq: tie.seq, ...base };
+  // A half-spoken "Still at X" after X was already heard is no tie: the price is the same either way.
+  if (tie && tie.price !== best?.price) return { price: tie.price, rule: 'A2+tie', ambiguous: true, matchedSeq: tie.seq, ...base };
   return { price: best?.price ?? null, rule: 'A2', ambiguous: false, matchedSeq: best?.seq ?? null, ...base };
 }
 

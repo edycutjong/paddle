@@ -78,6 +78,9 @@ interface Round {
 }
 
 const pw = priceWords;
+const lowerFirst = (x: string) => (/^[A-Z][a-z]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x);
+/** Rough spoken length of a line (P1a: a 7-word clock phrase plays p50 1.47 s ≈ 0.21 s/word; 0.33 s/word is generous). */
+export const estSpeechMs = (text: string) => 250 + 330 * text.trim().split(/\s+/).filter(Boolean).length;
 const spokenDate = (d: string) => d.replace(/\bca\.\s*/g, 'circa ').replace(/[–—-]/g, ' to ').replace(/\s+/g, ' ').trim();
 
 export const LINES = {
@@ -118,6 +121,8 @@ export class Session {
   private waitTimer: unknown = null;
   private buffered: { kind: 'dtmf' | 'prompt'; m: Record<string, unknown>; t: number } | null = null;
   private askId = 0;
+  /** When the audio already queued at ConversationRelay should have finished (estimate; reset on interrupt). */
+  private audioFreeAt = 0;
   private noBidSaid = false;
   private leaveAsked = false;
   private capHit = false;
@@ -150,11 +155,15 @@ export class Session {
     const row = this.d.log.add('out-text', { round: this.r?.k ?? null, seq: this.seq, price: o.price ?? null, text, kind: o.kind, interruptible });
     const s: SentRow = { seq: this.seq++, price: o.price ?? null, text, t: this.now(), kind: o.kind };
     void row;
+    this.audioFreeAt = Math.max(this.now(), this.audioFreeAt) + estSpeechMs(text);
     this.r?.sent.push(s);
     if (o.gate) {
       const p = { seq: s.seq, text, kind: o.kind, t: s.t, round: this.r?.k ?? -1 };
       this.pending = p;
-      const ms = o.kind === 'clock' ? this.t.playedFallbackMs : this.t.lineFallbackMs;
+      // Fall back only once the queued audio should have finished, plus a margin: a long intro ahead of a clock phrase
+      // must not make the clock queue behind the caller's ear (real call A, P1b).
+      const margin = o.kind === 'clock' ? this.t.playedFallbackMs : this.t.lineFallbackMs;
+      const ms = Math.max(0, this.audioFreeAt - this.now()) + margin - (o.kind === 'clock' ? estSpeechMs(text) : 0);
       this.later(() => {
         if (this.pending === p) { this.d.log.add('pace-fallback', { seq: p.seq, kind: p.kind }); this.pending = null; this.played(p.kind, p.round); }
       }, ms);
@@ -202,7 +211,7 @@ export class Session {
   private askInput(mode: 'intro' | 'frozen', plan: RoundPlan, callerText?: string): AskInput {
     const o = plan.lot.obj;
     const slots: Partial<Record<Slot, string>> = { title: o.title, maker: o.maker, date: spokenDate(o.date), place: o.place,
-      medium: o.medium.split(';')[0].replace(/^[A-Za-z ]+:\s*/, ''), credit: o.credit,
+      medium: lowerFirst(o.medium.split(';')[0].replace(/^[A-Za-z ]+:\s*/, '')), credit: o.credit,
       estimate: `${pw(plan.lot.estLow)} to ${pw(plan.lot.estHigh)}` };
     return { mode, title: o.title, category: o.category, slots, callerText };
   }
@@ -302,6 +311,7 @@ export class Session {
   }
 
   private onInterrupt(m: Record<string, unknown>) {
+    this.audioFreeAt = this.now(); // CR stops playback and drops queued tokens on an interrupt
     const text = String(m.utteranceUntilInterrupt ?? '');
     const durMs = typeof m.durationUntilInterruptMs === 'number' ? m.durationUntilInterruptMs : null;
     if (this.state === 'clock' || this.state === 'answer' || this.state === 'intro') return this.freeze({ text, durMs });
