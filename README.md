@@ -16,6 +16,7 @@
   [![Demo video](https://img.shields.io/badge/▶_Demo-Video_(2:50)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/dfzGd-xPqw8)
   [![Write-up on dev.to](https://img.shields.io/badge/✍️_Write--up-dev.to-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/edycutjong/what-did-the-caller-actually-hear-pricing-a-phone-auction-on-conversationrelay-interrupts-1p4i)
   [![Launch post on X](https://img.shields.io/badge/Launch_post-on_X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/edycutjong/status/2131714486910509485)
+  [![Devpost submission](https://img.shields.io/badge/Devpost-Submission-003E54?style=for-the-badge&logo=devpost&logoColor=white)](https://devpost.com/software/paddle-zifj7t)
   [![Built for Twilio](https://img.shields.io/badge/Twilio-Voice_AI_Hackathon-f22f46?style=for-the-badge)](https://twilio.devpost.com/)
 
   <br/>
@@ -263,6 +264,7 @@ test/            170 tests and recorded-call fixtures
 
 ## 📽️ Demo Materials
 
+- **Devpost submission:** https://devpost.com/software/paddle-zifj7t
 - **Demo video (2:50):** https://youtu.be/dfzGd-xPqw8: one real ConversationRelay call from 0:00, scripted test caller, labelled on screen
 - **Live:** https://paddle.edycu.dev · call from the browser: https://paddle.edycu.dev/judge · or dial +1 (405) 864-4630 (handset path not yet verified, see limit 1)
 - **Landing page:** https://paddle.edycu.dev/about · **pitch deck:** https://paddle.edycu.dev/pitch
