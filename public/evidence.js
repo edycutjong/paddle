@@ -11,7 +11,8 @@ const head = (...cols) => h('thead', {}, h('tr', {}, cols.map(c => h('th', { tex
 
 const [sum, rows] = await Promise.all([fetch('/api/evidence/summary').then(r => r.json()), fetch('/api/evidence/rows').then(r => r.json())]);
 const A = sum.all, F = sum.finalMatcher;
-if (A) document.getElementById('scope').textContent = `${A.calls} test calls, every one a real ConversationRelay call. The callers were synthetic voices (macOS text-to-speech) placed through a browser, so no human voice and no phone-network leg is in these numbers.`;
+// The sentence ships in the HTML (no layout shift); only the count is refreshed from the summary.
+if (A) document.getElementById('scope-n').textContent = String(A.calls);
 
 let rule = 'prod';
 function accuracy() {
