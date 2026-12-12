@@ -9,7 +9,10 @@
 
   [![Call the saleroom](https://img.shields.io/badge/📞_Call-+1_(405)_864--4630-F4A93C?style=for-the-badge)](tel:+14058644630)
   [![Live Saleroom](https://img.shields.io/badge/🚀_Live-Saleroom-12291F?style=for-the-badge)](https://paddle.edycu.dev/)
-  [![Call from your browser](https://img.shields.io/badge/🎙️_Call-From_the_browser-2C4639?style=for-the-badge)](https://paddle.edycu.dev/judge)
+  [![Judge page: call from your browser](https://img.shields.io/badge/🎙️_Judge-Call_from_the_browser-2C4639?style=for-the-badge)](https://paddle.edycu.dev/judge)
+  [![Landing page](https://img.shields.io/badge/🏛️_Landing-Page-B8462E?style=for-the-badge)](https://paddle.edycu.dev/about)
+  [![Pitch deck](https://img.shields.io/badge/📊_Pitch-Deck-f59e0b?style=for-the-badge)](https://paddle.edycu.dev/pitch)
+  [![Architecture](https://img.shields.io/badge/🗺️_Architecture-Diagram-5B7F6B?style=for-the-badge)](https://paddle.edycu.dev/architecture.html)
   [![Demo video](https://img.shields.io/badge/▶_Demo-Video_(2:50)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Hwcco7m60WQ)
   [![Built for Twilio](https://img.shields.io/badge/Twilio-Voice_AI_Hackathon-f22f46?style=for-the-badge)](https://twilio.devpost.com/)
 
@@ -67,7 +70,9 @@ Two rules keep it honest:
 
 ## 🏗️ Architecture & Tech Stack
 
-<img src="docs/assets/architecture.png" alt="Paddle architecture: the caller (browser via Voice JS SDK, or phone, not yet verified) reaches Twilio ConversationRelay; the Node server on Fly.io resolves the heard price in code from the interrupt report and tokensPlayed, sells, and records the hammer in SQLite; the language model only writes patter behind a guard; recordings are checked offline with Whisper: 0 overcharges, 68/68 exact plus 1 tie, 69 sales, 32 calls." width="100%">
+<a href="https://paddle.edycu.dev/architecture.html" title="Open the full-size architecture page"><img src="docs/assets/architecture.png" alt="Paddle architecture: the caller (browser via Voice JS SDK, or phone, not yet verified) reaches Twilio ConversationRelay; the Node server on Fly.io resolves the heard price in code from the interrupt report and tokensPlayed, sells, and records the hammer in SQLite; the language model only writes patter behind a guard; recordings are checked offline with Whisper: 0 overcharges, 68/68 exact plus 1 tie, 69 sales, 32 calls." width="100%"></a>
+
+<sub>Click the diagram for the full-size, zoomable version at <a href="https://paddle.edycu.dev/architecture.html">paddle.edycu.dev/architecture.html</a>.</sub>
 
 The server boxes name their source files; the full write-up is [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
