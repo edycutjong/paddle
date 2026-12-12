@@ -134,8 +134,8 @@ test('pages: the five routes and their assets are served with a strict CSP; noth
   assert.ok(!/<script(?![^>]*src=)/.test(html) && !/ style=/.test(html), 'no inline script or style (CSP)');
 });
 
-test('pages: /about and /pitch allow their inline blocks by sha256 only, load nothing third-party, and carry no style attributes', async () => {
-  for (const p of ['/about', '/pitch']) {
+test('pages: /about, /pitch and /architecture allow their inline blocks by sha256 only, load nothing third-party, and carry no style attributes', async () => {
+  for (const p of ['/about', '/pitch', '/architecture.html']) {
     const r = await fetch(local + p);
     assert.equal(r.status, 200, p);
     const csp = r.headers.get('content-security-policy') ?? '';
@@ -145,7 +145,8 @@ test('pages: /about and /pitch allow their inline blocks by sha256 only, load no
     assert.ok(blocks.length >= 2, p + ' has its inline style and script');
     for (const [, kind, body] of blocks) {
       const h = `'sha256-${crypto.createHash('sha256').update(body!, 'utf8').digest('base64')}'`;
-      assert.match(csp, new RegExp(`${kind}-src 'self'[^;]*${h.replace(/[+/=]/g, '\\$&')}`), `${p} ${kind} block hash in the policy`);
+      const directive = csp.split(';').map(d => d.trim()).find(d => d.startsWith(`${kind}-src 'self'`)) ?? '';
+      assert.ok(directive.split(' ').includes(h), `${p} ${kind} block hash in the policy`);
     }
     assert.ok(!/\sstyle="/.test(html), p + ': no style attributes (the policy blocks them)');
     for (const m of html.matchAll(/<(?:img|script|link|audio|source|iframe)\b[^>]*\b(?:src|href)="([^"]+)"/g)) {
