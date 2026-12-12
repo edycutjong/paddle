@@ -1,0 +1,57 @@
+name: deployment
+
+# Records a GitHub deployment (environment "production", shown in the repo's Deployments panel) only when the live
+# site actually runs this commit. Deploys are manual (`fly deploy --build-arg GIT_SHA=…` from the maintainer's machine),
+# so this workflow never deploys anything: it waits for /healthz on both hosts to report the commit, then records it.
+# A push that is not deployed within the wait records nothing.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deployment
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Live site runs this commit?
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      live: ${{ steps.wait.outputs.live }}
+    steps:
+      - id: wait
+        name: Wait for /healthz to report this commit (both hosts, up to 20 min)
+        run: |
+          want="${GITHUB_SHA::7}"
+          for i in $(seq 1 40); do
+            a=$(curl -fs https://paddle.edycu.dev/healthz | sed -E 's/.*"version":"([^"]+)".*/\1/' || true)
+            b=$(curl -fs https://paddle-saleroom.fly.dev/healthz | sed -E 's/.*"version":"([^"]+)".*/\1/' || true)
+            echo "try $i: paddle.edycu.dev=$a fly.dev=$b want=$want"
+            if [ "$a" = "$want" ] && [ "$b" = "$want" ]; then echo "live=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 30
+          done
+          echo "::notice::$want was not deployed within 20 minutes; no deployment recorded."
+          echo "live=false" >> "$GITHUB_OUTPUT"
+
+  record:
+    name: Record production deployment
+    needs: verify
+    if: ${{ needs.verify.outputs.live == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://paddle.edycu.dev
+    steps:
+      - name: Smoke the live routes
+        run: |
+          for p in / /judge /about /pitch /evidence /relay-log /architecture.html /healthz; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://paddle.edycu.dev$p"); echo "$code $p"; [ "$code" = 200 ]
+          done
+          echo "Live at https://paddle.edycu.dev — /healthz reports ${GITHUB_SHA::7}" >> "$GITHUB_STEP_SUMMARY"

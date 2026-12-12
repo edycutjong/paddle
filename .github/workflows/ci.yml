@@ -164,7 +164,7 @@ jobs:
         run: |
           set -e
           for host in https://paddle.edycu.dev https://paddle-saleroom.fly.dev; do
-            for p in / /judge /about /pitch /evidence /relay-log /healthz; do
+            for p in / /judge /about /pitch /evidence /relay-log /architecture.html /healthz; do
               code=$(curl -s -o /dev/null -w '%{http_code}' "$host$p"); echo "$code $host$p"; [ "$code" = 200 ]
             done
           done
