@@ -13,7 +13,7 @@
   [![Landing page](https://img.shields.io/badge/🏛️_Landing-Page-B8462E?style=for-the-badge)](https://paddle.edycu.dev/about)
   [![Pitch deck](https://img.shields.io/badge/📊_Pitch-Deck-f59e0b?style=for-the-badge)](https://paddle.edycu.dev/pitch)
   [![Architecture](https://img.shields.io/badge/🗺️_Architecture-Diagram-5B7F6B?style=for-the-badge)](https://paddle.edycu.dev/architecture.html)
-  [![Demo video](https://img.shields.io/badge/▶_Demo-Video_(2:50)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Hwcco7m60WQ)
+  [![Demo video](https://img.shields.io/badge/▶_Demo-Video_(2:50)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/dfzGd-xPqw8)
   [![Built for Twilio](https://img.shields.io/badge/Twilio-Voice_AI_Hackathon-f22f46?style=for-the-badge)](https://twilio.devpost.com/)
 
   <br/>
@@ -261,7 +261,7 @@ test/            170 tests and recorded-call fixtures
 
 ## 📽️ Demo Materials
 
-- **Demo video (2:50):** https://youtu.be/Hwcco7m60WQ: one real ConversationRelay call from 0:00, scripted test caller, labelled on screen
+- **Demo video (2:50):** https://youtu.be/dfzGd-xPqw8: one real ConversationRelay call from 0:00, scripted test caller, labelled on screen
 - **Live:** https://paddle.edycu.dev · call from the browser: https://paddle.edycu.dev/judge · or dial +1 (405) 864-4630 (handset path not yet verified, see limit 1)
 - **Landing page:** https://paddle.edycu.dev/about · **pitch deck:** https://paddle.edycu.dev/pitch
 - **Evidence:** https://paddle.edycu.dev/evidence · [evidence/METHOD.md](evidence/METHOD.md) · the film's own call: [evidence/p6/](evidence/p6/)

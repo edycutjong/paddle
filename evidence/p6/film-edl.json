@@ -27,10 +27,9 @@
    "scene": "who",
    "film_start_s": 23.5,
    "film_dur_s": 7.938,
-   "kind": "hold",
-   "page": "/judge",
-   "frozen_frame_at_recording_s": -3.0,
-   "note": "still frame under narration"
+   "kind": "page",
+   "page": "/judge (today's page, build f31eb9d)",
+   "note": "the live page recorded 2026-12-12 without a call, playing its own replay of lot 1 of this call; not call footage"
   },
   {
    "scene": "start",
@@ -134,7 +133,7 @@
    "film_start_s": 161.082,
    "film_dur_s": 9.459,
    "kind": "close",
-   "note": "narrated graphics, no call audio"
+   "note": "narrated graphics over today's /judge page (recorded without a call, playing its own replay of lot 1); no call audio"
   }
  ]
 }

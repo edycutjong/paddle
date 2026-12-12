@@ -52,6 +52,8 @@ so in both caller sales here that gap gave the caller the lower price.
 began). Call footage always plays at 1×. The video is reordered: it opens on the end of lot 1 (25.6–34.95 s), then goes
 back to the call starting from the browser (−1.6–9.8 s). Lot 2 is one continuous span (35.0–63.1 s). Not shown:
 9.8–25.6 s (the start of lot 1), 34.95–35.0 s (0.05 s, under the lot-2 card), 63.1–74.5 s (between lots), 89.6–97.2 s in lot 3 (the one time cut inside a scene,
-7.6 s, labelled on screen) and the call after 104.85 s. Three frames are held as stills under narration (recording
-−3.0 s, 35.0 s and 74.5 s); the edit list marks them. The transcript panels, callouts, chips and the "Mine!" pop
+7.6 s, labelled on screen) and the call after 104.85 s. Two frames are held as stills under narration (recording
+35.0 s and 74.5 s); the edit list marks them. At 0:23.5 and in the close the video shows today's /judge page, recorded
+without a call while it runs its own replay of lot 1 of this call; the call footage from 0:31.4 shows the page as it was
+when filmed, and is labelled so. The transcript panels, callouts, chips and the "Mine!" pop
 are added in the edit: the auctioneer's lines come from the server's log of the call, the caller's from the test script.
