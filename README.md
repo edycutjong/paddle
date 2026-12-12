@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/icon.svg" width="96" height="96" alt="Paddle mark: a bidder's paddle whose face is the saleroom clock, stopped on a red sold dot">
+  <img src="docs/assets/icon-animated.svg" width="144" height="144" alt="Paddle mark: a bidder's paddle whose face is the saleroom clock, stopped on a red sold dot">
   <h1>Paddle 🔨</h1>
   <p><em>A phone auction you win by interrupting. The price falls, you shout "mine!", and you pay the last price you fully heard.</em></p>
 
