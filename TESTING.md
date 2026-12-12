@@ -37,4 +37,4 @@ tables.
 - Lots are real objects from The Met's open-access collection (CC0).
 - The server is one always-on machine; calls are limited per caller and by minutes and balance to keep a public number from being abused.
   If you hear "The saleroom is closed right now", the kill switch or the balance floor was hit; other limits say so in their own words ("has your paddle for today", "All lines are busy", "line budget is spent"). The board and evidence pages stay open.
-- Run the code: `npm test` (no network, 167 tests) after `npm ci`. Full setup is in the [README](README.md#-getting-started).
+- Run the code: `npm test` (no network, 170 tests) after `npm ci`. Full setup is in the [README](README.md#-getting-started).
