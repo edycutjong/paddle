@@ -1,5 +1,5 @@
-// Static pages and assets for the public site (board, /judge, /call, /evidence, /relay-log, plus the /about landing and the
-// /pitch deck). One server-side substitution (the phone number on /judge) and no build step: the pages are plain files in
+// Static pages and assets for the public site (board, /judge, /call, /evidence, /relay-log, plus the /about landing, the
+// /pitch deck and the /architecture diagram). One server-side substitution (the phone number on /judge) and no build step: the pages are plain files in
 // public/ and read live data from the JSON/SSE endpoints. A strict CSP means no script, style, font or image can load from a
 // third party (fonts, the Voice SDK and the Met images are served from here); the one third-party connection allowed is
 // Twilio's own, for the Voice SDK. /about and /pitch are single files with inline <style>/<script>: those blocks are allowed
@@ -22,7 +22,7 @@ export const SECURITY_HEADERS = {
 
 const PAGES: Record<string, string> = {
   '/': 'board.html', '/judge': 'judge.html', '/call': 'call.html', '/evidence': 'evidence.html', '/relay-log': 'relay-log.html',
-  '/about': 'about.html', '/pitch': 'pitch.html',
+  '/about': 'about.html', '/pitch': 'pitch.html', '/architecture': 'architecture.html', '/architecture.html': 'architecture.html',
 };
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',

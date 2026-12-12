@@ -9,6 +9,7 @@ const PAGES = [
   { path: '/pitch', name: 'pitch deck' },
   { path: '/evidence', name: 'evidence' },
   { path: '/relay-log', name: 'relay log' },
+  { path: '/architecture.html', name: 'architecture diagram' },
 ];
 
 for (const { path, name } of PAGES) {
