@@ -7,7 +7,7 @@ import fs from 'node:fs';
 const [base = 'https://paddle-saleroom.fly.dev', out = 'evidence/p1d'] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new',
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,
   args: ['--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
 const log = [];
 const note = (who, what, extra = {}) => { const row = { t: new Date().toISOString(), who, what, ...extra }; log.push(row); console.log(JSON.stringify(row)); };

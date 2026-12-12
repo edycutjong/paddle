@@ -6,7 +6,7 @@ import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 const [base = 'https://paddle-saleroom.fly.dev', outFile] = process.argv.slice(2);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--no-sandbox'] });
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--no-sandbox'] });
 const results = { links: [], feedback: [], reducedMotion: null };
 let failed = 0;
 const fail = (m) => { failed++; console.log('FAIL', m); };
