@@ -4,7 +4,7 @@ No login, no install, no cost to you. Two ways in; the product is the same.
 
 ## 1. Browser (works from anywhere)
 
-1. Open **https://paddle-saleroom.fly.dev/judge** in Chrome (tested in headless Chrome with a scripted microphone; other browsers the Twilio Voice JS SDK supports should work).
+1. Open **https://paddle.edycu.dev/judge** in Chrome (tested in headless Chrome with a scripted microphone; other browsers the Twilio Voice JS SDK supports should work).
 2. Click **Call the saleroom** and allow the microphone.
 3. Listen to the greeting. On your first call, lot 1 is a practice lot (the room only bids at the very last price).
 4. Wait for the price to start falling ("Now at <price>, who will take it?"; the practice lot opens at a price that depends on the day's lot, for example five hundred), then say **"Mine!"**, or press any key.
@@ -27,7 +27,7 @@ verified by the author; if a call from your phone fails, use the browser page an
 | Stay silent on lot 2 | the room takes it; waiting loses |
 | Hang up and call again | your paddle record carries over (the board lists your sales under your paddle number) |
 
-While you play, watch **https://paddle-saleroom.fly.dev/** (the SOLD board, the dial stops where you cut in) and
+While you play, watch **https://paddle.edycu.dev/** (the SOLD board, the dial stops where you cut in) and
 **/relay-log** (the ConversationRelay messages of a live call, including `interrupt`). **/evidence** shows the measured
 tables.
 

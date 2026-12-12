@@ -123,7 +123,7 @@ test('pages: /about and /pitch allow their inline blocks by sha256 only, load no
     }
     assert.ok(!/\sstyle="/.test(html), p + ': no style attributes (the policy blocks them)');
     for (const m of html.matchAll(/<(?:img|script|link|audio|source|iframe)\b[^>]*\b(?:src|href)="([^"]+)"/g)) {
-      assert.ok(!/^(https?:)?\/\/(?!paddle-saleroom\.fly\.dev\/)/.test(m[1]!), `${p} loads ${m[1]} from another origin`);
+      assert.ok(!/^(https?:)?\/\/(?!(paddle-saleroom\.fly|paddle\.edycu)\.dev\/)/.test(m[1]!), `${p} loads ${m[1]} from another origin`);
     }
   }
   const board = await fetch(local + '/');

@@ -8,8 +8,8 @@
   <br/>
 
   [![Call the saleroom](https://img.shields.io/badge/📞_Call-+1_(405)_864--4630-F4A93C?style=for-the-badge)](tel:+14058644630)
-  [![Live Saleroom](https://img.shields.io/badge/🚀_Live-Saleroom-12291F?style=for-the-badge)](https://paddle-saleroom.fly.dev/)
-  [![Call from your browser](https://img.shields.io/badge/🎙️_Call-From_the_browser-2C4639?style=for-the-badge)](https://paddle-saleroom.fly.dev/judge)
+  [![Live Saleroom](https://img.shields.io/badge/🚀_Live-Saleroom-12291F?style=for-the-badge)](https://paddle.edycu.dev/)
+  [![Call from your browser](https://img.shields.io/badge/🎙️_Call-From_the_browser-2C4639?style=for-the-badge)](https://paddle.edycu.dev/judge)
   [![Demo video](https://img.shields.io/badge/▶_Demo-Video_(2:50)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Hwcco7m60WQ)
   [![Built for Twilio](https://img.shields.io/badge/Twilio-Voice_AI_Hackathon-f22f46?style=for-the-badge)](https://twilio.devpost.com/)
 
@@ -26,22 +26,22 @@
 
 ---
 
-**Call it:** dial **+1 (405) 864-4630**, (the PSTN path has not yet been verified from a handset, see limit 1), or open [the browser call page](https://paddle-saleroom.fly.dev/judge) (no phone and no US number needed). Judges: step-by-step in [TESTING.md](TESTING.md).
+**Call it:** dial **+1 (405) 864-4630**, (the PSTN path has not yet been verified from a handset, see limit 1), or open [the browser call page](https://paddle.edycu.dev/judge) (no phone and no US number needed). Judges: step-by-step in [TESTING.md](TESTING.md).
 An AI auctioneer chants a falling price. Say **"mine!"** (or press any keypad key once the clock is running) and the lot is yours at the last price you fully heard.
 Cut in inside a price and the tie goes to you, at that lower price.
 
-> **Status:** live at https://paddle-saleroom.fly.dev. Three Met Open Access lots a day. Every figure in the *Measured on real calls* table comes from real recorded calls; how each was measured and what it does not cover is in [evidence/METHOD.md](evidence/METHOD.md).
+> **Status:** live at https://paddle.edycu.dev (the same app is also served at `paddle-saleroom.fly.dev`, the origin Twilio's webhooks are signed against). Three Met Open Access lots a day. Every figure in the *Measured on real calls* table comes from real recorded calls; how each was measured and what it does not cover is in [evidence/METHOD.md](evidence/METHOD.md).
 
 ## 📸 See it in Action
 
 | Page | What it shows |
 |---|---|
-| [`/`](https://paddle-saleroom.fly.dev/) | The SOLD board: today's hammers, the paddle record, and the evidence strip |
-| [`/judge`](https://paddle-saleroom.fly.dev/judge) | The number, plus a browser call button with a live clock and a keypad |
-| [`/relay-log`](https://paddle-saleroom.fly.dev/relay-log) | The ConversationRelay messages of a live call, as they cross the WebSocket |
-| [`/evidence`](https://paddle-saleroom.fly.dev/evidence) | The measured tables below, rendered from `evidence/` |
-| [`/about`](https://paddle-saleroom.fly.dev/about) | The project page: one recorded sale (lot 1 of call …e69d1e) replayed with its audio, dial and wire log in sync |
-| [`/pitch`](https://paddle-saleroom.fly.dev/pitch) | The 10-slide pitch deck (arrow keys or swipe; `N` for speaker notes) |
+| [`/`](https://paddle.edycu.dev/) | The SOLD board: today's hammers, the paddle record, and the evidence strip |
+| [`/judge`](https://paddle.edycu.dev/judge) | The number, plus a browser call button with a live clock and a keypad |
+| [`/relay-log`](https://paddle.edycu.dev/relay-log) | The ConversationRelay messages of a live call, as they cross the WebSocket |
+| [`/evidence`](https://paddle.edycu.dev/evidence) | The measured tables below, rendered from `evidence/` |
+| [`/about`](https://paddle.edycu.dev/about) | The project page: one recorded sale (lot 1 of call …e69d1e) replayed with its audio, dial and wire log in sync |
+| [`/pitch`](https://paddle.edycu.dev/pitch) | The 10-slide pitch deck (arrow keys or swipe; `N` for speaker notes) |
 
 Live screenshots of a two-caller run on the deployed build are in [`evidence/p1d/`](evidence/p1d/) (`judge-A-clock.png`, `judge-A-sold.png`, `live-board-two-lines.png`).
 
