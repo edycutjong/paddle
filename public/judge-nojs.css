@@ -1,0 +1,6 @@
+/* /judge with scripting off (linked from a <noscript> in the head, so it never loads otherwise): no replay and no call
+   button, which both need scripts; the rule, the number and everything below the fold stay. */
+.stage, body[data-phase="idle"] .stage { grid-template-columns: minmax(0, 46rem); grid-template-rows: none; grid-template-areas: "pitch" "call"; }
+.replay, #callbtn, .mobilebar { display: none !important; }
+body { padding-bottom: 0; }
+.stage::before { display: none; }

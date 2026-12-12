@@ -1,0 +1,389 @@
+/* /judge: the call page, in the house of /about (saleroom clock: baize green, catalogue cream, one amber bulb, a red dot
+   only on SOLD). One grid that changes shape with the call: before (rule + call button + a replayed recorded sale),
+   during (status bar, prompt, dial, heard tape, keypad, catalogue card, the line's ConversationRelay messages) and after
+   (the sheet of what happened and where to check it). body[data-phase] is set by judge.js; without scripts the page
+   stays in its "before" shape and the number still works. Fonts are self-hosted (SIL OFL 1.1, see /fonts/NOTICE.txt). */
+@font-face { font-family: "Libre Bodoni"; src: url(/fonts/LibreBodoni-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Libre Bodoni"; src: url(/fonts/LibreBodoni-700i.woff) format("woff"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libre Bodoni"; src: url(/fonts/LibreBodoni-400i.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url(/fonts/LibreFranklin-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url(/fonts/LibreFranklin-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Azeret Mono"; src: url(/fonts/AzeretMono-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #12291F; --face: #0B1D15; --card: #F3ECDD; --ink: #F3ECDD; --ink-card: #1B1A16; --soft: #DCD5C6; --muted: #9FB0A4;
+  --dim: #2C4639; --rule: #3A5A4A; --edge: #557A66; --before: #F4A93C; --after: #E2412C; --after-soft: #F59A8C;
+  --paper: #E7DDC8; --paper-rule: #CDBFA5; --paper-soft: #5E574C;
+  --font-display: "Libre Bodoni", "Bodoni 72", Didot, Georgia, serif;
+  --font-body: "Libre Franklin", "Franklin Gothic Book", Arial, sans-serif;
+  --font-data: "Azeret Mono", Menlo, monospace;
+  --pad: clamp(20px, 4vw, 64px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --i-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --i-mic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='9' y='2.5' width='6' height='12' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3.5'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scrollbar-color: var(--rule) var(--face); }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; min-height: 100vh; }
+::selection { background: var(--before); color: var(--ink-card); }
+img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+code { font-family: var(--font-data); font-size: .92em; font-variant-ligatures: none; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: .22em; text-decoration-thickness: 1px;
+  transition: color .16s var(--ease), text-decoration-color .16s var(--ease); }
+a:hover { color: var(--before); text-decoration-color: var(--before); }
+a:active { color: #fff; }
+:focus-visible { outline: 3px solid var(--before); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 20; background: var(--before); color: var(--ink-card); padding: 10px 16px; font-weight: 600; text-decoration: none; }
+.skip:focus { left: 8px; }
+
+/* ── header (the /about house) ── */
+.top { display: flex; align-items: center; gap: 22px; padding: 16px var(--pad); max-width: 1440px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+.brand b { font: 700 23px/1 var(--font-display); transition: color .2s; }
+.brand i { font: italic 400 17px var(--font-display); color: var(--muted); }
+.brand:hover b { color: var(--before); }
+.top nav { margin-left: auto; display: flex; gap: 6px 22px; flex-wrap: wrap; font-size: 14px; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .42em; }
+.top nav a:hover { text-decoration-thickness: 2px; }
+.top nav a[aria-current="page"] { color: var(--before); text-decoration-color: var(--before); }
+.top nav a[aria-current="page"]:hover { color: #F8BA5C; }
+
+/* ── the stage grid ── */
+.stage { position: relative; isolation: isolate; max-width: 1440px; margin: 0 auto; padding: clamp(18px, 4.5vh, 56px) var(--pad) clamp(40px, 7vh, 80px);
+  display: grid; column-gap: clamp(32px, 5vw, 88px); align-items: start; }
+.stage::before { content: ""; position: absolute; inset: -80px calc(50% - 50vw) 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(760px 560px at 76% 38%, rgba(244, 169, 60, .11), transparent 62%),
+  radial-gradient(900px 520px at 6% 100%, rgba(5, 14, 10, .5), transparent 65%); }
+.pitch { grid-area: pitch; }
+.callbox { grid-area: call; }
+.replay { grid-area: replay; }
+.say { grid-area: say; }
+.side { grid-area: side; }
+.wire { grid-area: wire; }
+.sheet { grid-area: sheet; }
+.dialwrap { display: contents; }
+.dialwrap > .dial { grid-area: dial; }
+.dialwrap > .tape { grid-area: tape; }
+.dialwrap > .arc-caption { display: none; }
+.dialwrap > .linecount { display: none; }
+
+/* before the call */
+body[data-phase="idle"] .stage { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); grid-template-rows: auto 1fr; grid-template-areas: "pitch replay" "call replay"; }
+body[data-phase="idle"] :is(.say, .side, .wire, .sheet, .dialwrap > .dial, .dialwrap > .tape, .dialwrap > .arc-caption, .chip, .lots),
+body[data-phase="call"] :is(.pitch, .replay, .sheet, .fine, .dialin, #callbtn),
+body[data-phase="after"] :is(.pitch, .replay, .say, .side, .wire, .fine, .dialin) { display: none !important; }
+body[data-phase="idle"] .callstate[data-s="idle"] { display: none; }
+/* no line yet (connecting) or never (a refused call): no empty dial claiming LINE OPEN, no empty lot pips */
+body:not([data-line]) .lots, body[data-phase="call"] .dialwrap .tape .empty { display: none; }
+body[data-phase="call"]:not([data-line]) .dialwrap > .dial { display: none; }
+body[data-phase="after"] :is(.dialwrap > *, .where) { display: none; }
+body[data-phase="after"]:not([data-line]) .sheet { max-width: 46rem; display: block; }
+body[data-phase="after"]:not([data-line]) .stage::before { opacity: .35; }
+
+h1 { font: 700 clamp(46px, 5.6vw, 88px)/.98 var(--font-display); letter-spacing: -.014em; font-variant-numeric: lining-nums; text-wrap: balance; }
+h1 em { font-style: italic; color: var(--before); padding-right: .04em; }
+.pitch { padding-top: clamp(4px, 3vh, 36px); }
+.rule { margin-top: 26px; max-width: 31em; font-size: clamp(18px, 1.5vw, 21.5px); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.rule b { color: var(--ink); font-weight: 600; background: linear-gradient(transparent 62%, rgba(244, 169, 60, .28) 62%); }
+.callbox { margin-top: 32px; }
+.callrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+
+/* the call button: one big amber action */
+.go { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 0 32px 0 28px; border: 0; border-radius: 2px; cursor: pointer;
+  background: var(--before); color: var(--ink-card); font: 600 19px/1 var(--font-body); letter-spacing: .01em;
+  box-shadow: 0 10px 34px -12px rgba(244, 169, 60, .6), inset 0 -2px 0 rgba(0, 0, 0, .14);   /* the /about .btn.go shadow */
+  transition: transform .16s var(--ease), background-color .16s var(--ease), box-shadow .16s var(--ease); }
+.go::before { content: ""; width: 21px; height: 21px; flex: none; background: currentColor; -webkit-mask: var(--i-mic) center / contain no-repeat; mask: var(--i-mic) center / contain no-repeat; }
+.go:hover { background: #F8BA5C; transform: translateY(-2px); box-shadow: 0 14px 38px -12px rgba(244, 169, 60, .7), inset 0 -2px 0 rgba(0, 0, 0, .14); }
+.go:active { background: #DD922A; transform: translateY(1px); box-shadow: 0 6px 18px -10px rgba(244, 169, 60, .7); }
+.go[disabled] { cursor: progress; opacity: .62; transform: none; box-shadow: none; }
+.hang, .go.stop { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--after); border-radius: 2px; cursor: pointer;
+  background: rgba(226, 65, 44, .14); color: var(--ink); font: 600 16px/1 var(--font-body); box-shadow: none;
+  transition: background-color .16s var(--ease), border-color .16s var(--ease), transform .16s var(--ease); }
+.hang::before, .go.stop::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--after); -webkit-mask: none; mask: none; }
+.hang:hover, .go.stop:hover { background: rgba(226, 65, 44, .3); border-color: #F05A43; transform: translateY(-1px); }
+.hang:active, .go.stop:active { background: rgba(226, 65, 44, .45); transform: translateY(1px); }
+
+.callstate { display: inline-flex; align-items: center; gap: 10px; font: 600 13px/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.callstate::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dim); box-shadow: inset 0 0 0 1px var(--muted); }
+.callstate[data-s="connecting"]::before { background: var(--before); box-shadow: none; animation: pulse 1s infinite alternate; }
+.callstate[data-s="live"] { color: var(--before); }
+.callstate[data-s="live"]::before { background: var(--before); box-shadow: 0 0 0 4px rgba(244, 169, 60, .18); animation: breathe 2.4s var(--ease) infinite; }
+.callstate[data-s="ended"]::before { background: var(--after); box-shadow: none; }
+@keyframes pulse { to { opacity: .3; } }
+@keyframes breathe { 50% { box-shadow: 0 0 0 7px rgba(244, 169, 60, .06); } }
+.chip { font: 600 13px/1 var(--font-body); letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums; color: var(--soft); border: 1px solid var(--rule); padding: 7px 9px; }
+.lots { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lots li { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--font-body); letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums; color: var(--soft); border: 1px solid var(--rule); padding: 7px 10px 7px 9px; }
+.lots li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dim); box-shadow: inset 0 0 0 1px var(--muted); }
+.lots li.on::before { background: var(--before); box-shadow: none; }
+.lots li.you { border-color: rgba(226, 65, 44, .6); color: var(--ink); }
+.lots li.you::before { background: var(--after); box-shadow: none; }
+.lots li.room { color: var(--muted); }
+.err { margin-top: 16px; max-width: 46em; padding: 12px 16px; background: rgba(226, 65, 44, .12); box-shadow: inset 0 0 0 1px rgba(226, 65, 44, .55); font-size: 16px; }
+.fine { margin-top: 18px; max-width: 40em; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.dialin { margin-top: 16px; font-size: 15px; color: var(--muted); line-height: 1.6; }
+.dialin #phone { display: inline-flex; align-items: center; min-height: 44px; font: 700 25px/1 var(--font-display); font-variant-numeric: lining-nums; color: var(--ink); white-space: nowrap; text-decoration: none; vertical-align: middle; }
+.dialin #phone:hover { color: var(--before); }
+.unv { display: inline-block; vertical-align: middle; margin: 0 0 0 8px; font: 600 12.5px/1.3 var(--font-body); color: var(--soft); border: 1px solid var(--edge); border-radius: 999px; padding: 4px 11px 5px; }
+.dialin .why { font-size: 13.5px; }
+
+/* ── the replay (before the call): a recorded sale on its own dial ── */
+.replay { position: relative; max-width: 560px; width: 100%; justify-self: center; }
+.rstage { position: relative; }
+.rtag { position: absolute; top: 2%; left: 0; z-index: 2; font: 600 11px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--before); border: 1px solid rgba(244, 169, 60, .6); padding: 6px 8px 6px 9px; background: rgba(11, 29, 21, .7); }
+.rmine { position: absolute; z-index: 2; left: 2%; top: 30%; font: italic 700 clamp(36px, 3.4vw, 54px)/1 var(--font-display); color: var(--before); transform: rotate(-8deg); opacity: 0; pointer-events: none; }
+.rmine.on { opacity: 1; animation: shout .42s var(--ease) both; }
+@keyframes shout { 0% { opacity: 0; transform: rotate(-8deg) scale(.55); } 60% { opacity: 1; transform: rotate(-8deg) scale(1.12); } 100% { transform: rotate(-8deg) scale(1); } }
+.rsaid { min-height: 1.6em; margin: 10px auto 0; max-width: 34em; text-align: center; font: italic 400 18px/1.4 var(--font-display); color: var(--soft); }
+.replay figcaption { margin-top: 14px; font-size: 13px; line-height: 1.55; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.replay figcaption > span { flex: 1 1 26em; }
+.rbtn { min-height: 44px; padding: 0 14px; background: transparent; color: var(--ink); border: 1px solid var(--edge); border-radius: 2px; font: 600 13.5px/1 var(--font-body); cursor: pointer; transition: border-color .16s, color .16s, background-color .16s; }
+.rbtn:hover { border-color: var(--before); background: rgba(244, 169, 60, .08); }
+.rbtn:active { background: rgba(244, 169, 60, .16); }
+
+/* ── the dial (live) and the replay dial: one look ── */
+svg.dial, svg.rdial { width: 100%; height: auto; overflow: visible; border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--face) 0 98.6%, var(--rule) 99%, transparent 100%);
+  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9); transition: box-shadow .4s var(--ease); }
+/* the replay's boxes exist in the HTML before judge.js fills them, so nothing moves when it does */
+svg.rdial, .rslot { display: block; width: 100%; max-width: 470px; margin: 0 auto; }
+.rslot { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle closest-side, var(--face) 0 98.6%, var(--rule) 99%, transparent 100%); }
+:is(.dial, .rdial) .bulb { transition: fill .18s var(--ease), r .18s var(--ease), opacity .18s var(--ease); }
+:is(.dial, .rdial) .stop { transform-box: fill-box; transform-origin: center; animation: thump .5s var(--ease) both; }
+@keyframes thump { 0% { transform: scale(1.9); } 60% { transform: scale(.92); } 100% { transform: scale(1); } }
+:is(.dial, .rdial) .lotno { font: 600 15px/1 var(--font-body); letter-spacing: .18em; fill: var(--muted); }
+:is(.dial, .rdial) .price { font: 700 168px/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; fill: var(--ink); }
+:is(.dial, .rdial) .state { font: italic 700 64px/1 var(--font-display); fill: var(--after); }
+:is(.dial, .rdial) .state.small { font: 600 17px/1 var(--font-body); font-style: normal; letter-spacing: .2em; fill: var(--before); }
+body[data-line="clock"] svg.dial { box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9), 0 0 110px -40px rgba(244, 169, 60, .45); }
+body[data-line="sold"] svg.dial { box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9), 0 0 110px -40px rgba(226, 65, 44, .5); }
+body[data-outcome="sold_room"] svg.dial { box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9); }
+body[data-outcome="sold_room"] .dial :is(.state:not(.small), .bulb.stop) { fill: var(--soft) !important; }   /* beats the inline fill lib.js sets on the stop bulb */
+.arc-caption { margin-top: 10px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* ── the heard tape: what the server sent, lit as ConversationRelay reports it played ── */
+:is(.tape, .rtape) { font: 400 15.5px/1.65 var(--font-data); font-variant-ligatures: none; border-top: 1px solid var(--rule); padding-top: 12px; overflow-wrap: anywhere; }
+.rtape { margin-top: 12px; min-height: 6.8em; font-size: 14.5px; }
+:is(.tape, .rtape) * { font-variant-ligatures: none; }
+:is(.tape, .rtape) .row { display: block; }
+:is(.tape, .rtape) .heard { color: var(--ink); }
+:is(.tape, .rtape) .pending { color: var(--ink); opacity: .62; }
+:is(.tape, .rtape) .unheard { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(226, 65, 44, .7); }
+:is(.tape, .rtape) .repeated, :is(.tape, .rtape) .note { color: var(--muted); }
+:is(.tape, .rtape) .note { font-size: .86em; }
+:is(.tape, .rtape) .cut { display: inline-block; width: 3px; height: 1.25em; margin: 0 3px; vertical-align: -.25em; background: var(--after); box-shadow: 0 0 10px rgba(226, 65, 44, .75); }
+:is(.tape, .rtape) .why { display: none; }   /* /judge says the rule in its own prompt, sheet and replay line */
+.replay .arc-caption { display: none; }
+:is(.tape, .rtape) .empty { color: var(--muted); }
+
+/* ── during the call ── */
+body[data-phase="call"] .stage {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(540px, calc(100vh - 250px))) minmax(0, 300px);
+  grid-template-rows: auto auto auto 1fr; column-gap: clamp(28px, 3.4vw, 56px);
+  grid-template-areas: "call call call" "say dial side" "tape dial side" "wire dial side";
+  padding-top: 8px; }
+body[data-phase="call"] .dialwrap > .tape { font-size: 14px; }
+body[data-phase="call"] .callbox, body[data-phase="after"] .callbox { margin: 0 0 24px; padding: 12px 0 14px; border-bottom: 1px solid var(--rule); }
+body[data-phase="call"] .callrow, body[data-phase="after"] .callrow { min-height: 50px; }
+body:is([data-phase="call"], [data-phase="after"]) #hangup { order: 9; margin-left: auto; }
+.say { padding-top: 6px; }
+.say:focus { outline: none; }
+.saybig { font: italic 700 clamp(38px, 3.4vw, 58px)/1.02 var(--font-display); color: var(--ink); letter-spacing: -.01em; text-wrap: balance; }
+.saybig em { font-style: italic; }
+.say[data-tone="go"] .saybig { color: var(--before); }
+.say[data-tone="sold"] .saybig em, .say[data-tone="tie"] .saybig em { color: var(--after); }
+.say[data-tone="room"] .saybig { color: var(--soft); }
+.say .stamp { display: inline-block; animation: stamp .5s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes stamp { 0% { opacity: 0; transform: scale(1.4) rotate(-4deg); } 100% { opacity: 1; transform: none; } }
+.saysub { margin-top: 12px; max-width: 30em; font-size: 16px; line-height: 1.5; color: var(--soft); }
+.saysub q { font-family: var(--font-data); font-size: .92em; font-variant-ligatures: none; color: var(--ink); quotes: "“" "”"; }
+body[data-phase="call"] .dialwrap > .tape { margin-top: 26px; }
+body[data-phase="call"] .dialwrap > .dial { align-self: start; }
+.keys { display: flex; flex-direction: column; gap: 10px; }
+.side { display: flex; flex-direction: column; gap: 22px; }
+.side .card { order: -1; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keypad button { min-height: 48px; background: rgba(11, 29, 21, .55); border: 1px solid var(--edge); border-radius: 2px; color: var(--ink); font: 400 21px/1 var(--font-data); cursor: pointer;
+  transition: background-color .14s var(--ease), border-color .14s var(--ease), transform .14s var(--ease), color .14s var(--ease); }
+.keypad button:hover { background: rgba(244, 169, 60, .14); border-color: var(--before); transform: translateY(-1px); }
+.keypad button:active, .keypad button.sent { background: var(--before); border-color: var(--before); color: var(--ink-card); transform: translateY(1px); }
+.keypad:not([hidden]) ~ .keyhint { display: block; }
+.keyhint { display: none; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.keysent { min-height: 1.5em; font: 13px/1.5 var(--font-data); font-variant-ligatures: none; color: var(--before); }
+
+
+/* the catalogue card: cream paper on the baize */
+.card { position: relative; background: var(--card); color: var(--ink-card); padding: 16px 16px 14px; box-shadow: 0 1px 0 rgba(0, 0, 0, .25), 0 30px 60px -36px rgba(0, 0, 0, .8); }
+.card .ph { aspect-ratio: 4 / 3; background: var(--paper); box-shadow: inset 0 0 0 1px var(--paper-rule); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.card .ph img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.card .ph span { padding: 12px; text-align: center; font: 13px/1.35 var(--font-data); color: var(--paper-soft); }
+.card .eyebrow { margin-top: 12px; font: 600 14px/1.2 var(--font-body); color: var(--paper-soft); }
+.card h2 { margin: 4px 0 4px; font: 700 24px/1.08 var(--font-display); }
+.card .meta { font-size: 13.5px; line-height: 1.45; color: #3b3a34; }
+.card .est { margin-top: 8px; font: 13.5px/1.4 var(--font-data); font-variant-ligatures: none; }
+.card .est small { font: inherit; color: var(--paper-soft); }
+.card .credit { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--paper-soft); }
+.card .credit a { color: var(--paper-soft); text-decoration-color: var(--paper-rule); }
+.card .credit a:hover { color: #9A2E1E; }
+.card .dot { position: absolute; top: -16px; right: -14px; width: 84px; height: 84px; border-radius: 50%; background: var(--after); color: var(--card); display: grid; place-content: center;
+  font: 700 29px/1 var(--font-display); font-variant-numeric: lining-nums; transform: rotate(-9deg); box-shadow: 0 3px 0 rgba(27, 26, 22, .18), 0 14px 30px -12px rgba(226, 65, 44, .6);
+  animation: land .55s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes land { 0% { opacity: 0; transform: translateY(-30px) scale(1.35) rotate(-24deg); } 100% { opacity: 1; transform: rotate(-9deg); } }
+.card .dot.room { background: transparent; color: var(--paper-soft); box-shadow: inset 0 0 0 2px var(--paper-soft); }   /* the room's sale: pencilled, not the red of yours */
+
+/* the wire: this line's ConversationRelay messages */
+.wire { margin-top: 30px; align-self: start; }
+.wire h2 { font: 600 12px/1.3 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.wire h2 span { letter-spacing: .04em; text-transform: none; font-weight: 400; color: var(--muted); }
+.wirelog { list-style: none; padding: 8px 0 0; margin-top: 8px; border-top: 1px solid var(--rule); font: 12.5px/1.5 var(--font-data); font-variant-ligatures: none; min-height: 7.6em; }
+.wirelog li { display: grid; grid-template-columns: 2ch 9.5ch minmax(0, 1fr); gap: 0 6px; padding: 3px 0; color: var(--soft); }
+.wirelog li .d { color: var(--muted); }
+.wirelog li.in .d { color: var(--before); }
+.wirelog li .t { color: var(--muted); }
+.wirelog li .x { overflow-wrap: anywhere; color: var(--ink); }
+.wirelog li.interrupt { background: rgba(226, 65, 44, .1); box-shadow: -8px 0 0 rgba(226, 65, 44, .1), 8px 0 0 rgba(226, 65, 44, .1); }
+.wirelog li.interrupt .t, .wirelog li.interrupt .x { color: var(--after-soft); }
+.wirelog li.empty { display: block; color: var(--muted); }
+.wirelog li.fresh { animation: fresh .9s var(--ease); }
+@keyframes fresh { from { background: rgba(244, 169, 60, .16); } }
+.wirenote { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+/* ── after the call: the sheet ── */
+body[data-phase="after"] .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "call" "sheet"; padding-top: 8px; }
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); column-gap: clamp(40px, 6vw, 96px); align-items: start;
+  grid-template-areas: "h h" "lede lede" "rows checks"; }
+.sheet > h2 { grid-area: h; } .sheetlede { grid-area: lede; } .sheetrows { grid-area: rows; } .checkcol { grid-area: checks; padding-top: 26px; }
+.checkcol .checkh { margin-top: 0; }
+.sheet h2 { font: 700 clamp(40px, 4vw, 60px)/1 var(--font-display); letter-spacing: -.012em; }
+.sheet h2:focus { outline: none; }   /* a heading that receives focus for screen readers, not a control */
+.sheetlede { margin-top: 14px; max-width: 36em; font-size: 18px; color: var(--soft); }
+.sheetrows { list-style: none; padding: 0; margin-top: 26px; border-top: 1px solid var(--rule); }
+.sheetrows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 18px 0 16px; border-bottom: 1px solid var(--rule); }
+.sheetrows .title { font: 700 22px/1.2 var(--font-display); }
+.sheetrows .title .lot { color: var(--muted); font-variant-numeric: lining-nums; }
+.sheetrows .title .date { font: 400 16px/1.2 var(--font-body); color: var(--muted); }
+.sheetrows .out { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font: 700 40px/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.sheetrows .out small { display: block; margin-top: 4px; font: 600 11.5px/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.sheetrows li.you .out { color: var(--after-soft); }
+.sheetrows li.you .out small { color: var(--after-soft); }
+.sheetrows .ev { grid-column: 1 / -1; margin-top: 8px; font: 13px/1.55 var(--font-data); font-variant-ligatures: none; color: var(--soft); overflow-wrap: anywhere; }
+.sheetrows .ev b { font-weight: 400; color: var(--before); }
+.sheetrows .rule2 { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.5; color: var(--soft); }
+.sheetrows .rule2 a { color: var(--muted); text-underline-offset: .2em; }
+.sheetrows .rule2 a:hover { color: var(--before); }
+.checkh { margin-top: 30px; font: 600 12px/1.3 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.checks { list-style: none; padding: 0; margin-top: 10px; }
+.checks li { padding: 10px 0; border-bottom: 1px solid rgba(58, 90, 74, .6); font-size: 15.5px; line-height: 1.5; color: var(--soft); }
+.checks li a { font: 700 19px/1.3 var(--font-display); color: var(--ink); margin-right: 6px; display: inline-flex; min-height: 32px; align-items: center; }
+.checks li a::after { content: ""; width: 15px; height: 15px; margin-left: 8px; background: var(--before); -webkit-mask: var(--i-go) center / contain no-repeat; mask: var(--i-go) center / contain no-repeat; transition: transform .16s var(--ease); }
+.checks li a:hover::after { transform: translateX(3px); }
+
+/* ── below the fold: house rules, where to check, footer ── */
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+.rules { background: var(--face); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: clamp(56px, 9vh, 100px) 0; }
+.rules .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(30px, 5vw, 88px); align-items: start; }
+.rules h2, .where h2 { font: 700 clamp(34px, 3.8vw, 56px)/1.02 var(--font-display); letter-spacing: -.012em; text-wrap: balance; }
+.rules h2 em { font-style: italic; color: var(--before); }
+.rulesintro p { margin-top: 18px; max-width: 30em; color: var(--soft); font-size: 16.5px; }
+.said { border-top: 1px solid var(--rule); }
+.said > div { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.said dt { font-weight: 600; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.said dd { margin: 0; }
+.said q { font: 400 15px/1.6 var(--font-data); font-variant-ligatures: none; color: var(--ink); quotes: "“" "”"; }
+.said q + q { margin-left: .4em; }
+.said small { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.where { padding: clamp(56px, 9vh, 96px) 0; }
+.where .checks { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); border-top: 1px solid var(--rule); }
+.where .checks li { padding: 16px 0; }
+.foot { border-top: 1px solid var(--rule); padding: 30px 0 44px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.foot p + p { margin-top: 8px; }
+.foot p { max-width: 70em; }
+.foot .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; }
+.foot .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); }
+.foot .links a:hover { color: var(--before); }
+.mobilebar { display: none; }
+
+/* ── narrower desktops and tablets ── */
+@media (max-width: 1180px) and (min-width: 861px) {
+  body[data-phase="call"] .stage { grid-template-columns: minmax(0, 1fr) minmax(0, min(440px, calc(100vh - 250px)));
+    grid-template-rows: auto auto 1fr auto; grid-template-areas: "call call" "say dial" "tape dial" "side wire"; }
+  .sheet { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+  body[data-phase="call"] .side { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+/* short laptop screens: keep the whole hero inside the first viewport */
+@media (min-width: 861px) and (max-height: 820px) {
+  h1 { font-size: clamp(44px, 4.8vw, 72px); }
+  .rule { margin-top: 18px; }
+  .callbox { margin-top: 24px; }
+  svg.rdial, .rslot { max-width: 400px; }
+}
+
+/* ── phones ── */
+@media (max-width: 860px) {
+  body { font-size: 16px; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .top { padding: 10px 20px 0; flex-wrap: wrap; gap: 0 14px; }
+  .brand i { display: none; }
+  .top nav { margin-left: 0; width: 100%; gap: 0 18px; }
+  .stage { padding: 14px 20px 36px; }
+  .stage::before { background: radial-gradient(420px 420px at 70% 70%, rgba(244, 169, 60, .1), transparent 62%); }
+  body[data-phase="idle"] .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "pitch" "replay" "call"; }
+  /* an error (microphone blocked, the per-connection cap, the saleroom closed) moves up under the rule, next to the thumb */
+  body[data-phase="idle"] .stage:has(#callerr:not([hidden])) { grid-template-areas: "pitch" "call" "replay"; }
+  h1 { font-size: clamp(42px, 12.4vw, 60px); }
+  .rule { margin-top: 16px; font-size: 18px; }
+  .callbox { margin-top: 18px; }
+  #callbtn, #hangup { display: none !important; }
+  .replay { margin-top: 26px; }
+  body[data-phase="idle"] .callbox { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  body[data-phase="idle"] .fine { margin-top: 0; }
+  body[data-phase="idle"] .err { margin: 0 0 18px; }
+  svg.rdial, .rslot { max-width: 330px; }
+  .rmine { left: auto; right: -2%; top: 3%; font-size: 36px; }
+  body[data-phase="call"] .top, body[data-phase="after"] .top nav { display: none; }
+  body[data-phase="call"] .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "call" "say" "dial" "tape" "side" "wire"; }
+  body[data-phase="call"] .dialwrap > .tape > span.row:not(:nth-last-of-type(-n+2)) { display: none; }   /* the last two phrases; all of them stay on a wide screen */
+  body[data-phase="call"] .callstate { font-size: 0; gap: 0; letter-spacing: 0; }   /* the dot stays; the words are read out, not shown */
+  body[data-phase="call"] .keyhint { display: none !important; }
+  .callstate { font-size: 12px; letter-spacing: .1em; }
+  .chip, .lots li { font-size: 12px; padding: 6px 7px; }
+  .lots { gap: 6px; }
+  .lots li .pv { display: none; }
+  body[data-phase="after"] .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "call" "sheet"; }
+  .sheet { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "lede" "rows" "checks"; }
+  body[data-phase="call"] .callbox, body[data-phase="after"] .callbox { margin-bottom: 14px; padding: 6px 0 10px; }
+  body[data-phase="call"] .callrow, body[data-phase="after"] .callrow { min-height: 0; gap: 8px 10px; }
+  .saybig { font-size: clamp(32px, 9.4vw, 44px); }
+  .saysub { font-size: 15px; margin-top: 8px; }
+  body[data-phase="call"] .say { padding: 0 0 14px; }
+  body[data-phase="call"] .dialwrap > .dial { width: min(100%, 36vh); justify-self: center; }
+  :is(.dial, .rdial) .lotno { font-size: 26px; letter-spacing: .12em; }
+  :is(.dial, .rdial) .state.small { font-size: 28px; letter-spacing: .14em; }
+  .side { margin-top: 18px; }
+  .side .card { order: 0; }
+  .keypad { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .keypad button { min-height: 48px; font-size: 19px; }
+  body[data-phase="call"] .dialwrap > .tape { margin-top: 14px; }
+  .card .dot { right: -6px; }
+  .wire { margin-top: 22px; }
+  .sheetrows .out { font-size: 32px; }
+  .rules .wrap, .said > div { grid-template-columns: minmax(0, 1fr); }
+  .where .checks { grid-template-columns: minmax(0, 1fr); }
+  .mobilebar { display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(rgba(18, 41, 31, .82), var(--bg) 40%); border-top: 1px solid var(--rule); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .mobilebar .go { width: 100%; min-height: 56px; }
+  .mobilebar .go.stop { min-height: 56px; justify-content: center; }
+}
+@media (max-width: 360px) {
+  .dialin #phone { font-size: 22px; }
+  .unv { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rmine.on { opacity: 1; }
+}

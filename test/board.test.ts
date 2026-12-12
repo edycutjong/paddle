@@ -9,6 +9,7 @@ import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { WebSocket } from 'ws';
 import { createServer } from '../src/server.ts';
+import { SECURITY_HEADERS } from '../src/pages.ts';
 import { LiveBus, type LineState } from '../src/bus.ts';
 import { loadPool } from '../src/catalogue.ts';
 import { callerHash } from '../src/store.ts';
@@ -67,6 +68,31 @@ test('bus: SSE filters by me and by line; relay events carry no caller speech fo
   bus.close('CA1');
   assert.ok(mine.events().some(e => e.ev === 'gone'));
   assert.equal(bus.lines().length, 1);
+});
+
+test('bus: /judge\'s own-line feed (me + relay) carries that caller\'s relay messages only, never another line\'s, never speech', () => {
+  const bus = new LiveBus(pool);
+  bus.open('CA1', { paddle: 214, identity: 'baaaaaaaaaaaaaaaaaaaaaaaa', bench: false, channel: 'browser' });
+  bus.open('CA2', { paddle: 555, identity: 'bbbbbbbbbbbbbbbbbbbbbbbbb', bench: false, channel: 'browser' });
+  const own = fakeRes(), plain = fakeRes();
+  bus.subscribe(own.req as never, own.res as never, { me: 'baaaaaaaaaaaaaaaaaaaaaaaa', relay: true });
+  bus.subscribe(plain.req as never, plain.res as never, { me: 'baaaaaaaaaaaaaaaaaaaaaaaa' });
+  const row = (k: string, extra: Record<string, unknown>): LogRow => ({ t: 1, wall: 1, k, ...extra });
+  bus.row('CA1', row('round-start', { lotNo: 1, objectId: pool[0]!.id, ladder: [300, 260, 220] }));
+  bus.row('CA2', row('round-start', { lotNo: 1, objectId: pool[0]!.id, ladder: [300, 260, 220] }));
+  bus.row('CA2', row('in-prompt', { msg: { type: 'prompt', voicePrompt: 'the other caller wants it', last: true } }));
+  bus.row('CA2', row('in-dtmf', { msg: { type: 'dtmf', digit: '9' } }));
+  bus.row('CA1', row('in-interrupt', { msg: { type: 'interrupt', utteranceUntilInterrupt: 'Now at two sixty', durationUntilInterruptMs: 640 } }));
+  bus.row('CA1', row('in-prompt', { msg: { type: 'prompt', voicePrompt: 'mine mine', last: true } }));
+  bus.row('CA1', row('in-dtmf', { msg: { type: 'dtmf', digit: '5' } }));
+  const rel = own.events().filter(e => e.ev === 'relay');
+  assert.deepEqual(rel.map(e => e.data.type), ['interrupt', 'prompt', 'dtmf']);
+  assert.ok(rel.every(e => e.data.paddle === 214), 'only the caller\'s own line');
+  assert.equal(rel[0]!.data.utteranceUntilInterrupt, 'Now at two sixty'); assert.equal(rel[0]!.data.durationUntilInterruptMs, 640);
+  assert.equal(rel[1]!.data.words, 2); assert.equal(rel[2]!.data.digit, '5');
+  const blob = JSON.stringify(own.events());
+  assert.ok(!blob.includes('mine mine') && !blob.includes('other caller'), 'no caller speech, own or anyone else\'s');
+  assert.equal(plain.events().filter(e => e.ev === 'relay').length, 0, 'relay frames only when asked for');
 });
 
 test('bus: a call SID or phone number never appears in an event', () => {
@@ -129,6 +155,33 @@ test('pages: /about and /pitch allow their inline blocks by sha256 only, load no
   const board = await fetch(local + '/');
   assert.doesNotMatch(board.headers.get('content-security-policy') ?? '', /sha256-/, 'pages without inline blocks keep the plain policy');
   await board.arrayBuffer();
+});
+
+test('pages: /judge keeps the plain strict policy, loads nothing third-party, and keeps the hooks call.js and the harnesses use', async () => {
+  const r = await fetch(local + '/judge');
+  assert.equal(r.status, 200);
+  const csp = r.headers.get('content-security-policy') ?? '';
+  assert.equal(csp, SECURITY_HEADERS['content-security-policy'], 'no hashes needed: no inline blocks');
+  const html = await r.text();
+  assert.ok(!/<script(?![^>]*\bsrc=)/.test(html) && !/<style/.test(html) && !/\sstyle="/.test(html), 'no inline script, style block or style attribute');
+  for (const m of html.matchAll(/<(?:img|script|link|audio|source|iframe)\b[^>]*\b(?:src|href)="([^"]+)"/g)) {
+    assert.ok(!/^(https?:)?\/\/(?!(paddle-saleroom\.fly|paddle\.edycu)\.dev\/)/.test(m[1]!), `/judge loads ${m[1]} from another origin`);
+  }
+  // call.js, scripts/ui/judge-e2e.mjs and the demo-video harness find the call through these
+  for (const id of ['callui', 'callbtn', 'hangup', 'callstate', 'callerr', 'keypad', 'dialwrap', 'card', 'phone', 'mobilecall', 'say', 'wirelog', 'sheet']) {
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  }
+  assert.match(html, /<body[^>]*data-bucket="judge"[^>]*data-relay="1"/, 'judge bucket, own relay feed');
+  assert.match(html, /<a class="tap" id="phone" href="tel:\+14055550100">\+1 \(405\) 555-0100<\/a>/, 'the server substituted the number');
+  assert.match(html, /not yet verified from a handset/, 'the phone path is labelled unverified');
+  const order = ['/vendor/twilio-voice.min.js', '/static/call.js', '/static/judge.js'].map(src => html.indexOf(`src="${src}"`));
+  assert.ok(order.every(i => i > 0) && order[0]! < order[1]! && order[1]! < order[2]!, 'SDK, then the call, then the page');
+  for (const p of ['/static/judge.css', '/static/judge-nojs.css', '/static/judge.js']) {
+    const a = await fetch(local + p); assert.equal(a.status, 200, p); assert.match(a.headers.get('content-security-policy') ?? '', /default-src 'self'/);
+    const text = await a.text();
+    assert.ok(!/https?:\/\/(?!github\.com\/edycutjong|www\.w3\.org)/.test(text.replace(/\/\/[^\n]*$/gm, '')), p + ' references no third-party origin');
+    if (p.endsWith('.js')) assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write/.test(text), p + ' builds DOM without parsing HTML');
+  }
 });
 
 test('pages: HEAD answers like GET, same status and policy, no body', async () => {

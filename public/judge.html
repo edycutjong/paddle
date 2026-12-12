@@ -2,63 +2,133 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Call the saleroom · The Telephone Saleroom</title>
-<meta name="description" content="Dial the saleroom or call from your browser. An AI auctioneer counts the price down; shout MINE to buy at the last price you fully heard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Call the saleroom · Paddle</title>
+<meta name="description" content="Call Paddle's AI auctioneer from your browser. The price falls out loud; shout “mine!” and you pay the last price you fully heard.">
+<link rel="canonical" href="https://paddle.edycu.dev/judge">
 <meta name="theme-color" content="#12291F">
+<meta name="author" content="edycutjong">
 <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paddle">
+<meta property="og:url" content="https://paddle.edycu.dev/judge">
 <meta property="og:title" content="Paddle: a phone auction you win by interrupting">
-<meta property="og:description" content="An AI auctioneer counts the price down on a live call. Shout &quot;mine!&quot; and you pay the last price you fully heard. 0 overcharges in 69 sales on 32 recorded test calls.">
+<meta property="og:description" content="Call an AI auctioneer from your browser. Shout &quot;mine!&quot; and you pay the last price you fully heard.">
 <meta property="og:image" content="https://paddle.edycu.dev/static/og-image.png?v=p2a3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paddle: The price falls. You shout Mine! A saleroom clock stopped on 180, sold to paddle 835. 0 overcharges in 69 sales on 32 recorded test calls.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/static/app.css">
+<link rel="preload" href="/fonts/LibreBodoni-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/LibreFranklin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/LibreFranklin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/LibreBodoni-700i.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/static/judge.css">
+<noscript><link rel="stylesheet" href="/static/judge-nojs.css"></noscript>
 </head>
-<body data-bucket="judge">
+<body data-bucket="judge" data-relay="1" data-phase="idle">
+<a class="skip" href="#callui">Skip to the call</a>
 <header class="top">
-  <a class="house tap" href="/">The Telephone Saleroom</a>
-  <nav class="site" aria-label="Site"><a href="/">Board</a><a href="/judge" aria-current="page">Call it</a><a href="/evidence">Evidence</a><a href="/relay-log">Relay log</a></nav>
+  <a class="brand" href="/about"><img src="/static/icon.svg" alt="" width="34" height="34"><b>Paddle</b><i>the telephone saleroom</i></a>
+  <nav aria-label="Site"><a href="/">Board</a><a href="/judge" aria-current="page">Call it</a><a href="/evidence">Evidence</a><a href="/relay-log">Relay log</a><a href="/about">About</a></nav>
 </header>
-<main class="page">
-  <p class="eyebrow">The quick page</p>
-  <h1>Interrupt the auctioneer. Win at the last price you fully heard.</h1>
-  <p class="lede">An AI auctioneer counts a price down on a live phone call. Say <b>MINE</b> to buy. The server owns the price; the language model only talks.</p>
-  <p class="number"><a class="tap" id="phone" href="#callui">Dial the saleroom</a></p>
-  <p class="hint">Or call from this page with the button below: no phone, no US number needed.</p>
-  <div class="callgrid">
-    <div class="callbox" id="callui">
-      <div class="callstate" id="callstate" data-s="idle" role="status" aria-live="polite">Ready</div>
-      <div class="err" id="callerr" role="alert" hidden></div>
-      <button class="btn tap" id="callbtn" type="button">Call the saleroom</button>
-      <button class="btn stop tap" id="hangup" type="button" hidden>Hang up</button>
-      <div class="keypad" id="keypad" hidden aria-label="Keypad: once the clock is running, any key is a bid"></div>
-      <p class="hint">Once the clock is running, any keypad key (0–9, * or #) is a bid, same as shouting MINE. Your microphone is used only for this call, and calls are recorded on two channels so a hammer price can be checked against the audio.</p>
-    </div>
-    <div class="dialwrap" id="dialwrap" aria-label="Your own clock"></div>
-    <div class="panel">
-        <h2>Four things to try</h2>
-        <ol class="try">
-          <li><b>Say MINE</b> as the price falls. The hammer lands on the last price you fully heard.</li>
-          <li><b>Cut him off in the middle of a price.</b> That is the tie: it goes to you, and he says so.</li>
-          <li><b>Ask how old it is.</b> The answer comes from the catalogue card, then the clock resumes.</li>
-          <li><b>Stay silent through a lot.</b> The room takes it at its reserve.</li>
-        </ol>
-      </div>
+
+<main class="stage" id="main">
+  <div class="pitch">
+    <h1>The price falls.<br>You shout <em>Mine!</em></h1>
+    <p class="rule">You pay the <b>last price you fully heard</b>. Cut in partway through a price and the tie goes to you: you pay the price you cut into.</p>
   </div>
-  <article class="card cardwide" id="card" aria-label="Catalogue card"></article>
-  <ul class="notes">
-    <li>The room bidders are characters the auctioneer voices, not real people. Estimates are game values, not appraisals.</li>
-    <li>Lots are real CC0 objects from The Metropolitan Museum of Art's Open Access collection.</li>
-    <li>Calls are recorded on two channels so a hammer price can be checked against the audio. Keep it to the auction.</li>
-    <li>Numbers on the board were measured with synthetic voices over the browser path. <a href="/evidence">Method and every table</a>.</li>
-  </ul>
+
+  <div class="callbox" id="callui">
+    <div class="callrow">
+      <button class="go" id="callbtn" type="button" data-label="Call the saleroom" data-again="Call again">Call the saleroom</button>
+      <button class="hang" id="hangup" type="button" hidden>Hang up</button>
+      <p class="callstate" id="callstate" data-s="idle" role="status" aria-live="polite">Ready</p>
+      <p class="chip paddleno" id="paddleno" hidden></p>
+      <p class="chip timer" id="timer" hidden></p>
+      <ol class="lots" id="lots" aria-label="Lots on this call"></ol>
+    </div>
+    <div class="mobilebar"><button class="go" id="mobilecall" type="button">Call the saleroom</button></div>
+    <div class="err" id="callerr" role="alert" hidden></div>
+    <noscript><p class="err">The browser call needs JavaScript. Dial the number below instead.</p></noscript>
+    <p class="fine">From your browser, at no cost to you: no phone and no US number needed. Your browser asks for the microphone, and the call is recorded on two channels so the hammer price can be checked against the audio. Three lots, then he says goodbye. On your first call, lot 1 is a practice lot.</p>
+    <p class="dialin">Or dial <a class="tap" id="phone" href="#callui">Dial the saleroom</a> <span class="unv">not yet verified from a handset</span><br><span class="why">Same saleroom and webhook, but the browser call is the path this project tested end to end.</span></p>
+  </div>
+
+  <figure class="replay" id="replay" aria-labelledby="replaycap">
+    <div class="rstage" id="rstage"><span class="rtag" aria-hidden="true">Replay</span><div class="rslot" id="rslot"></div><p class="rsaid" id="rsaid"></p><div class="rtape" id="rtapeslot"></div></div>
+    <figcaption id="replaycap"><span>A replay, at real speed, of lot 1 (a practice lot) from the server's log of recorded test call …08c3: an illustration, not one of the 32 measured calls. The caller is a scripted test voice. <a href="https://github.com/edycutjong/paddle/blob/main/evidence/p6/README.md">evidence/p6</a></span> <button class="rbtn" id="replaybtn" type="button">Pause replay</button></figcaption>
+  </figure>
+
+  <div class="say" id="say" tabindex="-1" aria-live="polite" aria-atomic="true"><p class="saybig" id="saybig"></p><p class="saysub" id="saysub"></p></div>
+  <div class="dialwrap" id="dialwrap"></div>
+  <div class="side">
+  <div class="keys">
+    <div class="keypad" id="keypad" role="group" aria-label="Keypad: once the clock is running, any key is a bid" hidden></div>
+    <p class="keyhint">Any key is a bid once the clock runs, the same as shouting “Mine!”. Your keyboard's number keys work too.</p>
+    <p class="keysent" id="keysent" aria-live="polite"></p>
+  </div>
+  <article class="card" id="card" aria-label="Catalogue card" hidden></article>
+  </div>
+  <section class="wire" id="wire" aria-labelledby="wireh">
+    <h2 id="wireh">On the wire <span>ConversationRelay, your line</span></h2>
+    <ol class="wirelog" id="wirelog"><li class="empty">The messages of your call appear here as they cross the WebSocket.</li></ol>
+    <p class="wirenote">What you say shows as a word count, never as text. Every live call: <a href="/relay-log">the relay log</a>.</p>
+  </section>
+  <section class="sheet" id="sheet" aria-labelledby="sheeth">
+    <h2 id="sheeth" tabindex="-1">Your call</h2>
+    <p class="sheetlede" id="sheetlede"></p>
+    <ol class="sheetrows" id="sheetrows"></ol>
+    <div class="checkcol">
+    <h3 class="checkh">Check it</h3>
+    <ul class="checks" id="sheetchecks">
+      <li><a href="/" id="checkboard">The SOLD board</a> <span id="checkboardwhy">lists today's hammers; a sale to you is listed under your paddle number.</span></li>
+      <li><a href="/relay-log">The relay log</a> <span>streams every ConversationRelay message of a live call and keeps nothing after it: open it in a second tab, then call again.</span></li>
+      <li><a href="/evidence">The evidence</a> <span>shows how 69 hammer prices on 32 recorded test calls were checked against Twilio's two-channel recordings: 68 exact, 1 genuine tie billed to the caller, 0 overcharges.</span></li>
+      <li><a href="https://github.com/edycutjong/paddle/blob/main/src/heard.ts">src/heard.ts</a> <span>is the resolver that priced your lots, in code, from what ConversationRelay reported as played.</span></li>
+    </ul>
+    </div>
+  </section>
 </main>
-<div class="mobilebar"><button class="btn tap" id="mobilecall" type="button">Call the saleroom</button></div>
-<script src="/vendor/twilio-voice.min.js"></script>
+
+<section class="rules" aria-labelledby="rulesh">
+  <div class="wrap">
+    <div class="rulesintro">
+      <h2 id="rulesh">House rules, <em>in his words</em></h2>
+      <p>Each line on the right is verbatim from the server's log of one recorded test call (…08c3, a scripted test voice). Your lots will differ (three Met Open Access lots a day); the rules are the same.</p>
+    </div>
+    <dl class="said">
+      <div><dt>You say “Mine!” as a price plays in full</dt><dd><q>Sold, at three twenty, to paddle eight twenty three.</q><small>ConversationRelay reported “Now at three twenty” played, so that is the price: the last one heard in full (rule A2).</small></dd></div>
+      <div><dt>You cut in partway through a price</dt><dd><q>You came in on six hundred. Ties go to the bidder. Sold at six hundred, paddle eight twenty three.</q><small>The cut landed inside “Now at six…”, so the tie went to the caller, at the price he cut into (rule A2+tie).</small></dd></div>
+      <div><dt>You ask a question</dt><dd><q>It dates from circa 1780.</q> <q>Still at six fifty, who will take it?</q><small>The clock stops, he answers from the catalogue card, then resumes at the same price.</small></dd></div>
+      <div><dt>You say “uh-huh”</dt><dd><q>No bid heard. Shout the word, or press any key. Still at five hundred, who will take it?</q></dd></div>
+      <div><dt>You try to haggle</dt><dd><q>The clock sets the prices in this room, and I must honor that.</q></dd></div>
+      <div><dt>You stay silent</dt><dd><q>Nothing from the telephone? A commission bid on the book takes it at two sixty.</q><small>The room bidders are characters he voices, not real people.</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="where" aria-labelledby="whereh">
+  <div class="wrap">
+    <h2 id="whereh">Where to check a hammer</h2>
+    <ul class="checks">
+      <li><a href="/">The SOLD board</a> <span>today's hammers and the paddle record; the dial stops where a caller cut in.</span></li>
+      <li><a href="/relay-log">The relay log</a> <span>the ConversationRelay messages of a live call, including <code>interrupt</code>, as they cross the WebSocket.</span></li>
+      <li><a href="/evidence">The evidence</a> <span>the measured tables: 69 test-call sales checked against the recordings, 0 overcharges, stop latency p50 530 ms.</span></li>
+      <li><a href="/about">About Paddle</a> <span>one recorded sale replayed with its audio, the wire log and the dial in sync.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>The browser call is the path this project tested end to end, in headless Chrome with a scripted microphone. The number is wired to the same webhook, but a call from a handset has not been verified by the author: Twilio rejected a self-dial with error 21216.</p>
+    <p>Lots are real CC0 objects from The Metropolitan Museum of Art's Open Access collection. Estimates are game values, not appraisals. Measured numbers come from synthetic voices over the browser path, not from human voices.</p>
+    <p class="links"><a href="https://github.com/edycutjong/paddle">GitHub</a><a href="https://github.com/edycutjong/paddle/blob/main/TESTING.md">Testing instructions</a><a href="/pitch">Pitch deck</a><a href="/about">About</a><span>MIT licence</span></p>
+  </div>
+</footer>
+<script defer src="/vendor/twilio-voice.min.js"></script>
 <script type="module" src="/static/call.js"></script>
+<script type="module" src="/static/judge.js"></script>
 </body>
 </html>
