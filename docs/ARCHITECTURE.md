@@ -74,7 +74,8 @@ flowchart LR
 3. For each price the server sends one `text` token marked `interruptible` (except the opening or step phrase after a 6 s no-bid ceiling; see the README). It sends the next price only after
    `tokensPlayed` says the previous one played (a logged timer covers a missing report).
 4. The caller says "mine" or presses a key. ConversationRelay sends `interrupt` with `utteranceUntilInterrupt` and
-   `durationUntilInterruptMs`. The resolver computes the last price fully heard. If the caller cut in inside the next
+   `durationUntilInterruptMs`. The resolver computes the last price fully heard from the utterance, matched against the tokens
+   sent and `tokensPlayed`; the duration is stored with each sale, not used to price it. If the caller cut in inside the next
    price, that is a tie and it is billed at the lower price (the caller's favour).
 5. The server sends the SOLD line as a token that is **not** interruptible and records the hammer in the same step.
 6. Questions freeze the clock; the model answers from the catalogue card; the clock resumes at exactly the frozen price.

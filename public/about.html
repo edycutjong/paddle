@@ -457,7 +457,7 @@ footer.foot .ver{margin-left:auto;font-family:var(--font-data)}
   <div class="wrap">
     <p class="eyebrow">The wire · the same call on the WebSocket, up to the hammer</p>
     <h2>The interrupt reached the server 131 ms after “one forty” was sent. <em>None of it had played.</em></h2>
-    <p class="lede">The caller said “mine” over the last word of “Now at one eighty, who will take it?” The server had already sent the next price, but the interrupt reported <code>durationUntilInterruptMs: 0</code>, so it charged the last price played in full: 180. The dial moves when the server got the interrupt, a beat after “mine” begins. A later interrupt can only lower a price: the clock only goes down.</p>
+    <p class="lede">The caller said “mine” over the last word of “Now at one eighty, who will take it?” The server had already sent the next price, but the interrupt reported none of it played (<code>utteranceUntilInterrupt: ""</code>, <code>durationUntilInterruptMs: 0</code>), so it charged the last price played in full: 180. The dial moves when the server got the interrupt, a beat after “mine” begins. A later interrupt can only lower a price: the clock only goes down.</p>
     <div class="wiregrid">
       <div class="term" id="term">
         <header><i></i><i></i><i></i><span>wss /relay · call …e69d1e · lot 1</span></header>

@@ -21,6 +21,8 @@
   ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white)
   ![Fly.io](https://img.shields.io/badge/Fly.io-iad-8b5cf6?style=flat)
   [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+  [![CI](https://github.com/edycutjong/paddle/actions/workflows/ci.yml/badge.svg)](https://github.com/edycutjong/paddle/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/edycutjong/paddle?sort=semver)](https://github.com/edycutjong/paddle/releases/latest)
 
 </div>
 
@@ -33,6 +35,11 @@ Cut in inside a price and the tie goes to you, at that lower price.
 > **Status:** live at https://paddle.edycu.dev (the same app is also served at `paddle-saleroom.fly.dev`, the origin Twilio's webhooks are signed against). Three Met Open Access lots a day. Every figure in the *Measured on real calls* table comes from real recorded calls; how each was measured and what it does not cover is in [evidence/METHOD.md](evidence/METHOD.md).
 
 ## 📸 See it in Action
+
+<div align="center">
+  <img src="docs/assets/readme-broll.gif" alt="Replay of a recorded test call: the price falls 300, 260, 220, 180; the caller says Mine; 140 had already been sent but none of it played, so the dial walks back and the lot is sold at 180, the last price heard." width="100%">
+  <p><sub>Replay of lot 1 of recorded test call …e69d1e (synthetic caller). The server had sent 140, but none of it had played, so the hammer fell at 180. Dial from the server session log, waves from Twilio's 2-channel recording.</sub></p>
+</div>
 
 | Page | What it shows |
 |---|---|
@@ -59,6 +66,13 @@ Two rules keep it honest:
 - **You pay the last price you fully heard.** It is computed from ConversationRelay's `utteranceUntilInterrupt` against the tokens the server sent. Ties and ambiguity resolve in the caller's favour and are logged.
 
 ## 🏗️ Architecture & Tech Stack
+
+<img src="docs/assets/architecture.png" alt="Paddle architecture: the caller (browser via Voice JS SDK, or phone, not yet verified) reaches Twilio ConversationRelay; the Node server on Fly.io resolves the heard price in code from the interrupt report and tokensPlayed, sells, and records the hammer in SQLite; the language model only writes patter behind a guard; recordings are checked offline with Whisper: 0 overcharges, 68/68 exact plus 1 tie, 69 sales, 32 calls." width="100%">
+
+The server boxes name their source files; the full write-up is [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+<details>
+<summary><b>Call sequence (Mermaid)</b>: one lot, from the call to the hammer</summary>
 
 ```mermaid
 sequenceDiagram
@@ -90,6 +104,8 @@ sequenceDiagram
     end
 ```
 
+</details>
+
 | Layer | Choice |
 |---|---|
 | Voice | Twilio ConversationRelay over WebSocket: Deepgram `nova-3-general` speech recognition, ConversationRelay's default text-to-speech, explicit `<Failover>` (Google TTS + STT) |
@@ -107,7 +123,7 @@ Track 2, the Voice-First NPC. The auctioneer is the NPC; the room, the paddle an
 |---|---|---|
 | `<ConversationRelay>` TwiML + WebSocket | `/voice` answers with signed-webhook validation; `/relay` validates the handshake too | `src/twiml.ts`, `src/signature.ts`, `src/relay.ts` |
 | Text tokens with `interruptible` / `preemptible` | each price is one `text` token, interruptible except the phrase that restarts the clock after a freeze reaches the 6 s ceiling, i.e. speech that never stops (the next step down, or the opening price if none had played); the outcome and close lines are not interruptible | `src/session.ts` (`say`) |
-| `interrupt` → `utteranceUntilInterrupt`, `durationUntilInterruptMs` | the heard-price resolver | `src/heard.ts` |
+| `interrupt` → `utteranceUntilInterrupt` (`durationUntilInterruptMs` stored with each sale) | the heard-price resolver | `src/heard.ts`, `src/session.ts` |
 | `tokensPlayed` / `speaker-events` | the clock sends the next price once `tokensPlayed` reports the previous one played (a logged `pace-fallback` timer covers a missing report), and a bid is charged the price that actually played (a bid with no interrupt, such as a key press before `tokensPlayed` reports, uses a timing estimate) | `src/session.ts` |
 | `interruptSensitivity`, `hints`, `partialPrompts`, `reportInputDuringAgentSpeech` | "mine" is caught while the agent is speaking | `src/twiml.ts` (`relayAttributes`) |
 | `dtmfDetection` | any keypad key is a bid once the clock is running | `src/session.ts`, `src/bid.ts` |
@@ -197,9 +213,22 @@ python3 scripts/bench.py   # recompute evidence/summary.json from the committed 
 
 ```sh
 npm run ci          # npm audit (prod deps, high) + typecheck + tests
+npm run e2e         # Playwright, desktop + mobile, against a running server (E2E_BASE_URL, default http://localhost:8080)
+npm run lighthouse  # Lighthouse CI on /, /judge, /about, /evidence (lighthouserc.json)
 ```
 
-The workflows under [`.github/workflows/`](.github/workflows) run on every push and pull request now that the repository is public (they were dormant while it was private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks 8.30.1 scan of the full history at a5f1520 scanned 99 commits (all refs) and found no leaks. The first runs on GitHub follow the public flip on 2026-12-12; their status is on the Actions tab.
+**CI/CD: six stages** ([`ci.yml`](.github/workflows/ci.yml)), on every push and pull request:
+
+| Stage | What runs | Gate |
+|---|---|---|
+| 1 · Quality | `tsc --noEmit` + the full test suite, Node 22 and 24 | must pass |
+| 2 · Security | `npm audit` (production deps, high+), license check (no GPL/AGPL in production), TruffleHog verified-secret scan over full history | must pass |
+| 3 · Build | the production image (the Dockerfile Fly builds) boots, and `/healthz` reports this commit | must pass |
+| 4 · E2E | Playwright on that image, desktop and mobile: every page 200, no console errors, no cookies, no third-party requests, no horizontal overflow, 404 page | must pass |
+| 5 · Performance | Lighthouse CI on the image | accessibility ≥ 0.9 must pass; performance, SEO, best practices advisory |
+| 6 · Deploy gate | `main` only: every live page answers 200 on both hosts, and the live version is compared with the commit | must pass |
+
+Stage 6 verifies; it does not deploy. Production deploys are manual (`fly deploy --build-arg GIT_SHA=$(git rev-parse --short HEAD)`) so that no push can restart the server during a judge's call. Alongside: [`codeql.yml`](.github/workflows/codeql.yml) (JavaScript/TypeScript SAST), [`gitleaks.yml`](.github/workflows/gitleaks.yml) (secret scan, full history), Dependabot ([`dependabot.yml`](.github/dependabot.yml)), and [`release.yml`](.github/workflows/release.yml): **automatic semantic versioning** from Conventional Commits (`fix:` → patch, `feat:` → minor, `!`/`BREAKING CHANGE` → major) that tags `vX.Y.Z` and publishes a [GitHub Release](https://github.com/edycutjong/paddle/releases). Repository settings: Dependabot alerts and security updates, secret scanning with push protection, private vulnerability reporting.
 
 ## 📁 Project Structure
 
@@ -220,10 +249,22 @@ src/
   (plus config, catalogue, pages, sessionlog, words: see src/)
 public/          the board, /judge, /call, /evidence, /relay-log
 evidence/        measured data and METHOD.md
+e2e/             Playwright page checks (CI stage 4)
 scripts/         bench harness, measurement and offline replay
 test/            167 tests and recorded-call fixtures
 ```
 
+## 📽️ Demo Materials
+
+- **Demo video (2:50):** https://youtu.be/Hwcco7m60WQ: one real ConversationRelay call from 0:00, scripted test caller, labelled on screen
+- **Live:** https://paddle.edycu.dev · call from the browser: https://paddle.edycu.dev/judge · or dial +1 (405) 864-4630 (handset path not yet verified, see limit 1)
+- **Landing page:** https://paddle.edycu.dev/about · **pitch deck:** https://paddle.edycu.dev/pitch
+- **Evidence:** https://paddle.edycu.dev/evidence · [evidence/METHOD.md](evidence/METHOD.md) · the film's own call: [evidence/p6/](evidence/p6/)
+
 ## 📄 License
 
 MIT — see [LICENSE](LICENSE).
+
+## 🙏 Acknowledgments
+
+Built for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/) on Twilio ConversationRelay and the Voice JS SDK. Lot images and catalogue text: [The Metropolitan Museum of Art Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) (CC0). Speech recognition by Deepgram and speech synthesis through ConversationRelay; patter by `gpt-oss-20b` on Groq with Qwen as fallback.
