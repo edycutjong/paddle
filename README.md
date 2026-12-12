@@ -10,6 +10,7 @@
   [![Call the saleroom](https://img.shields.io/badge/📞_Call-+1_(405)_864--4630-F4A93C?style=for-the-badge)](tel:+14058644630)
   [![Live Saleroom](https://img.shields.io/badge/🚀_Live-Saleroom-12291F?style=for-the-badge)](https://paddle-saleroom.fly.dev/)
   [![Call from your browser](https://img.shields.io/badge/🎙️_Call-From_the_browser-2C4639?style=for-the-badge)](https://paddle-saleroom.fly.dev/judge)
+  [![Demo video](https://img.shields.io/badge/▶_Demo-Video_(2:50)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Hwcco7m60WQ)
   [![Built for Twilio](https://img.shields.io/badge/Twilio-Voice_AI_Hackathon-f22f46?style=for-the-badge)](https://twilio.devpost.com/)
 
   <br/>
@@ -198,7 +199,7 @@ python3 scripts/bench.py   # recompute evidence/summary.json from the committed 
 npm run ci          # npm audit (prod deps, high) + typecheck + tests
 ```
 
-The workflows under [`.github/workflows/`](.github/workflows) run once the repository is public (they are dormant while it is private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks 8.30.1 scan of the full history at a5f1520 scanned 99 commits (all refs) and found no leaks. These have not yet run on GitHub.
+The workflows under [`.github/workflows/`](.github/workflows) run on every push and pull request now that the repository is public (they were dormant while it was private): `ci.yml` (typecheck + tests, `npm audit`, production image build), `codeql.yml` (JavaScript/TypeScript SAST) and `gitleaks.yml` (secret scan over full history). Dependabot is configured in `.github/dependabot.yml`. A local gitleaks 8.30.1 scan of the full history at a5f1520 scanned 99 commits (all refs) and found no leaks. The first runs on GitHub follow the public flip on 2026-12-12; their status is on the Actions tab.
 
 ## 📁 Project Structure
 
