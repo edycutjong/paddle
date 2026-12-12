@@ -27,7 +27,8 @@ for (const { path, name } of PAGES) {
     const res = await page.goto(path, { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     expect(res?.status(), `${path} status`).toBe(200);
-    await expect(page).toHaveTitle(/paddle/i);
+    // Product pages carry the in-call house name; /about and /pitch carry the project name.
+    await expect(page).toHaveTitle(/paddle|telephone saleroom/i);
     expect(await page.context().cookies(), 'no cookies are set').toEqual([]);
     expect(foreign, 'no third-party requests').toEqual([]);
     // CSP violations and missing assets surface as console errors.
