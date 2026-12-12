@@ -1,0 +1,60 @@
+name: release
+# Automatic semantic versioning from Conventional Commits on main:
+#   fix:/perf: -> patch · feat: -> minor · feat!:/BREAKING CHANGE: -> major · docs/chore/test/ci/refactor -> no release.
+# The first run tags the version in package.json (the project shipped as 0.1.0 before tagging began).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compute the next version
+        id: ver
+        run: |
+          set -euo pipefail
+          LAST=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo "")
+          if [ -z "$LAST" ]; then
+            NEXT="v$(node -p 'require("./package.json").version')"
+            echo "No tag yet: bootstrapping $NEXT from package.json"
+            echo "next=$NEXT" >> "$GITHUB_OUTPUT"; echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          LOG=$(git log --format=%B "${LAST}..HEAD")
+          BUMP=none
+          echo "$LOG" | grep -qE '^(feat|fix|perf|refactor)(\(.+\))?!:|^BREAKING CHANGE:' && BUMP=major
+          [ "$BUMP" = none ] && echo "$LOG" | grep -qE '^feat(\(.+\))?:' && BUMP=minor
+          [ "$BUMP" = none ] && echo "$LOG" | grep -qE '^(fix|perf)(\(.+\))?:' && BUMP=patch
+          if [ "$BUMP" = none ]; then
+            echo "No releasable commits since $LAST."; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          IFS=. read -r MA MI PA <<< "${LAST#v}"
+          case "$BUMP" in
+            major) MA=$((MA+1)); MI=0; PA=0 ;;
+            minor) MI=$((MI+1)); PA=0 ;;
+            patch) PA=$((PA+1)) ;;
+          esac
+          NEXT="v${MA}.${MI}.${PA}"
+          echo "Bump $BUMP: $LAST -> $NEXT"
+          echo "next=$NEXT" >> "$GITHUB_OUTPUT"; echo "skip=false" >> "$GITHUB_OUTPUT"
+      - name: Tag and publish the GitHub Release
+        if: steps.ver.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT: ${{ steps.ver.outputs.next }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$NEXT" -m "$NEXT"
+          git push origin "$NEXT"
+          gh release create "$NEXT" --title "$NEXT" --generate-notes --verify-tag

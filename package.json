@@ -14,13 +14,18 @@
     "typecheck": "tsc --noEmit",
     "replay": "node --test test/replay.test.ts",
     "audit": "npm audit --omit=dev --audit-level=high",
-    "ci": "npm run audit && npm run typecheck && npm test"
+    "ci": "npm run audit && npm run typecheck && npm test",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "twilio": "^5.4.0",
     "ws": "^8.18.0"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
     "@twilio/voice-sdk": "^2.19.1",
     "@types/node": "^22.10.0",
     "@types/ws": "^8.5.13",

@@ -1,43 +1,187 @@
 name: ci
+# Six stages. 1 Quality and 2 Security run in parallel; 3 Build needs both; 4 E2E and 5 Performance run the
+# production image; 6 Deploy gate (main only) checks the live deployment against what was just verified.
+# Production deploys stay manual from the maintainer's machine (`fly deploy --build-arg GIT_SHA=...`) so a
+# push can never restart the server during a judging call; stage 6 verifies, it does not deploy.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-# Every job is dormant while the repository is private (no paid Actions minutes) and runs once it is public.
+env:
+  # Dummy values: the server boots and serves every page with no Twilio account. HOUSE_CLOSED=1 refuses calls.
+  CI_SERVER_ENV: >-
+    -e PUBLIC_BASE_URL=https://ci.invalid -e TWILIO_ACCOUNT_SID=ACci -e TWILIO_AUTH_TOKEN=ci
+    -e PADDLE_SECRET=ci -e HOUSE_CLOSED=1 -e PUBLIC_PHONE=+14058644630 -e DATA_DIR=/tmp/paddle
 jobs:
+  # ── Stage 1 · Quality (parallel with Stage 2) ──────────────────────────────
   quality:
+    name: "Stage 1 · Quality (Node ${{ matrix.node }})"
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # package.json engines: node >= 22.18 (TypeScript is run directly by Node)
+        node: ${{ github.event_name == 'push' && fromJSON('[22, 24]') || fromJSON('[22]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - name: Typecheck (tsc --noEmit)
+        run: npm run typecheck
+      - name: Unit + replay tests (no network; 17 replay recorded real calls)
+        run: npm test
+
+  # ── Stage 2 · Security (parallel with Stage 1) ─────────────────────────────
   security:
+    name: "Stage 2 · Security"
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm audit --omit=dev --audit-level=high
-  image:
+      - name: npm audit (production dependencies, high+)
+        run: npm audit --omit=dev --audit-level=high
+      - name: License compliance (production dependencies)
+        run: npx --yes license-checker@25.0.1 --production --failOn "GPL-3.0;AGPL-3.0" --summary
+      - name: Verified-secret scan over full history (TruffleHog; gitleaks runs in its own workflow)
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified
+
+  # ── Stage 3 · Build ────────────────────────────────────────────────────────
+  build:
+    name: "Stage 3 · Build (production image)"
     if: ${{ !github.event.repository.private }}
     needs: [quality, security]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build the production image (same Dockerfile Fly builds)
-        run: docker build -t paddle:ci .
+      - name: Build the production image (the same Dockerfile Fly builds)
+        run: docker build --build-arg GIT_SHA=${GITHUB_SHA::7} -t paddle:ci .
+      - name: Boot it and check /healthz reports this commit
+        run: |
+          docker run -d --name paddle -p 8080:8080 $CI_SERVER_ENV paddle:ci
+          for i in $(seq 1 30); do curl -fs localhost:8080/healthz && break; sleep 1; done
+          curl -fs localhost:8080/healthz | tee /tmp/h.json
+          grep -q "\"version\":\"${GITHUB_SHA::7}\"" /tmp/h.json
+          echo "image size: $(docker image inspect paddle:ci --format '{{.Size}}' | numfmt --to=iec)"
+      - run: docker save paddle:ci | gzip > paddle-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paddle-image
+          path: paddle-image.tar.gz
+          retention-days: 3
+
+  # ── Stage 4 · E2E ──────────────────────────────────────────────────────────
+  e2e:
+    name: "Stage 4 · E2E (Playwright on the image)"
+    if: ${{ !github.event.repository.private }}
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: paddle-image
+      - name: Start the production image
+        run: |
+          gunzip -c paddle-image.tar.gz | docker load
+          docker run -d --name paddle -p 8080:8080 $CI_SERVER_ENV paddle:ci
+          for i in $(seq 1 30); do curl -fs localhost:8080/healthz && break; sleep 1; done
+      - run: npx playwright install --with-deps chromium
+      - name: Playwright (desktop + mobile)
+        run: npm run e2e
+        env:
+          E2E_BASE_URL: http://localhost:8080
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # ── Stage 5 · Performance ──────────────────────────────────────────────────
+  performance:
+    name: "Stage 5 · Performance (Lighthouse CI)"
+    if: ${{ !github.event.repository.private }}
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: paddle-image
+      - name: Start the production image
+        run: |
+          gunzip -c paddle-image.tar.gz | docker load
+          docker run -d --name paddle -p 8080:8080 $CI_SERVER_ENV paddle:ci
+          for i in $(seq 1 30); do curl -fs localhost:8080/healthz && break; sleep 1; done
+      - name: Lighthouse (accessibility is a hard gate; performance/SEO/best-practices advisory)
+        run: npm run lighthouse
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          retention-days: 7
+
+  # ── Stage 6 · Deploy gate (main only) ──────────────────────────────────────
+  deploy-gate:
+    name: "Stage 6 · Deploy gate (live smoke)"
+    if: ${{ !github.event.repository.private && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: [e2e, performance]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Live pages answer on both hosts
+        run: |
+          set -e
+          for host in https://paddle.edycu.dev https://paddle-saleroom.fly.dev; do
+            for p in / /judge /about /pitch /evidence /relay-log /healthz; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$host$p"); echo "$code $host$p"; [ "$code" = 200 ]
+            done
+          done
+      - name: Live version vs this commit
+        run: |
+          live=$(curl -fs https://paddle.edycu.dev/healthz | sed -E 's/.*"version":"([^"]+)".*/\1/')
+          echo "live=$live  commit=${GITHUB_SHA::7}"
+          if [ "$live" != "${GITHUB_SHA::7}" ]; then
+            echo "::notice::Live runs $live; ${GITHUB_SHA::7} passed every gate and is ready for a manual fly deploy (deploys are frozen Feb 4–16 for judging)."
+          fi
+          {
+            echo "### Pipeline"
+            echo "| Stage | Result |"; echo "|---|---|"
+            echo "| 1 Quality — tsc + tests on Node 22/24 | ✅ |"
+            echo "| 2 Security — npm audit, licenses, TruffleHog | ✅ |"
+            echo "| 3 Build — production image boots, /healthz = commit | ✅ |"
+            echo "| 4 E2E — Playwright desktop + mobile on the image | ✅ |"
+            echo "| 5 Performance — Lighthouse CI | ✅ |"
+            echo "| 6 Deploy gate — live pages 200 on both hosts; live = \`$live\` | ✅ |"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -16,3 +16,10 @@ scripts/bench/clips/
 /test-results/
 /playwright-report/
 .lighthouseci/
+
+# E2E + Lighthouse output
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+.lighthouseci/
