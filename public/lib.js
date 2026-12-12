@@ -29,9 +29,11 @@ const STATE_WORD = {
   frozen: ['CLOCK STOPPED', 'small'], sold: ['Sold', 'sold'], ended: ['LINE CLOSED', 'small'],
 };
 
-/** The saleroom clock + heard tape + caption, rendered into `root`. Returns update(view). */
-export function createDial(root) {
-  const svg = s('svg', { class: 'dial', viewBox: '0 0 640 640', role: 'img' });
+/** The saleroom clock + heard tape + caption, rendered into `root`. Returns update(view).
+ *  opts: svgClass / tapeClass rename the two blocks (a second, non-live dial on a page keeps its own classes so the
+ *  live dial stays the page's first `.dial`); announce:false leaves screen-reader announcements to the page itself. */
+export function createDial(root, opts = {}) {
+  const svg = s('svg', { class: opts.svgClass || 'dial', viewBox: '0 0 640 640', role: 'img' });
   const g = s('g');
   const cx = 320, cy = 320, r = 292, bulbs = [];
   for (let i = 0; i < BULBS; i++) {
@@ -43,9 +45,9 @@ export function createDial(root) {
   const price = s('text', { class: 'price', x: 320, y: 370, 'text-anchor': 'middle' });
   const state = s('text', { class: 'state small', x: 320, y: 450, 'text-anchor': 'middle' });
   svg.append(g, lot, price, state);
-  const live = h('p', { class: 'sr-only', 'aria-live': 'polite', role: 'status' });
+  const live = opts.announce === false ? h('p', { class: 'sr-only' }) : h('p', { class: 'sr-only', 'aria-live': 'polite', role: 'status' });
   const caption = h('p', { class: 'arc-caption' });
-  const tape = h('div', { class: 'tape', role: 'group', 'aria-label': 'Heard tape' });
+  const tape = h('div', { class: opts.tapeClass || 'tape', role: 'group', 'aria-label': 'Heard tape' });
   const count = h('div', { class: 'eyebrow linecount', hidden: true });
   root.append(count, svg, caption, tape, live);
   let lastKey = '';
@@ -92,11 +94,12 @@ export function createDial(root) {
 
 function splitHeard(text, heard) {
   const t = text.trim(), hd = (heard || '').trim();
-  if (hd && t.toLowerCase().startsWith(hd.toLowerCase())) return [t.slice(0, hd.length), t.slice(hd.length)];
+  if (!hd) return ['', t];                       // none of the phrase had played: all of it is unheard
+  if (t.toLowerCase().startsWith(hd.toLowerCase())) return [t.slice(0, hd.length), t.slice(hd.length)];
   return [hd, ''];
 }
 
-const RULE_WHY = {
+export const RULE_WHY = {
   'A2': 'priced at the last price ConversationRelay reported played in full',
   'A2+tie': 'the cut-in landed inside a price: the tie goes to the bidder',
   'unaligned': 'the cut-in text did not match the clock, so the price before the latest phrase applies',
@@ -110,7 +113,7 @@ function renderTape(el, line) {
   if (!phrases.length && !line.sold) { el.append(h('div', { class: 'empty', text: line.state === 'connected' ? 'A call is connecting.' : 'The auctioneer is describing the lot.' })); return; }
   if (!phrases.length) el.append(h('div', { class: 'empty', text: 'No clock phrases are on the tape for this lot.' }));
   const firstUnplayed = phrases.find(p => !p.played);
-  for (const p of phrases) {
+  for (const [i, p] of phrases.entries()) {
     const row = h('span', { class: 'row' });
     if (line.cut && line.cut.seq === p.seq) {
       const [a, b] = splitHeard(p.text, line.cut.heard);
@@ -119,6 +122,7 @@ function renderTape(el, line) {
       if (b) row.append(h('span', { class: 'unheard', text: b }));
     } else if (p.played) row.append(h('span', { class: 'heard', text: p.text }));
     else if (line.state === 'clock' && firstUnplayed && firstUnplayed.seq === p.seq) row.append(h('span', { class: 'pending', text: p.text }));
+    else if (phrases.slice(i + 1).some(q => q.price === p.price)) row.append(h('span', { class: 'repeated', text: p.text }), h('span', { class: 'note', text: ' (cut off, then repeated)' }));
     else row.append(h('span', { class: 'unheard', text: p.text }));
     el.append(row);
   }
@@ -140,7 +144,7 @@ export function renderCard(el, lot, sold) {
       h('div', { class: 'meta', text: 'Call the saleroom and the first lot is announced.' }));
     return;
   }
-  if (sold && sold.price != null) el.append(h('div', { class: 'dot', role: 'img', 'aria-label': `${sold.outcome === 'sold_room' ? 'Sold to the room' : 'Sold'} at ${sold.price}` }, String(sold.price)));
+  if (sold && sold.price != null) el.append(h('div', { class: sold.outcome === 'sold_room' ? 'dot room' : 'dot', role: 'img', 'aria-label': `${sold.outcome === 'sold_room' ? 'Sold to the room' : 'Sold'} at ${sold.price}` }, String(sold.price)));
   const img = h('img', { src: lot.img, alt: `${lot.title}${lot.date ? ', ' + lot.date : ''}`, loading: 'lazy', width: 800, height: 600 });
   const ph = h('div', { class: 'ph' }, img);
   img.addEventListener('error', () => ph.replaceChildren(h('span', { text: 'Image from The Met Open Access is loading or unavailable.' })));

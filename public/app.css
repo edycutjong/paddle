@@ -67,6 +67,8 @@ svg.dial { width: min(46vw, 640px); height: auto; }
 .tape .heard { color: var(--ink); }
 .tape .pending { color: var(--ink); opacity: .7; }
 .tape .unheard { color: var(--muted); opacity: .78; text-decoration: line-through; }
+.tape .repeated, .tape .note { color: var(--muted); }   /* a phrase cut off by a question and then said again at the same price */
+.tape .note { font-size: .85em; }
 .tape .cut { display: inline-block; width: 3px; height: 1.4em; background: var(--after); vertical-align: middle; margin: 0 2px; }
 .tape .why { color: var(--muted); font-size: 14px; margin-top: 10px; }
 .tape .empty { color: var(--muted); }

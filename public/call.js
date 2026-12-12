@@ -1,12 +1,19 @@
 // The browser call button: Twilio Voice JS SDK, a capped /token, the caller's OWN dial and tape (SSE filtered to their
 // session), a keypad (any key is a bid once the clock is running) and plain-language errors. Loaded by /judge and /call.
+// It also reports what it sees as DOM events (paddle:state, paddle:line, paddle:relay, paddle:key) so a page can build
+// around the call without touching it; /judge's judge.js listens, /call does not. Nothing a listener does reaches the call.
 import { h, createDial, renderCard, openEvents } from '/static/lib.js';
 
 const BUCKET = document.body.dataset.bucket === 'judge' ? 'judge' : 'public';
 const watchLine = new URLSearchParams(location.search).get('line'); // /call?line=<paddle>: watch a line, no call button
 const $ = id => document.getElementById(id);
+const emit = (type, detail) => document.dispatchEvent(new CustomEvent('paddle:' + type, { detail }));
+// data-relay="1" on <body>: also follow the ConversationRelay messages of the caller's OWN line (the server filters them
+// by identity, and caller speech arrives as a word count only).
+const RELAY = document.body.dataset.relay === '1';
 
-const dial = createDial($('dialwrap'));
+// A page with its own announcer (#say) keeps the dial quiet, so a sale is not read out twice.
+const dial = createDial($('dialwrap'), { announce: !$('say') });
 const card = $('card');
 let line = null;
 const redraw = () => { dial.update({ line }); card.hidden = !line?.lot; renderCard(card, line?.lot ?? null, line && line.state === 'sold' ? line.sold : null); };
@@ -24,14 +31,16 @@ function browserId() {
 }
 
 const stateEl = $('callstate'), errEl = $('callerr'), btn = $('callbtn'), hang = $('hangup'), pad = $('keypad'), mbtn = $('mobilecall');
-function setState(s, text) { stateEl.dataset.s = s; stateEl.textContent = text; }
+function setState(s, text) { stateEl.dataset.s = s; stateEl.textContent = text; emit('state', { s, text }); }
 function showErr(msg) { errEl.hidden = !msg; errEl.textContent = msg || ''; }
 function busy(v) { for (const b of [btn, mbtn]) if (b) b.disabled = v; }
 
 let events = null, device = null, call = null;
 function follow(q) {
   if (events) events.close();
-  events = openEvents('/events?' + q, { line: l => { line = l; redraw(); }, gone: () => { redraw(); } });
+  const on = { line: l => { line = l; redraw(); emit('line', l); }, gone: () => { redraw(); emit('gone', null); } };
+  if (RELAY && q.startsWith('me=')) { q += '&relay=1'; on.relay = f => emit('relay', f); }
+  events = openEvents('/events?' + q, on);
 }
 
 if (watchLine && /^\d{3}$/.test(watchLine)) {
@@ -83,7 +92,7 @@ function cleanup() {
   const had = call; const dev = device;
   call = null; device = null;                      // clear first: destroy() fires disconnect handlers that re-enter here
   hang.hidden = true; pad.hidden = true; btn.hidden = false; busy(false); document.body.classList.remove('incall');
-  btn.textContent = had ? 'Call again' : 'Call the saleroom';
+  btn.textContent = had ? (btn.dataset.again || 'Call again') : (btn.dataset.label || 'Call the saleroom');
   if (mbtn) { mbtn.hidden = false; mbtn.textContent = btn.textContent; mbtn.classList.remove('stop'); }
   try { dev && dev.destroy(); } catch { /* gone */ }
 }
@@ -91,6 +100,7 @@ function hangUp() { try { call && call.disconnect(); } catch { /* gone */ } }
 
 async function start() {
   showErr(''); busy(true); setState('connecting', 'Connecting…'); line = null; redraw();
+  if (mbtn) mbtn.textContent = 'Connecting…';
   try {
     await micCheck();
     const t = await getToken();
@@ -118,10 +128,10 @@ hang.addEventListener('click', hangUp);
 for (const k of '123456789*0#') {
   pad.append(h('button', { type: 'button', 'aria-label': `Key ${k}`, text: k }));
 }
-pad.addEventListener('click', e => { const b = e.target.closest('button'); if (b && call) { try { call.sendDigits(b.textContent); } catch { /* not accepted yet */ } } });
+pad.addEventListener('click', e => { const b = e.target.closest('button'); if (b && call) { try { call.sendDigits(b.textContent); emit('key', { digit: b.textContent }); } catch { /* not accepted yet */ } } });
 document.addEventListener('keydown', e => {
   if (!call || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (/^[0-9*#]$/.test(e.key) && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) try { call.sendDigits(e.key); } catch { /* not accepted yet */ }
+  if (/^[0-9*#]$/.test(e.key) && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) try { call.sendDigits(e.key); emit('key', { digit: e.key }); } catch { /* not accepted yet */ }
 });
 
 fetch('/api/config').then(r => r.json()).then(c => {
